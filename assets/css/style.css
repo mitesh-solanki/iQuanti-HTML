@@ -381,7 +381,7 @@ h2,
 /* ========================================
    GLOBAL CSS
 ======================================== */
-.add-message-btn:focus-visible, .contact-submit:focus-visible, .cta-action:focus-visible, .footer-tagline-toggle:focus-visible, .info-card-read-more:focus-visible, .insights-more-btn:focus-visible, .menu-toggle:focus-visible {
+.add-message-btn:focus-visible,.contact-submit:focus, .contact-submit:focus-visible, .cta-action:focus-visible, .footer-tagline-toggle:focus-visible, .info-card-read-more:focus-visible, .insights-more-btn:focus-visible, .menu-toggle:focus-visible {
     outline: 2px solid var(--color-electric-blue-75, #419BFC);
     outline-offset: 2px;
 }
@@ -1729,7 +1729,7 @@ body .cls-superscript .superscript {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: var( --color-primary-orange);
+    background: var( --color-primary-light-orange);
     flex-shrink: 0;
     top: 3px;
     position: relative;

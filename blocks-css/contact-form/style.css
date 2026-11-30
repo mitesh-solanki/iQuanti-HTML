@@ -548,6 +548,18 @@ body .contact-container .contact-form-wrapper {
     display: inline-block;
 }
 
+.contact-form .privacy-message-wrap button .minus-icon {
+    display: none;
+}
+
+.contact-form .privacy-message-wrap .add-message-btn.is-open .plus-icon {
+    display:none;
+}
+
+.contact-form .privacy-message-wrap .add-message-btn.is-open .minus-icon {
+    display: inline-flex;
+}
+
 /* ReCAPTCHA */
 .contact-form .recaptcha-box {
     margin-top: 4px;
@@ -878,16 +890,16 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     display: none !important;
 }
 
-.contact-company-error,
+.contact-company-error, 
 .contact-email-error,
 .contact-privacy-error,
 .contact-recaptcha-error,
-.error_message {
-    color: #ff8f8f;
-    font-size: 12px;
-    line-height: 1.4;
-    margin-top: 4px;
-    display: block;
+ .error_message {
+      color: var(--color-pure-red, #ff8f8f);
+      font-size: 12px;
+      line-height: 1.4;
+      margin-top: 4px;
+      display: block;
 }
 
 .contact-form .form-group input.has-error {
