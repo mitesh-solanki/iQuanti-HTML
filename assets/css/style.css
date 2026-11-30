@@ -1282,9 +1282,13 @@ section {
     font-weight: 700;
 }
 
-
 .heading-wrap.heading-wrap-dark p{
     color: var(--color-off-white);
+}
+
+.heading-wrap .sub-head-2 {
+    margin-top: 40px;
+    color: var(--color-electric-blue)
 }
 /* ========================================
    HEADER
@@ -2955,6 +2959,10 @@ html:has(.media-content-popup-main:popover-open) {
 }
 
 
+.our-values-line-bg-sec-wrap-1 {
+    background-image: url("../../assets/images/our-values-checks-line-bg-sec-wrap-1.svg");
+}
+
 
 @media (max-width: 767px) {
     .iq-filter-bar {
@@ -3800,7 +3808,9 @@ html:has(.media-content-popup-main:popover-open) {
         margin-bottom: 30px !important;
     }
 
-
+    .heading-wrap .sub-head-2 {
+        margin-top: 30px;
+    }
     /* -----------------------------------------
        HEADER
     ----------------------------------------- */
