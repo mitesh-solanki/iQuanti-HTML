@@ -797,9 +797,12 @@ button:disabled {
 }
 
 .webinar-hero-section .iq-split-hero-wrapper {
-    grid-template-columns: 52.6190% 40.5555%;
+    grid-template-columns: auto 40.5555%;
 }
 
+.webinar-hero-section .iq-split-hero-wrapper .iq-split-hero-left .iq-split-hero-title {
+    max-width: 90%
+}
 
 .webinar-logo {
     width: 199.999px;
@@ -811,12 +814,13 @@ button:disabled {
 
 .speaker-profile-card-grid {
     display: flex;
+    flex-wrap: wrap;
     gap: 24px;
 }
 
 .speaker-profile-card {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     position:relative;
 }
 
@@ -826,16 +830,10 @@ button:disabled {
     gap: 6px;
 }
 
-.speaker-profile-card-grid .speaker-profile-card:only-child {
-    flex-direction: row;
-    text-align: left;
-    align-items: center;
-}
-
 .speaker-profile-card .speaker-avatar {
-    width: 80px;
-    height: 98px;
-    margin-right: -80px;
+    width: 71px;
+    height: 86px;
+    margin-right: -71px;
 }
 
 .speaker-profile-card .speaker-avatar img {
@@ -843,7 +841,8 @@ button:disabled {
     object-fit: cover;
     overflow: visible;
     position: relative;
-    top: -10px;
+    width: 100%;
+    height: 100%;
 }
 
 body.webinar-details-page .speaker-profile-card .speaker-avatar img {
@@ -866,15 +865,51 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     display: flex;
     flex-direction: column;
     gap: 9px;
-    padding: 11px 24px 11px 86px;
-    background: rgb(0 0 0 / 40%);
+    padding: 11px 24px 11px 83px;
+    background: rgba(34, 34, 34, 0.4);  
     border-radius: 150px;
+    border: 1px solid #3e3c3c;
 }
 
 .speaker-info .divider {
     width: 100%;
     height: 2px;
     background-color: var(--color-primary-orange);
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(2):last-child) {
+    column-gap: 40px;
+    flex-wrap: wrap;
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-avatar{
+    width:56px;
+    height: 67px;
+    margin-right: -56px;
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-name  {
+    font-size: 11px;
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-role  {
+    font-size: 9px;
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-info {
+    padding: 6px 8px 6px 65px;
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .company-name {
+  font-size: 9px;  
+}
+
+.speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-profile-card {
+    min-width:209px;
+}
+
+ .speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) {
+    margin-top: 40px;
 }
 
 /* ========================================
@@ -1078,6 +1113,14 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     .iq-split-hero-wrapper {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .iq-split-hero-section .speaker-profile-card-grid {
+        margin-top: 40px;
+    }
+
+    .speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-name {
+        font-size: 10px;
+    }
 }
 
 @media (max-width: 1099px) { 
@@ -1189,6 +1232,10 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     .speaker-profile-card-grid {
         justify-content: center;
     }
+
+    .speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-name {
+        font-size: 10px;
+    }
 }
 
 @media (max-width: 767px) {
@@ -1247,8 +1294,4 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
         flex-wrap: wrap;
     }
 
-    .speaker-profile-card {
-        flex-direction: column;
-        align-items: center;
-    }
 }
