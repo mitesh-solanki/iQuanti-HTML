@@ -173,7 +173,7 @@
 .iq-webinar-slider-section .iq-webinar-card {
     flex: 0 0 297px;
     width: 297px;
-    height: 184px;
+    aspect-ratio: 297/184;
     border-radius: 8px;
     position: relative;
     overflow: hidden;
@@ -197,7 +197,7 @@
 .iq-webinar-slider-section .iq-webinar-card.is-active {
     flex: 0 0 404px;
     width: 404px;
-    height: 250px;
+    aspect-ratio: 404/250;
     opacity: 1;
     z-index: 5;
 }
@@ -240,7 +240,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 16px;
     width: 404px;
     margin-left: max(0px, calc((100% - 1260px) / 2)) !important;
     margin-top: 12px !important;
@@ -251,7 +251,7 @@
     height: 8px !important;
     width: 8px !important;
     border-radius: 50%;
-    background-color: var(--color-soft-beige);
+    background-color: var(--color-slate-grey);
     border: none;
     padding: 0;
     cursor: pointer;
@@ -267,7 +267,7 @@
 .iq-webinar-slider-section .iq-pagination-dot.is-active {
     width: 32px !important;
     border-radius: 4px;
-    background-color: var(--color-primary-orange);
+    background-color: var(--color-electric-blue);
 }
 
 /* ==========================================================================
@@ -295,7 +295,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .iq-webinar-slider-section,
     .peek-slider-section {
         padding: 40px 0 35px;
@@ -306,28 +306,25 @@
         margin-bottom: 24px;
     }
 
-    .peek-slider-section .peek-slider-viewport,
+    .peek-slider-section .peek-slider-viewport, 
+    .peek-slider-section .peek-slider-viewport.peek-slider-viewport-left,
     .iq-webinar-slider-section .iq-webinar-slider-viewport {
-        min-height: 245px;
+        min-height: auto !important;
     }
 
-    .peek-slider-section .peek-slide-card,
-    .iq-webinar-slider-section .iq-webinar-card {
-        flex: 0 0 80vw;
-        width: 80vw;
-        height: 200px;
-    }
-
-    .peek-slider-section .peek-slide-card.is-active,
-    .iq-webinar-slider-section .iq-webinar-card.is-active {
-        flex: 0 0 80vw;
-        width: 80vw;
-        height: 235px;
+    .peek-slider-section .peek-slider-track, 
+    .iq-webinar-slider-section .iq-webinar-track {
+        min-height: auto;
     }
 
     .peek-slider-section .peek-slider-pagination,
     .iq-webinar-slider-section .iq-webinar-pagination {
-        width: 80vw;
+        width: 294px;
+    }
+
+    .peek-slider-section .peek-slide-card.is-active, 
+    .iq-webinar-slider-section .iq-webinar-card.is-active {
+        flex: 0 0 297px;
     }
 }
 

@@ -43,10 +43,6 @@
     padding-top: 0 !important;
 }
 
-.webinar-call-to-action-section {
-    background: url("../../assets/images/cta-content-vector-bg.svg") no-repeat top/100%;
-}
-
 .about-us-call-to-action-section .call-to-action-content {
     max-width: 967px;
     width: 100%;

@@ -199,9 +199,6 @@ body.webinar-details-page .info-highlight-card-label img {
 ======================================== */
 
 @media (min-width: 1200px) {
-    .overview-section {
-        padding-block: 71px 155px;
-    }
 }
 
 @media (max-width: 1199px) {
@@ -243,6 +240,8 @@ body.webinar-details-page .info-highlight-card-label img {
     .sticky-content-section .sticky-content-wrapper {
         align-items: center;
     }
+
+    
 }
 
 @media (max-width: 767px) {
