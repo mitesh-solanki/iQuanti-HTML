@@ -816,8 +816,7 @@ button:disabled {
 
 .speaker-profile-card {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     position:relative;
 }
 
@@ -831,10 +830,6 @@ button:disabled {
     flex-direction: row;
     text-align: left;
     align-items: center;
-}
-
-.speaker-profile-card-grid .speaker-profile-card {
-    flex-wrap: wrap;
 }
 
 .speaker-profile-card .speaker-avatar {
@@ -890,18 +885,14 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     display: none !important;
 }
 
-.contact-company-error, 
-.contact-email-error,
-.contact-privacy-error,
-.contact-recaptcha-error,
- .error_message {
+.contact-company-error, .contact-email-error, .contact-privacy-error, .contact-recaptcha-error, .error_message {
       color: var(--color-pure-red, #ff8f8f);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.4;
       margin-top: 4px;
       display: block;
 }
-
+ 
 .contact-form .form-group input.has-error {
     border-color: #ff8f8f !important;
 }
