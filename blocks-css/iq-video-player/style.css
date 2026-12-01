@@ -1,0 +1,125 @@
+/* ========================================
+   GLOBAL CUSTOM VIDEO PLAYER
+======================================== */
+.video-display-section .heading-wrap {
+    max-width: 724px;
+}
+
+
+.iq-video-player {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-elevate-gray);
+    aspect-ratio: 1064 / 509;
+    max-width: 1064px;
+    margin: auto;
+}
+
+.iq-video-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.iq-video-toggle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 111px;
+    height: 111px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color-elevate-gray-60);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-cool-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.iq-video-toggle:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--color-primary-orange, #ff8000);
+    border-color: var(--color-primary-orange, #ff8000);
+}
+
+.iq-video-toggle:focus-visible {
+    outline: 3px solid var(--color-electric-blue, #0077ff);
+    outline-offset: 4px;
+}
+
+.iq-video-icon-play {
+    display: inline-flex;
+    margin-left: 4px;
+}
+
+.iq-video-icon-pause {
+    display: none;
+}
+
+
+.iq-video-icon-pause svg {
+    width: 50px;
+    height: 40px;
+}
+
+/* Playing State */
+.iq-video-player.is-playing .iq-video-icon-play {
+    display: none;
+}
+
+.iq-video-player.is-playing .iq-video-icon-pause {
+    display: inline-flex;
+}
+
+.iq-video-player.is-playing .iq-video-toggle {
+    opacity: 0;
+}
+
+.iq-video-player.is-playing:hover .iq-video-toggle,
+.iq-video-player.is-playing .iq-video-toggle:focus-visible {
+    opacity: 1;
+}
+
+@media (max-width: 1199px) { 
+    .iq-video-toggle {
+        width: 90px;
+        height: 90px;
+    }
+
+    .iq-video-icon-play svg {
+        width: 24px;
+        height: 30px;
+    }
+
+    .iq-video-icon-pause svg {
+        width: 20px;
+        height: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .iq-video-toggle {
+        width: 58px;
+        height: 58px;
+    }
+
+    .iq-video-icon-play svg {
+        width: 18px;
+        height: 22px;
+    }
+
+    .iq-video-icon-pause svg {
+        width: 16px;
+        height: 20px;
+    }
+}

@@ -28,6 +28,10 @@
     margin-bottom: 24px;
 }
 
+.call-to-action-content-heading-wrap h2:only-child {
+    margin-bottom: 0;
+}
+
 .iq-impact-call-to-action-section .call-to-action-blurb-center-right.blurb-bg {
     right: -16%;
     top: 0;
@@ -76,6 +80,10 @@
 
 .about-us-call-to-action-section {
     padding-top: 0;
+}
+
+.our-values-call-to-action-section .call-to-action-content {
+    max-width: 819px;
 }
 
 /* ========================================

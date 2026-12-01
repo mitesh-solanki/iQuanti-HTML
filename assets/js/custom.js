@@ -120,13 +120,69 @@ jQuery(document).ready(function ($) {
 
     // Select 2
     // Single Select
-    jQuery('.js-select2-single').select2({
-        placeholder: 'Select a service',
-        allowClear: false,
-        width: '100%'
+    if ($.fn.select2 && jQuery('.js-select2-single').length) {
+        jQuery('.js-select2-single').select2({
+            placeholder: 'Select a service',
+            allowClear: false,
+            width: '100%'
+        });
+}
+
+
+    // IQ Video Player
+    function setIqVideoState($player, isPlaying) {
+        const $btn = $player.find('.iq-video-toggle');
+        $player.toggleClass('is-playing', isPlaying);
+        $btn.attr({
+            'aria-label': isPlaying ? 'Pause video' : 'Play video',
+            'aria-pressed': isPlaying ? 'true' : 'false'
+        });
+    }
+
+    function toggleIqVideo($player) {
+        const $video = $player.find('.iq-video-media');
+        const videoEl = $video.get(0);
+
+        if (!videoEl) return;
+
+        if (videoEl.paused || videoEl.ended) {
+            $('.iq-video-player.is-playing').not($player).each(function () {
+                const otherVideo = $(this).find('.iq-video-media').get(0);
+                if (otherVideo) otherVideo.pause();
+                setIqVideoState($(this), false);
+            });
+
+            const playPromise = videoEl.play();
+            if (playPromise !== undefined) {
+                playPromise.then(function () {
+                    setIqVideoState($player, true);
+                }).catch(function (err) {
+                    console.error('Video play failed:', err);
+                    setIqVideoState($player, false);
+                });
+            } else {
+                setIqVideoState($player, true);
+            }
+        } else {
+            videoEl.pause();
+            setIqVideoState($player, false);
+        }
+    }
+
+    $(document).on('click', '[data-iq-video] .iq-video-toggle, [data-iq-video] .iq-video-media', function (e) {
+        e.preventDefault();
+        const $player = $(this).closest('[data-iq-video]');
+        toggleIqVideo($player);
     });
 
+    document.addEventListener('ended', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('iq-video-media')) {
+            const $player = $(e.target).closest('[data-iq-video]');
+            setIqVideoState($player, false);
+        }
+    }, true);
 });
+
 
 // Mobile Menu Js 
 
