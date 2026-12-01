@@ -1,0 +1,459 @@
+/* ==========================================================================
+   iQuanti - Interactive Globe Block Style
+   Matches UI & Scroll Reference with High-Performance WebGL Cobe
+   ========================================================================== */
+
+.iq-interactive-globe-section {
+    position: relative;
+    width: 100%;
+    background-color: #020617;
+    color: var(--color-pure-white, #ffffff);
+    overflow: hidden;
+    font-family: inherit;
+    /* Deep space radial background with subtle neon electric blue ambient glow */
+    background: radial-gradient(circle at 50% 50%, #071530 0%, #030816 60%, #020617 100%);
+    transition: background 0.8s ease;
+}
+
+.iq-interactive-globe-section.is-split-view {
+    background: radial-gradient(circle at 30% 50%, rgba(0, 112, 227, 0.22) 0%, #030a1c 50%, #020617 100%);
+}
+
+.globe-scroll-wrapper {
+    position: relative;
+    width: 100%;
+    /* Pinning container height for GSAP ScrollTrigger */
+    min-height: 100vh;
+}
+
+.globe-sticky-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Ambient glow accents */
+.globe-bg-ambient-blue {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 112, 227, 0.18) 0%, rgba(0, 112, 227, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-split-view .globe-bg-ambient-blue {
+    left: 28%;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Initial Centered Header (Screenshot 1) */
+.globe-initial-header {
+    position: absolute;
+    top: 54px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    max-width: 900px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.globe-initial-header .headline-2 {
+    color: #ffffff;
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+
+.globe-initial-header .body-text-18 {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.6;
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.globe-initial-header.is-hidden {
+    opacity: 0;
+    transform: translateY(-30px);
+    pointer-events: none;
+}
+
+/* Stage & Globe Canvas Canvas Container */
+.globe-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.globe-canvas-wrap {
+    position: absolute;
+    width: 740px;
+    height: 740px;
+    max-width: 88vw;
+    max-height: 88vw;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                top 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                height 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* When split view is active (Screenshot 2: Globe on Left) */
+.globe-stage.split-view .globe-canvas-wrap {
+    left: 28%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+@media (min-width: 1600px) {
+    .globe-canvas-wrap {
+        width: 860px;
+        height: 860px;
+    }
+    .globe-stage.split-view .globe-canvas-wrap {
+        left: 27%;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+canvas#iqGlobeCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    z-index: 1;
+}
+
+canvas#iqGlobeCanvas:active {
+    cursor: grabbing;
+}
+
+canvas#iqGlobeOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Vivid Electric Blue Aura Ring around the Globe Edge */
+.globe-aura-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 99.4%;
+    height: 99.4%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: 0 0 45px rgba(0, 112, 227, 0.75),
+                0 0 90px rgba(0, 112, 227, 0.35),
+                inset 0 0 35px rgba(0, 140, 255, 0.55);
+    border: 1.5px solid rgba(120, 190, 255, 0.65);
+    transition: box-shadow 0.5s ease;
+}
+
+/* Right Side Detail Panel (Screenshot 2) */
+.globe-detail-panel {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) translateX(35px);
+    width: 460px;
+    max-width: 45vw;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.globe-stage.split-view .globe-detail-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+}
+
+.globe-detail-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Pill badge "GLOBAL FOOTPRINTS" */
+.globe-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+/* Main Headline "Serving Where Impact Happens" */
+.globe-detail-headline {
+    color: #ffffff;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    line-height: 1.22;
+    margin: 0 0 28px 0;
+    letter-spacing: -0.01em;
+}
+
+/* Active City / Country Title (e.g. "Singapore") */
+.globe-location-display {
+    position: relative;
+    margin-bottom: 32px;
+    min-height: 80px;
+}
+
+.globe-location-title {
+    color: #649DF9; /* Bright clean blue matching Screenshot 2 */
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 35px rgba(100, 157, 249, 0.3);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.globe-location-title.animating {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.globe-location-meta {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+    transition: opacity 0.35s ease;
+}
+
+/* Location Navigation Dots / Tabs */
+.globe-location-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.globe-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.globe-nav-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.globe-nav-item.active {
+    background: rgba(0, 112, 227, 0.28);
+    border-color: #0070E3;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(0, 112, 227, 0.35);
+}
+
+.globe-nav-item .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transition: all 0.25s ease;
+}
+
+.globe-nav-item.active .nav-dot {
+    background: #EC6000; /* iQuanti primary orange dot */
+    box-shadow: 0 0 8px #FF8500;
+}
+
+/* Scroll Hint Bar at bottom */
+.globe-scroll-hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.globe-stage.split-view ~ .globe-scroll-hint {
+    opacity: 0.3;
+}
+
+.scroll-mouse-icon {
+    width: 14px;
+    height: 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    position: relative;
+}
+
+.scroll-wheel-dot {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 2px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 1px;
+    transform: translateX(-50%);
+    animation: globeScrollWheel 1.6s infinite;
+}
+
+@keyframes globeScrollWheel {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .globe-stage.split-view .globe-canvas-wrap {
+        left: 24%;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+    .globe-detail-panel {
+        right: 4%;
+        width: 400px;
+        max-width: 48vw;
+    }
+    .globe-detail-headline {
+        font-size: 30px;
+    }
+    .globe-location-title {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+    .globe-initial-header {
+        top: 32px;
+    }
+    .globe-initial-header .headline-2 {
+        font-size: 28px;
+    }
+    .globe-initial-header .body-text-18 {
+        font-size: 14px;
+    }
+    .globe-canvas-wrap {
+        width: 420px;
+        height: 420px;
+        max-width: 92vw;
+        max-height: 92vw;
+        top: 55%;
+    }
+    .globe-stage.split-view .globe-canvas-wrap {
+        left: 50%;
+        top: 36%;
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+    .globe-detail-panel {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 40px;
+        width: 90vw;
+        max-width: 90vw;
+        transform: translateX(-50%) translateY(20px);
+        text-align: center;
+    }
+    .globe-detail-content {
+        align-items: center;
+    }
+    .globe-stage.split-view .globe-detail-panel {
+        transform: translateX(-50%) translateY(0);
+    }
+    .globe-detail-headline {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+    .globe-location-title {
+        font-size: 34px;
+    }
+    .globe-location-display {
+        margin-bottom: 20px;
+        min-height: 60px;
+    }
+    .globe-scroll-hint {
+        display: none;
+    }
+}
