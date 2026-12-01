@@ -84,40 +84,6 @@
     margin-bottom: 40px !important;
 }
 
-/* Pill CTA Button */
-.iq-overlay-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 24px;
-    border-radius: 100px;
-    background-color: var(--color-electric-blue, #0077ff);
-    color: var(--color-pure-white, #ffffff);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.iq-overlay-cta-btn svg {
-    transition: transform 0.25s ease;
-}
-
-.iq-overlay-cta-btn:hover {
-    background-color: var(--color-primary-orange, #ff8000);
-    color: var(--color-pure-white, #ffffff);
-}
-
-.iq-overlay-cta-btn:hover svg {
-    transform: translateX(4px);
-}
-
-/* WCAG Keyboard Accessibility Focus */
-.iq-overlay-cta-btn:focus-visible {
-    outline: 2px solid var(--color-pure-white, #ffffff);
-    outline-offset: 3px;
-}
 
 /* ========================================
    RESPONSIVE

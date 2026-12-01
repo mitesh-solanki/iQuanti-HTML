@@ -120,12 +120,12 @@ jQuery(document).ready(function ($) {
 
     // Select 2
     // Single Select
-if ($.fn.select2 && jQuery('.js-select2-single').length) {
-    jQuery('.js-select2-single').select2({
-        placeholder: 'Select a service',
-        allowClear: false,
-        width: '100%'
-    });
+    if ($.fn.select2 && jQuery('.js-select2-single').length) {
+        jQuery('.js-select2-single').select2({
+            placeholder: 'Select a service',
+            allowClear: false,
+            width: '100%'
+        });
 }
 
 

@@ -2080,6 +2080,7 @@ body .cls-superscript .superscript {
     height: 100%;
     object-fit: cover;
     overflow: clip;
+    z-index: -1;
 }
 
 
@@ -2964,6 +2965,17 @@ html:has(.media-content-popup-main:popover-open) {
 }
 
 
+/* Globe Section CSS */
+.globe-section {
+    min-height:850px
+}
+
+.globe-section .heading-wrap {
+    max-width: 937px;
+    width: 100%;
+}
+
+
 @media (max-width: 767px) {
     .iq-filter-bar {
         flex-direction: column;
@@ -3052,6 +3064,11 @@ html:has(.media-content-popup-main:popover-open) {
 
     .iq-profile-grid-lsiting-section {
         padding-top: 204px
+    }
+
+    /* Globe Section CSS */
+    .globe-section {
+        padding-top: 60px;
     }
 }
 
@@ -3684,6 +3701,10 @@ html:has(.media-content-popup-main:popover-open) {
         margin-bottom: 40px;
     }
 
+    /* Globe Section CSS */
+    .globe-section {
+        min-height: 750px;
+    }
 
 }
 
@@ -3949,7 +3970,6 @@ html:has(.media-content-popup-main:popover-open) {
         height: 32px;
     }
 
-
     .split-content-grid {
         gap: 30px;
     }
@@ -3989,6 +4009,12 @@ html:has(.media-content-popup-main:popover-open) {
         gap: 16px;
     }
     
+
+    /* Globe Section CSS */
+    .globe-section {
+        min-height: 400px;
+    }
+
 }
 
 /* =========================================
