@@ -63,6 +63,7 @@
     --color-electric-blue-25: #BEDDFF;
     --color-ice-blue: #C6E2FF;
     --color-sky-light: #649DF9; 
+    --color-blue-mist: #97BDFA;
 
 
     /* ========================================
@@ -386,6 +387,13 @@ h2,
     outline-offset: 2px;
 }
 
+input:focus-visible {
+    outline: 2px solid var(--color-electric-blue-75, #419bfc);
+    outline-offset: 2px;
+    border-color: var(--color-electric-blue-75, #419bfc);
+
+}
+
 [tabindex]:focus-visible, a:focus-visible, button:focus-visible {
     outline: 2px solid var(--color-electric-blue-75, #419BFC);
     outline-offset: 2px;
@@ -597,6 +605,9 @@ body.motion-paused .glow-bg span {
 
 .iq-text-white {
     color: var(--color-pure-white);
+}
+.iq-text-off-white {
+    color: var(--color-off-white) !important;
 }
 
 .iq-text-ice-blue { 
@@ -957,6 +968,10 @@ form input::placeholder {
 
 .highlight-text.highlight-text-qunatum-purple {
     color: var(--color-qunatum-purpule) !important;
+} 
+
+.highlight-text.highlight-text-blue-mist {
+    color: var(--color-blue-mist) !important;
 } 
 
 /* ========================================
@@ -2557,7 +2572,12 @@ html:has(.media-content-popup-main:popover-open) {
     min-height: 90px;
 }
 
-.iq-profile-card-badge h3 {
+.iq-profile-card-badge.has-glass-effect.has-glass-dark {
+    border: 0 !important;
+}
+
+.iq-profile-card-badge h3,
+.iq-profile-card-badge h2 {
     color: var(--color-off-white);
 }
 
@@ -2990,6 +3010,64 @@ html:has(.media-content-popup-main:popover-open) {
     max-width: 937px;
     width: 100%;
 }
+
+
+
+/* Global Inline CTA Component */
+.inline-cta-form {
+  width: 100%;
+  max-width: 535px;
+}
+
+.inline-cta-form-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inline-cta-form-input {
+  flex: 1 1 auto;
+  height: 50pxs;
+  padding: 16px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-elevate-gray);
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-cool-gray);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  line-height: 17px;
+}
+
+.inline-cta-form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.inline-cta-form-input:focus {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 3px rgba(151, 189, 250, 0.35);
+}
+
+.inline-cta-form-btn {
+  white-space: nowrap;
+}
+
+
+/* Responsive stacking on small screens */
+@media (max-width: 575px) {
+  .inline-cta-form-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inline-cta-form-input,
+  .inline-cta-form-btn {
+    width: 100%;
+  }
+}
+
 
 
 @media (max-width: 767px) {

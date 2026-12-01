@@ -51,6 +51,15 @@
     color: var(--color-cool-gray);
 }
 
+.hero-section.has-dark-bg .hero-content .sub-head-2:not(:last-child) {
+    margin-bottom: 24px;
+}
+
+.hero-section .inline-cta-form {
+    margin-top: 40px
+}
+
+
 /* =========================
    VERTICAL 16 COLUMNS
 ========================= */
@@ -470,6 +479,12 @@
     max-width: 680px;
 }
 
+/* IQQ Hero Section CSS */
+.iqq-hero-section .hero-grid .hero-content {
+    width: 64%;
+}
+
+
 
 
 /* ==========================================================
@@ -486,7 +501,9 @@
     .hero-section {
         padding-block: 147px 90px;
     }
-
+    .iqq-hero-section {
+        padding-block: 80px 85px;
+    }
 }
 
 @media (min-width: 1380px) {
@@ -585,6 +602,7 @@
 
     .hero-grid .hero-content {
         width: 100% !important;
+        text-align: center;
     }
 
     .hero-grid .hero-image {
@@ -603,9 +621,11 @@
         text-align: center;
     }
 
-    .hero-grid .hero-content .hero-description {
+    .hero-grid .hero-content .hero-description,
+    .hero-section .inline-cta-form {
         margin-inline: auto;
     }
+
 
 }
 
@@ -631,6 +651,11 @@
     .hero-grid .hero-content .hero-description {
         font-size: 16px;
     }
+
+    .hero-section .inline-cta-form {
+        margin-top: 30px
+    }
+
 
     .hero-grid .hero-image {
         width: 100%;
