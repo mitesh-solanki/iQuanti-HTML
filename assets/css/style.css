@@ -2961,7 +2961,6 @@ html:has(.media-content-popup-main:popover-open) {
 
 
 /* Our Values Page CSS */
-
 .our-values-line-bg-sec-wrap-1 {
     background-image: url("../../assets/images/our-values-checks-line-bg-sec-wrap-1.svg");
 }
@@ -2983,7 +2982,8 @@ html:has(.media-content-popup-main:popover-open) {
 
 /* Globe Section CSS */
 .globe-section {
-    min-height:850px
+    min-height:850px;
+    background-color: #091232;
 }
 
 .globe-section .heading-wrap {
