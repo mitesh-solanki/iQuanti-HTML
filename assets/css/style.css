@@ -2921,6 +2921,7 @@ html:has(.media-content-popup-main:popover-open) {
     font-size: 16px;
     font-weight: 700;
     line-height: 24px;
+    text-overflow:  unset;
 }
   
 .iq-filter-bar .select2-container--default .select2-selection--single .select2-selection__placeholder {
@@ -2978,21 +2979,6 @@ html:has(.media-content-popup-main:popover-open) {
     border-bottom-left-radius: 23px !important;
     border-bottom-right-radius: 23px !important;
 }
-
-
-
-/* Globe Section CSS */
-.globe-section {
-    min-height:850px;
-    background-color: #091232;
-}
-
-.globe-section .heading-wrap {
-    max-width: 937px;
-    width: 100%;
-}
-
-
 
 /* Global Inline CTA Component */
 .inline-cta-form {
