@@ -5,26 +5,23 @@
 .stats-bar-box {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     min-height: 322px;
     padding: 80px;
     background: rgba(250, 250, 250, 0.2);
+    flex-wrap: wrap;
+    row-gap: 96px;
 }
-
 
 
 .stats-bar-box-stat {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 33.3333%;
-    max-width: max-content;
+    flex: 1 1 calc(33.333% - 40px);
+    max-width: calc(33.333% - 40px);
 }
 
-.stats-bar-box-cols-above-three .stats-bar-box-stat {
-    flex:1;
-    max-width: 100%;
-}   
 
 .stats-bar-box .stats-bar-box-stat .stats-bar-count-value {
     margin: 0;
@@ -37,7 +34,6 @@
     max-width: 268px;
     color: var(--color-elevate-gray);
     text-align: left;
-    text-wrap: balance;
     min-height: 56px;
 }
 
@@ -47,7 +43,41 @@
     height: 162px;
     align-self: center;
     background-color: #E6F2FF;
-    margin: 0 40px;
+    margin: 0 40px 0 0;
+}
+
+.stats-bar-box.stats-bar-box-cols-3 {
+    justify-content: center;
+}
+
+.stats-bar-box.stats-bar-box-cols-3 .stats-bar-box-stat{
+   flex: 1 1 calc(33.333% - 66px);
+   max-width: calc(33.333% - 66px);
+}
+
+.stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat{
+    flex: 1 1 calc(25% - 50px);
+    max-width: calc(25% - 50px);
+}
+
+.stats-bar-box.stats-bar-box-cols-4 .stats-bar-stat-divider {
+    margin: 0 50px 0 0;
+}
+
+.stats-bar-box.stats-bar-box-cols-6::after {
+    content: "";
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    top: 50%;
+    height: 1px;
+    background-color: var(--color-ice-blue);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.stats-bar-box.stats-bar-box-cols-6 .stats-bar-box-stat:nth-of-type(3) + .stats-bar-stat-divider {
+    display: none;
 }
 
 /* ========================================
@@ -75,29 +105,36 @@
 @media (max-width: 1023px) {
     .stats-bar-box {
         flex-direction: column;
+        row-gap: 40px;
     }
 
     .stats-bar-box-stat {
         align-items: center;
+        width: 100%;
+        max-width: 100% !important;
     }
 
     .stats-bar-box-stat .count-text {
         text-align: center;
+        min-height: auto;
     }
 
     .stats-bar-stat-divider {
         width: 80%;
         height: 2px;
-        margin: 30px 0;
+        margin: 0 !important;
+        display: block !important;
+    }
+
+    .stats-bar-box.stats-bar-box-cols-6::after  {
+        display: none;
     }
 }
 
 @media (max-width: 767px) {
     .stats-bar-box {
         padding: 60px 40px;
+        row-gap: 30px;
     }
-    
-    .stats-bar-box-stat {
-        width: 50%;
-    }
+
 }

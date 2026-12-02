@@ -17,3 +17,18 @@
     right: 0;
     top: 10%;
 }
+
+/* IQQ Page css */
+.iqq-checks-line-bg-sec-wrap-1 {
+    background-image: url("../../assets/images/iqq-checks-line-bg-sec-wrap-1.svg");
+}
+
+.iqq-sec-wrap-1-blurb-top-left {
+    top: 87%;
+    left:0
+}
+
+.iqq-sec-wrap-1-blurb-right-center {
+    right:0;
+    top: 120%;
+}

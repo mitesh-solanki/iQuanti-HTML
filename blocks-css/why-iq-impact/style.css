@@ -28,6 +28,10 @@
     margin-bottom: 80px;
 }
 
+.why-iq-impact-section .section-label.has-white span {
+    color: var(--color-lavender-blue)
+}
+
 .display-card-grid {
     display: grid;
     gap: 24px;

@@ -20,6 +20,7 @@
     ======================================== */
     --color-dark-charcoal: #222222;
     --color-dark-charcoal-60: rgba(34, 34, 34, 0.6);
+    --color-dark-charcoal-40: rgba(34, 34, 34, 0.4);
 
    /* ========================================
        White
@@ -64,7 +65,7 @@
     --color-ice-blue: #C6E2FF;
     --color-sky-light: #649DF9; 
     --color-blue-mist: #97BDFA;
-
+    --color-lavender-blue: #B5B6FA;
 
     /* ========================================
        PRIMARY ORANGE
@@ -95,7 +96,6 @@
     --color-q-purple-25: #DBD9FF;
     --color-qunatum-purpule: #6E69FF;
     --color-indigo-light: #C9C7FF;
-    --color-q-purple-75: #B5B6FA;
 
 
     /* ========================================
@@ -137,6 +137,9 @@ body,* {
    
 }
 
+img{
+    max-width: 100%;
+}
 /* =========================================
    TYPOGRAPHY SYSTEM
 ========================================= */
@@ -186,6 +189,7 @@ h2,
 .headline-2,
 .sub-head-1,
 .sub-head-2,
+.sub-head-3, 
 .number-headline,
 .pill-body-text-14-cap {
     font-family: "neulis-neue", sans-serif;
@@ -230,7 +234,7 @@ h2,
 
 .sub-head-3 {
     font-size: 24px;
-    line-height: 1.333;
+    line-height: 1.3335;
     font-weight: 700;
 }
 
@@ -276,7 +280,7 @@ h2,
 
 .body-text-14 {
     font-size: 14px;
-    line-height: 1.7145;
+    line-height: 1.5715;
 }
 
 .body-text-12 {
@@ -294,7 +298,7 @@ h2,
     line-height: 1.57143;
 }
 
-.body-text-14.body-text-bold {
+.body-text-14.font-neulis-neue {
     line-height: 1.429;
 }
 
@@ -403,6 +407,27 @@ input:focus-visible {
     outline: 2px solid var(--color-electric-blue-75,#419bfc);
     outline-offset: 2px;
     border-radius: 4px
+}
+
+/* List CSS */
+ ul.iq-list-items {
+    list-style: none;
+}
+
+ ul.iq-list-items li {
+    position: relative;
+    padding: 0 0 0 24px;
+}
+ 
+ ul.iq-list-items li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-elevate-gray);
 }
 
 /* ========================================
@@ -662,6 +687,9 @@ body.motion-paused .glow-bg span {
     margin-inline: auto;
 }
 
+.iq-mx-0 {
+    margin-inline: 0 !important;
+}
 .iq-hidden {
     display: none;
 }
@@ -2865,6 +2893,9 @@ html:has(.media-content-popup-main:popover-open) {
     color: var(--color-elevate-gray);
 }
 
+.has-dark-bg {
+    position: relative;
+}
 
  .has-dark-bg .key-tags span:not(:last-child)::after,
  .has-dark-bg .key-tags .key-tags-dots-left span::before {
@@ -3330,6 +3361,17 @@ html:has(.media-content-popup-main:popover-open) {
         margin-bottom: 0 !important;
     }
 
+    .has-glass-effect-dark-lg {
+        padding: 10px;
+        text-align: center;
+        background: rgba(34, 34, 34, 0.4);
+        -webkit-backdrop-filter: blur(4.8px) brightness(1.06);
+        backdrop-filter: url(#glass-effect-dark) blur(4.8px) brightness(1.06);
+        position: relative;
+        border-radius: 8px;
+        border: 1px solid rgba(102, 105, 112, 0.2) !important;
+        box-shadow: inset 0 0 0px rgba(255, 255, 255, 0.28), inset -1.41px -1.41px 6px rgba(255, 255, 255, 0.1), 0 9px 26px rgba(0, 0, 0, 0.14);
+    }
 
     /* ========================================
     Global Widget
