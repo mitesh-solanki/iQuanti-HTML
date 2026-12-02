@@ -128,9 +128,9 @@
 
 .media-content-card-front-media {
     width: 100%;
-    height: 244px;
     overflow: hidden;
     border-radius: 7px 7px 0 0;
+    aspect-ratio: 402 / 244;
 }
 
 .media-content-card-front-media img {
@@ -369,6 +369,10 @@
 
     .content-showcase-section .media-content-card-grid {
         grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .media-content-card .media-content-card-front-title {
+        margin-bottom: 16px;
     }
 }
 
