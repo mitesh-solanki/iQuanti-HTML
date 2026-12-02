@@ -1,0 +1,19 @@
+/* Our Values Page CSS */
+.our-values-line-bg-sec-wrap-1 {
+    background-image: url("../../assets/images/our-values-checks-line-bg-sec-wrap-1.svg");
+}
+
+.our-values-sec-wrap-1-blurb-top-left {
+    left: 0;
+    top: 0;
+}
+
+.our-values-sec-wrap-1-blurb-left-bottom {
+    bottom: -10%;
+    left: 0;
+}
+
+.our-values-sec-wrap-1-blurb-right-center.blurb-bg {
+    right: 0;
+    top: 10%;
+}
