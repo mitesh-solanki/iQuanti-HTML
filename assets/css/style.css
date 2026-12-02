@@ -3127,10 +3127,6 @@ html:has(.media-content-popup-main:popover-open) {
         padding-top: 204px
     }
 
-    /* Globe Section CSS */
-    .globe-section {
-        padding-top: 60px;
-    }
 }
 
 @media(max-width:1380px){
@@ -3762,11 +3758,6 @@ html:has(.media-content-popup-main:popover-open) {
         margin-bottom: 40px;
     }
 
-    /* Globe Section CSS */
-    .globe-section {
-        min-height: 750px;
-    }
-
 }
 
 
@@ -4070,12 +4061,6 @@ html:has(.media-content-popup-main:popover-open) {
         gap: 16px;
     }
     
-
-    /* Globe Section CSS */
-    .globe-section {
-        min-height: 400px;
-    }
-
 }
 
 /* =========================================

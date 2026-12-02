@@ -331,6 +331,19 @@
     pointer-events: none;
 }
 
+
+
+/* Media Query Start Here */
+@media (min-width: 1381px) {
+
+    /* Globe Section CSS */
+    .globe-section {
+        padding-top: 60px;
+    }
+}
+
+
+
 @media (max-width: 1380px) {
     .iq-globe-scroll-title {
         font-size: 54px;
@@ -370,6 +383,12 @@
     .iq-globe-active-name {
         font-size: 36px;
     }
+
+    /* Globe Section CSS */
+    .globe-section {
+        min-height: 750px;
+    }
+
 }
 
 @media (max-width: 900px) {
@@ -393,6 +412,11 @@
     .iq-globe-active-name {
         margin-top: 24px;
         font-size: 38px;
+    }
+
+    /* Globe Section CSS */
+    .globe-section {
+        min-height: 400px;
     }
 }
 
