@@ -82,8 +82,33 @@
     padding-top: 0;
 }
 
+/* Our Values Call To Action CSS */
 .our-values-call-to-action-section .call-to-action-content {
     max-width: 819px;
+}
+
+/* IQQ Call To Action CSS */
+.iqq-call-to-action-section {
+    background-image: url(../../assets/images/iqq-call-to-action-section-checks-line-bg.svg);
+}
+
+.iqq-call-to-action-section .call-to-action-content {
+    max-width: 967px;
+}
+
+.iqq-call-to-action-section .call-to-action-blurb-bg-left-center {
+    left: 0;
+    top: 0;
+}
+
+.iqq-call-to-action-section .call-to-action-blurb-bg-right-top {
+    right: 0;
+    top: 0;
+}
+
+.iqq-call-to-action-section .call-to-action-blurb-bg-right-bottom.blurb-bg {
+    right: 0;
+    top:0;
 }
 
 /* ========================================
