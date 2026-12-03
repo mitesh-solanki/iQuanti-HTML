@@ -119,6 +119,10 @@
         min-height: auto;
     }
 
+    .stats-bar-box-stat .count-text br {
+        display: none;
+    }
+
     .stats-bar-stat-divider {
         width: 80%;
         height: 2px;

@@ -3909,6 +3909,10 @@ html:has(.media-content-popup-main:popover-open) {
         padding-block: 48px !important;
     }
 
+    .iq-hidden-sm {
+        display: none !important;
+    }
+
     .section-label {
         margin-bottom: 16px;
         font-size: 13px;
