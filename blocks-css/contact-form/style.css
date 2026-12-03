@@ -189,6 +189,9 @@ body .contact-container .contact-form-wrapper {
     font-weight: 400;
 }
 
+ .iq-reveal-char,  .iq-reveal-words > * {
+    font-family: neulis-neue !important;
+}
 
 /* Custom Multiselect */
 .custom-multiselect {
@@ -1047,12 +1050,29 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     backdrop-filter: blur(4px) brightness(1.06);
 } 
 
+
+
+
+.iq-contact-section .iq-split-hero-wrapper .iq-split-hero-left .cta-action.iq-hidden-up-md {
+    width: 100%;
+    margin-top: 64px;
+}
+
+.iq-split-hero-section .contact-form-wrapper[popover] .contact-close {
+    display: none;
+}
+
 /* ========================================
    RESPONSIVE
 ======================================== */
 
-@media (min-width: 1024px) {
-
+@media (min-width: 768px) {
+    .iq-split-hero-section .contact-form-wrapper[popover] {
+         display: block;
+        overlay: none !important;
+        border: 0;
+        background: transparent;
+    }
 }
 
 @media (min-width: 1200px) {
@@ -1163,6 +1183,7 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
         text-align: center;
     }
 
+
     .iq-split-hero-desc {
         max-width: 100%;
         text-align: center;
@@ -1177,6 +1198,7 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
         width: 100%;
         max-width: 100%;
     }
+
 
     .contact-detail-wrapper {
         display: grid;
@@ -1236,6 +1258,7 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     .speaker-profile-card-grid:has(.speaker-profile-card:nth-child(3):last-child) .speaker-name {
         font-size: 10px;
     }
+
 }
 
 @media (max-width: 767px) {
@@ -1293,5 +1316,146 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
         justify-content: center;
         flex-wrap: wrap;
     }
+
+    .iq-contact-section .iq-split-hero-right {
+       position: absolute;
+    }
+
+    .iq-contact-section.iq-split-hero-section .iq-split-hero-header {
+        align-items: flex-start;
+        margin-inline: 0;
+    }
+
+    .iq-contact-section.iq-split-hero-section :where(.iq-split-hero-desc, .iq-split-hero-title) {
+        text-align: left !important;
+    }
+
+     .iq-contact-section.iq-split-hero-section  .contact-detail-wrapper {
+        gap:18px;
+     }
+
+    .iq-contact-section.iq-split-hero-section  .contact-detail-wrapper > div{
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    html:has(.contact-form-wrapper:popover-open),
+    body:has(.contact-form-wrapper:popover-open) {
+        overflow: hidden !important;
+    }
+
+    .iq-split-hero-section .contact-form-wrapper[popover] {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 32px 16px;
+        background: transparent;
+        border-radius: 0;
+        align-content: center;
+        border: 0;
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+        transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+    }
+
+    .iq-split-hero-section .contact-form-wrapper[popover] .contact-form {
+        padding: 40px 20px !important;
+    }
+
+      .iq-split-hero-section .contact-form-wrapper[popover]:popover-open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    
+
+    @starting-style {
+        .iq-split-hero-section .contact-form-wrapper[popover]:popover-open {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+        }
+    }
+
+    .iq-split-hero-section .contact-form-wrapper[popover]::backdrop {
+        background: rgba(34, 34, 34, 0.9);
+        border: 1px solid rgba(63, 69, 81, 0.4);
+        backdrop-filter: blur(8px);
+    }
+
+    .iq-split-hero-section .contact-form-wrapper[popover] .contact-close {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #d9d9d940;
+        border: 0;
+        position: relative;
+        z-index: 1;
+        right: 16px;
+        margin-left: auto;
+        display: block;
+        margin-bottom: -40px;
+        margin-top: 24px;
+    }
+
+    .iq-sticky-contact-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99;
+        overflow: hidden;
+        transition: 
+        width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.35s ease;
+  }
+
+  .iq-sticky-contact-btn .btn-label {
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .iq-sticky-contact-btn .btn-iq-badge {
+    position: absolute;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Scrolled State: Bottom-Right Circular "iQ" Button */
+  .iq-contact-section .iq-split-hero-wrapper .iq-sticky-contact-btn.is-scrolled {
+    left: auto;
+    bottom:24px;
+    right: 24px;
+    width: 64px !important;
+    height: 64px;
+    padding: 0;
+    position: fixed;
+  }
+
+  .iq-sticky-contact-btn.is-scrolled .btn-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .iq-sticky-contact-btn.is-scrolled .btn-iq-badge {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Jab Contact Popup open ho toh floating button ko hide rakhein */
+  body:has(#contact-popup:popover-open) .iq-sticky-contact-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
 
 }

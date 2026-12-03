@@ -181,6 +181,22 @@ jQuery(document).ready(function ($) {
             setIqVideoState($player, false);
         }
     }, true);
+
+    // Sticky Mobile Contact Form
+      var $stickyContactBtn = $('.iq-sticky-contact-btn');
+
+  if (!$stickyContactBtn.length) return;
+
+  function toggleStickyButton() {
+    if ($(window).scrollTop() > 80) {
+      $stickyContactBtn.addClass('is-scrolled');
+    } else {
+      $stickyContactBtn.removeClass('is-scrolled');
+    }
+  }
+
+  $(window).on('scroll', toggleStickyButton);
+  toggleStickyButton();s
 });
 
 
@@ -1564,3 +1580,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 })(window, document);
 
+$(document).ready(function () {
+
+});

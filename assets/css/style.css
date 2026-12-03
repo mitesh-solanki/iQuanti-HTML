@@ -3091,6 +3091,10 @@ html:has(.media-content-popup-main:popover-open) {
     .iq-md-block {
         display: block;
     }
+
+    .iq-hidden-up-md {
+        display: none !important;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -3691,13 +3695,6 @@ html:has(.media-content-popup-main:popover-open) {
     .iq-split-hero-section .contact-form-wrapper {
         margin: 0;
         max-width: 100%;
-    }
-
-    .contact-detail-wrapper > div {
-        justify-content: flex-start;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
     }
 
     .contact-detail {
