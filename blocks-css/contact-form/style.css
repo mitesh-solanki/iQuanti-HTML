@@ -1361,6 +1361,7 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
 
     .iq-split-hero-section .contact-form-wrapper[popover] .contact-form {
         padding: 40px 20px !important;
+        background: rgba(34, 34, 34, 0.9);
     }
 
       .iq-split-hero-section .contact-form-wrapper[popover]:popover-open {

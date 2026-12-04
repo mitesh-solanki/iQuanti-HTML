@@ -485,6 +485,18 @@
 }
 
 
+.hero-section .inline-cta-form .news-letter-response-newsletter {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-primary-light-orange, #ff8500);
+}
+ 
+.hero-section .inline-cta-form .news-letter-response-newsletter p {
+    margin: 0;
+    color: inherit;
+}
+
 
 
 /* ==========================================================

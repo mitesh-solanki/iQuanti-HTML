@@ -818,6 +818,20 @@ form input::placeholder {
 /* ========================================
    GLOBAL COMPONENTS 
 ======================================== */
+.overlay-bg {
+    width: 100%;
+    height: 100%;
+    inset:0;
+    background: rgba(34, 34, 34, 0.9);
+    border: 1px solid rgba(63, 69, 81, 0.4);
+    backdrop-filter: blur(8px);
+    position:fixed;
+    z-index: 9992;
+    opacity:0;
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
 .cta-action-group {
     display: flex;
     gap: 24px;
@@ -2303,6 +2317,11 @@ body.contact-page {
     justify-content: center;
 }
 
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
 .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn:hover  { 
     opacity: 0.8;
 }
@@ -2368,6 +2387,12 @@ body.contact-page {
     object-fit: cover;
     object-position: top;
 }
+
+
+.iq-profile-grid-wrapper .iq-profile-details-body .iq-profile-card-image {
+    display: none;
+}
+
 
 /* Default pseudo-element setup taaki transition smoothly chale */
 .iq-profile-grid-wrapper .iq-profile-card-item {
@@ -2869,7 +2894,9 @@ html:has(.media-content-popup-main:popover-open) {
     top:50px;
 }
 
-
+.iq-profile-grid-wrapper .overlay-bg {
+    display: none;
+}
 
 
 /* Service Cards block styles moved to acf-blocks/service-cards/style.css for isolated loading */
@@ -4123,7 +4150,124 @@ html:has(.media-content-popup-main:popover-open) {
     .iq-filter-bar {
         gap: 16px;
     }
+
+    /* IQ Profile Cards Mobile Popup CSS  */
     
+    .iq-profile-grid-wrapper .iq-profile-card-item {
+        z-index: unset;
+    }
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details {
+        background-color: #22222290;
+        backdrop-filter: blur(8px);
+        border-radius: 12px;
+        opacity: 0;
+        transform:  translate(-50%, -50%) ;
+        transition: opacity 0.25s ease, transform 0.25s ease,;
+        padding: 24px 24px 30px 24px;
+        gap: 12px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
+        gap: 12px;
+    }
+    
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
+        position:fixed;
+        top: 50%;
+        left: 50%;
+        transform:  translate(-50%, -50%) ;
+        max-width: 100%;
+        width: calc(75% - 32px);
+        z-index: 99999;
+        animation: none !important;
+        opacity: 1;
+    }
+
+    .iq-profile-grid-wrapper:has(.iq-profile-card-item.is-expanded) + .overlay-bg,
+    .iq-profile-grid-wrapper.is-overlay-active + .overlay-bg {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    html:has(.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded),
+    body:has(.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded) {
+        overflow: hidden;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
+        animation: none !important;
+    }
+
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-expanded {
+        opacity: 1 !important;
+        transform: none;
+        pointer-events:unset;
+        transition-delay: unset;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-details .iq-profile-card-image {
+        aspect-ratio: 343 / 341;
+        margin-bottom: 16px;
+        position: relative;
+        background-color: #d7d7d7;
+        border-radius: 8px;
+        overflow: hidden;
+        display: block;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-image .iq-profile-card-details img {
+        object-position: center;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio {
+        height: 100px;
+        overflow-y: scroll;
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: rgba(255, 255, 255, 0.4) rgba(255, 255, 255, 0.08);
+    }
+
+    /* Chrome, Edge, Safari par always visible scrollbar */
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio::-webkit-scrollbar {
+        width: 6px;
+        display: block;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.6);
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn svg{
+        width: 16px;
+        height: 16px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body h3 {
+        margin-bottom: 4px;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio {
+        margin-top: 16px;
+    }
+
+    .iq-profile-grid-wrapper .overlay-bg {
+        display: block;
+    }
+
 }
 
 /* =========================================
@@ -4217,6 +4361,10 @@ html:has(.media-content-popup-main:popover-open) {
         margin-inline: auto;
     }   
 
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
+        width: calc(100% - 32px);
+    }
 }
 
 

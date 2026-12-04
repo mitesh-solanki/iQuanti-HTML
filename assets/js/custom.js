@@ -197,6 +197,19 @@ jQuery(document).ready(function ($) {
         $(window).on('scroll resize', toggleStickyButton);
         toggleStickyButton();
     }
+
+
+    $('.iq-profile-grid-wrapper .overlay-bg').on('click', function () {
+    var $parent = $(this).closest('.iq-profile-grid-wrapper');
+    
+    // Parent par class add karega
+    $parent.addClass('popup-closed'); 
+    
+    // Open card se is-expanded hatakar popup close karega
+    $parent.find('.iq-profile-card-item.is-expanded').removeClass('is-expanded');
+    });
+
+
 }); // <-- Properly closes Line 1 jQuery(document).ready
 
 
