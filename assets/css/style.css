@@ -702,6 +702,18 @@ body.motion-paused .glow-bg span {
     padding-top: 0 !important;
 }
 
+.iq-pt-0 {
+    padding-top: 0 !important;
+}
+
+.iq-pb-0 {
+    padding-bottom: 0 !important;
+}
+
+.iq-py-140 {
+    padding-block: 140px !important;
+}
+
 .iq-mb-0 {
     margin-bottom: 0 !important;
 } 
