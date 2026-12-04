@@ -3154,6 +3154,10 @@ html:has(.media-content-popup-main:popover-open) {
 }
 
 @media (min-width: 1381px) {
+     .iq-py-140-xl-up {
+        padding-block: 140px !important;
+    }
+
     .iq-profile-grid-lsiting-section .container > .heading-wrap{
         margin-bottom: 125px;
     }
@@ -3161,6 +3165,10 @@ html:has(.media-content-popup-main:popover-open) {
     .iq-profile-grid-lsiting-section {
         padding-top: 204px
     }
+
+}
+
+@media (min-width: 1440px) {
 
 }
 

@@ -47,6 +47,14 @@
     padding-top: 0 !important;
 }
 
+.iq-pb-0 {
+    padding-bottom: 0 !important;
+}
+
+.iq-py-140 {
+    padding-block: 140px !important;
+}
+
 .about-us-call-to-action-section .call-to-action-content {
     max-width: 967px;
     width: 100%;
@@ -78,9 +86,6 @@
     margin-inline: auto;
 }
 
-.about-us-call-to-action-section {
-    padding-top: 0;
-}
 
 /* Our Values Call To Action CSS */
 .our-values-call-to-action-section .call-to-action-content {
@@ -127,6 +132,7 @@
         padding-bottom: 104px;
     }
 }
+
 
 @media (max-width: 1380px) {
     /* IQ Impact Page CSS */

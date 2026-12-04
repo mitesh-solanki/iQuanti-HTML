@@ -44,8 +44,7 @@ jQuery(document).ready(function ($) {
             }
         });
 
-
-        // Expand profile card inline on click
+    // Expand profile card inline on click
     $(document).on('click', '.iq-profile-card-item', function (e) {
         if ($(e.target).closest('.js-profile-close').length) {
             return;
@@ -97,9 +96,8 @@ jQuery(document).ready(function ($) {
         }
     });
 
-
     // Marquee Slider: Constant linear scroll speed (160px/s) across any image count and screen size
-        function updateMarqueeSpeed() {
+    function updateMarqueeSpeed() {
         $('.iq-marquee').each(function () {
             var $group = $(this).find('.iq-marquee-group').first();
             var $track = $(this).find('.iq-marquee-track');
@@ -113,21 +111,18 @@ jQuery(document).ready(function ($) {
             }
         });
     }
- 
+
     updateMarqueeSpeed();
     $(window).on('resize orientationchange load', updateMarqueeSpeed);
-    
 
-    // Select 2
-    // Single Select
+    // Select 2 - Single Select
     if ($.fn.select2 && jQuery('.js-select2-single').length) {
         jQuery('.js-select2-single').select2({
             placeholder: 'Select a service',
             allowClear: false,
             width: '100%'
         });
-}
-
+    }
 
     // IQ Video Player
     function setIqVideoState($player, isPlaying) {
@@ -183,44 +178,46 @@ jQuery(document).ready(function ($) {
     }, true);
 
     // Sticky Mobile Contact Form
-      var $stickyContactBtn = $('.iq-sticky-contact-btn');
+    var $stickyContactBtn = $('.iq-sticky-contact-btn');
 
-  if (!$stickyContactBtn.length) return;
+    if ($stickyContactBtn.length) {
+        function toggleStickyButton() {
+            var scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
 
-  function toggleStickyButton() {
-    if ($(window).scrollTop() > 80) {
-      $stickyContactBtn.addClass('is-scrolled');
-    } else {
-      $stickyContactBtn.removeClass('is-scrolled');
+            // Inline bottom style hatayein taaki style.css ki bottom: 24px apply ho
+            $stickyContactBtn.css('bottom', '');
+
+            if (scrollPos > 80) {
+                $stickyContactBtn.addClass('is-scrolled');
+            } else {
+                $stickyContactBtn.removeClass('is-scrolled');
+            }
+        }
+
+        $(window).on('scroll resize', toggleStickyButton);
+        toggleStickyButton();
     }
-  }
+}); // <-- Properly closes Line 1 jQuery(document).ready
 
-  $(window).on('scroll', toggleStickyButton);
-  toggleStickyButton();s
-});
-
-
-// Mobile Menu Js 
 
 // Mobile Menu Js
 jQuery(function ($) {
- 
     var $header = $('.site-header');
     var $menuToggle = $('.menu-toggle');
     var $mobileNavigation = $('.mobile-navigation');
     var mobileNav = $mobileNavigation.get(0);
- 
+
     if (!mobileNav) {
         return;
     }
- 
+
     var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
- 
+
     function setPanelInert(isInert) {
         if (!mobileNav) {
             return;
         }
- 
+
         if (isInert) {
             mobileNav.setAttribute('inert', '');
             mobileNav.setAttribute('aria-hidden', 'true');
@@ -233,7 +230,7 @@ jQuery(function ($) {
             mobileNav.inert = false;
         }
     }
- 
+
     function setBackgroundInert(isInert) {
         if (isInert) {
             var current = mobileNav;
@@ -243,7 +240,6 @@ jQuery(function ($) {
                 for (var i = 0; i < children.length; i++) {
                     var sibling = children[i];
                     if (sibling !== current && !sibling.contains(mobileNav)) {
-                        // Keep backdrop overlay interactive for click dismiss
                         if (sibling.classList && sibling.classList.contains('overlay')) {
                             continue;
                         }
@@ -268,7 +264,7 @@ jQuery(function ($) {
             }
         }
     }
- 
+
     function getFocusableElements() {
         if (!mobileNav) {
             return [];
@@ -280,12 +276,12 @@ jQuery(function ($) {
             })
             .toArray();
     }
- 
+
     function focusCloseButton() {
         if (!mobileNav || !$header.hasClass('menu-open')) {
             return false;
         }
- 
+
         var closeBtn = $mobileNavigation.find('.menu-close').get(0);
         if (closeBtn) {
             try {
@@ -298,8 +294,7 @@ jQuery(function ($) {
                 return true;
             }
         }
- 
-        // Fallback: focus dialog container itself (tabindex="-1")
+
         if (typeof mobileNav.focus === 'function') {
             try {
                 mobileNav.focus({ preventScroll: true });
@@ -307,73 +302,63 @@ jQuery(function ($) {
                 mobileNav.focus();
             }
         }
- 
+
         return document.activeElement === closeBtn || document.activeElement === mobileNav;
     }
- 
+
     function openMenu() {
         if ($header.hasClass('menu-open')) {
             return;
         }
- 
+
         $header.addClass('menu-open');
         $menuToggle.attr('aria-expanded', 'true');
- 
-        // 1. Expose panel to assistive technology & keyboard
+
         setPanelInert(false);
- 
-        // 2. Move focus into panel FIRST before marking background inert.
-        // This prevents the browser from resetting focus to document.body when .menu-toggle's container is inerted.
         focusCloseButton();
- 
-        // 3. Make all background content inert
         setBackgroundInert(true);
- 
-        // 4. Reinforce focus on close button across execution ticks and paint frames
         focusCloseButton();
- 
+
         window.requestAnimationFrame(function () {
             if ($header.hasClass('menu-open')) {
                 focusCloseButton();
             }
         });
- 
+
         setTimeout(function () {
             if ($header.hasClass('menu-open')) {
                 focusCloseButton();
             }
         }, 10);
- 
+
         setTimeout(function () {
             if ($header.hasClass('menu-open')) {
                 focusCloseButton();
             }
         }, 50);
- 
+
         setTimeout(function () {
             if ($header.hasClass('menu-open')) {
                 focusCloseButton();
             }
         }, 150);
     }
- 
+
     function closeMenu(returnFocus) {
         if (!$header.hasClass('menu-open')) {
             return;
         }
- 
+
         if (returnFocus === undefined) {
             returnFocus = true;
         }
- 
+
         $header.removeClass('menu-open');
         $menuToggle.attr('aria-expanded', 'false');
         $mobileNavigation.find('.menu-close').removeClass('has-focus');
- 
-        // 1. Re-enable background content BEFORE moving focus
+
         setBackgroundInert(false);
- 
-        // 2. Return focus to menu toggle before making panel inert
+
         if (returnFocus && $menuToggle.length && $menuToggle.is(':visible')) {
             var toggleBtn = $menuToggle.get(0);
             if (toggleBtn) {
@@ -398,12 +383,10 @@ jQuery(function ($) {
                 }, 50);
             }
         }
- 
-        // 3. Make mobile navigation panel inert & hidden
+
         setPanelInert(true);
     }
- 
-    // Toggle menu
+
     $menuToggle.on('click', function (event) {
         event.preventDefault();
         if ($header.hasClass('menu-open')) {
@@ -412,24 +395,20 @@ jQuery(function ($) {
             openMenu();
         }
     });
- 
-    // Close button
+
     $mobileNavigation.find('.menu-close').on('click', function (event) {
         event.preventDefault();
         closeMenu(true);
     });
- 
-    // Overlay click
+
     $('.overlay').on('click', function () {
         closeMenu(true);
     });
- 
-    // Mobile navigation link click
+
     $mobileNavigation.find('a').on('click', function () {
         closeMenu(false);
     });
- 
-    // Outside click
+
     $(document).on('click', function (event) {
         if (
             $header.hasClass('menu-open') &&
@@ -438,27 +417,23 @@ jQuery(function ($) {
             closeMenu(true);
         }
     });
- 
-    // Native dialog cancel event (e.g. Escape key on <dialog>)
+
     $mobileNavigation.on('cancel', function (event) {
         event.preventDefault();
         closeMenu(true);
     });
- 
-    // Keyboard navigation: Escape to dismiss & Tab focus trap
+
     $(document).on('keydown', function (event) {
         if (!$header.hasClass('menu-open')) {
             return;
         }
- 
-        // Escape closes menu
+
         if (event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) {
             event.preventDefault();
             closeMenu(true);
             return;
         }
- 
-        // Tab focus trap inside panel
+
         if (event.key === 'Tab' || event.keyCode === 9) {
             var focusable = getFocusableElements();
             if (!focusable.length) {
@@ -469,31 +444,27 @@ jQuery(function ($) {
                 }
                 return;
             }
- 
+
             var firstEl = focusable[0];
             var lastEl = focusable[focusable.length - 1];
             var active = document.activeElement;
- 
-            // If focus is outside panel, pull it in
+
             if (!$.contains(mobileNav, active) && active !== mobileNav) {
                 event.preventDefault();
                 (event.shiftKey ? lastEl : firstEl).focus({ preventScroll: true });
                 return;
             }
- 
+
             if (event.shiftKey && (active === firstEl || active === mobileNav)) {
-                // Shift+Tab on first element wraps to last element
                 event.preventDefault();
                 lastEl.focus({ preventScroll: true });
             } else if (!event.shiftKey && (active === lastEl || active === mobileNav)) {
-                // Tab on last element wraps to first element
                 event.preventDefault();
                 firstEl.focus({ preventScroll: true });
             }
         }
     });
- 
-    // Safety net: if focus lands outside while open, restore to close button
+
     $(document).on('focusin', function (event) {
         if (
             $header.hasClass('menu-open') &&
@@ -503,38 +474,38 @@ jQuery(function ($) {
             focusCloseButton();
         }
     });
- 
-    // Remove focus highlight class on blur
+
     $mobileNavigation.find('.menu-close').on('blur', function () {
         $(this).removeClass('has-focus');
     });
- 
-    // Reset on desktop resize
+
     $(window).on('resize', function () {
         if (window.innerWidth > 991 && $header.hasClass('menu-open')) {
             closeMenu(false);
         }
     });
- 
-    // Initial state: closed menu is inert and aria-hidden
+
     setPanelInert(true);
 });
 
 
 // Slider js //
 document.addEventListener("DOMContentLoaded", function () {
-
     const sliderTrack = document.querySelector(".research-track");
     const sliderItems = document.querySelectorAll(".research-slide");
     const previousButton = document.querySelector(".research-prev");
     const nextButton = document.querySelector(".research-next");
     const paginationDots = document.querySelectorAll(".research-dot");
+    const sliderArea = document.querySelector(".research-slider");
+
+    if (!sliderTrack || !sliderItems.length || !previousButton || !nextButton || !sliderArea) {
+        return;
+    }
 
     let activeSlide = 0;
     let autoPlay;
 
     function showSlide(index) {
-
         if (index >= sliderItems.length) {
             activeSlide = 0;
         } else if (index < 0) {
@@ -549,11 +520,8 @@ document.addEventListener("DOMContentLoaded", function () {
         sliderTrack.style.transform =
             `translateX(-${activeSlide * (slideWidth + gap)}px)`;
 
-        paginationDots.forEach(function (dot, index) {
-            dot.classList.toggle(
-                "active",
-                index === activeSlide
-            );
+        paginationDots.forEach(function (dot, idx) {
+            dot.classList.toggle("active", idx === activeSlide);
         });
     }
 
@@ -576,12 +544,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     paginationDots.forEach(function (dot, index) {
-
         dot.addEventListener("click", function () {
             showSlide(index);
             restartAutoPlay();
         });
-
     });
 
     function startAutoPlay() {
@@ -599,20 +565,15 @@ document.addEventListener("DOMContentLoaded", function () {
         startAutoPlay();
     }
 
-    const sliderArea = document.querySelector(".research-slider");
-
     sliderArea.addEventListener("mouseenter", stopAutoPlay);
     sliderArea.addEventListener("mouseleave", startAutoPlay);
 
-    /* Initial slide */
     showSlide(0);
     startAutoPlay();
 
-    /* Recalculate on resize */
     window.addEventListener("resize", function () {
         showSlide(activeSlide);
     });
-
 });
 
 
@@ -644,35 +605,34 @@ jQuery(function ($) {
     });
 });
 
-// Write JQuery Code Here
- jQuery(document).ready(function () {
 
-    // Testimonials Slider
-    jQuery('.testimonial-slider').slick({
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        infinite: true,
-        arrows: false,
-        dots: true,
-        autoplay: false,
-        speed: 600,
-
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 1
+// Testimonials Slider
+jQuery(document).ready(function () {
+    if (jQuery.fn.slick && jQuery('.testimonial-slider').length) {
+        jQuery('.testimonial-slider').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            infinite: true,
+            arrows: false,
+            dots: true,
+            autoplay: false,
+            speed: 600,
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                },
+                {
+                    breakpoint: 767,
+                    settings: {
+                        slidesToShow: 1
+                    }
                 }
-            },
-            {
-                breakpoint: 767,
-                settings: {
-                    slidesToShow: 1
-                }
-            }
-        ]
-    });
-
+            ]
+        });
+    }
 });
 
 
@@ -710,555 +670,217 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Webinar Slider
 (function (window) {
-  'use strict';
+    'use strict';
 
-  function initWebinarSlider(section) {
-    if (!section || section.dataset.sliderInitialized === 'true') {
-      return;
-    }
-
-    var viewport = section.querySelector('[data-slider-viewport]');
-    var track = section.querySelector('[data-slider-track]');
-    var prevBtn = section.querySelector('[data-slider-action="prev"]');
-    var nextBtn = section.querySelector('[data-slider-action="next"]');
-    var pagination = section.querySelector('[data-slider-pagination]');
-
-    if (!viewport || !track) return;
-
-    var originalCards = Array.prototype.slice.call(
-      track.querySelectorAll('[data-slider-item]:not([data-slider-clone])')
-    );
-    var N = originalCards.length;
-    if (N === 0) return;
-
-    section.dataset.sliderInitialized = 'true';
-
-    // Remove existing clones if re-initializing
-    var existingClones = track.querySelectorAll('[data-slider-clone]');
-    existingClones.forEach(function (c) {
-      c.remove();
-    });
-
-    // Clone cards before and after in exact order for infinite looping
-    var firstRealCard = originalCards[0];
-    originalCards.forEach(function (card) {
-      var cloneBefore = card.cloneNode(true);
-      cloneBefore.setAttribute('data-slider-clone', 'true');
-      cloneBefore.classList.remove('is-active');
-      track.insertBefore(cloneBefore, firstRealCard);
-    });
-
-    originalCards.forEach(function (card) {
-      var cloneAfter = card.cloneNode(true);
-      cloneAfter.setAttribute('data-slider-clone', 'true');
-      cloneAfter.classList.remove('is-active');
-      track.appendChild(cloneAfter);
-    });
-
-    var allCards = Array.prototype.slice.call(track.querySelectorAll('[data-slider-item]'));
-    var currentIndex = N;
-    var isTransitioning = false;
-    var startX = 0;
-    var isDragging = false;
-
-    // Render Pagination Dots
-    function buildPagination() {
-      if (!pagination) return;
-      pagination.innerHTML = '';
-      for (var i = 0; i < N; i++) {
-        (function (realIndex) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'iq-pagination-dot' + (realIndex === 0 ? ' is-active' : '');
-          dot.setAttribute('data-slider-dot-index', realIndex);
-          dot.setAttribute('aria-label', 'Go to slide ' + (realIndex + 1));
-          dot.addEventListener('click', function () {
-            if (isTransitioning) return;
-            currentIndex = N + realIndex;
-            updateSlider(true);
-          });
-          pagination.appendChild(dot);
-        })(i);
-      }
-    }
-
-    function updateSlider(animate) {
-      track.style.transition = animate 
-        ? 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)' 
-        : 'none';
-
-      var inactiveCard = track.querySelector('[data-slider-item]:not(.is-active)');
-      var cardWidth = inactiveCard ? inactiveCard.offsetWidth : 297;
-      var gap = parseFloat(window.getComputedStyle(track).gap) || 24;
-      var moveDistance = (cardWidth + gap) * currentIndex;
-      track.style.transform = 'translateX(-' + moveDistance + 'px)';
-
-      var realActive = ((currentIndex % N) + N) % N;
-
-      // Active state updates
-      allCards.forEach(function (card, idx) {
-        card.classList.toggle('is-active', idx === currentIndex);
-      });
-
-      if (pagination) {
-        var dots = pagination.querySelectorAll('.iq-pagination-dot');
-        dots.forEach(function (dot, i) {
-          dot.classList.toggle('is-active', i === realActive);
-        });
-      }
-
-      if (prevBtn) prevBtn.disabled = false;
-      if (nextBtn) nextBtn.disabled = false;
-    }
-
-    // Seamless loop reset
-    track.addEventListener('transitionend', function (e) {
-      if (e.target !== track) return;
-      isTransitioning = false;
-
-      if (currentIndex >= 2 * N) {
-        currentIndex = currentIndex - N;
-        updateSlider(false);
-      } else if (currentIndex < N) {
-        currentIndex = currentIndex + N;
-        updateSlider(false);
-      }
-    });
-
-    // Card click navigation
-    allCards.forEach(function (card, idx) {
-      card.addEventListener('click', function (e) {
-        if (idx !== currentIndex) {
-          e.preventDefault();
-          if (isTransitioning) return;
-          isTransitioning = true;
-          currentIndex = idx;
-          updateSlider(true);
+    function initWebinarSlider(section) {
+        if (!section || section.dataset.sliderInitialized === 'true') {
+            return;
         }
-      });
-    });
 
-    function slideNext() {
-      if (isTransitioning) return;
-      isTransitioning = true;
-      currentIndex++;
-      updateSlider(true);
+        var viewport = section.querySelector('[data-slider-viewport]');
+        var track = section.querySelector('[data-slider-track]');
+        var prevBtn = section.querySelector('[data-slider-action="prev"]');
+        var nextBtn = section.querySelector('[data-slider-action="next"]');
+        var pagination = section.querySelector('[data-slider-pagination]');
+
+        if (!viewport || !track) return;
+
+        var originalCards = Array.prototype.slice.call(
+            track.querySelectorAll('[data-slider-item]:not([data-slider-clone])')
+        );
+        var N = originalCards.length;
+        if (N === 0) return;
+
+        section.dataset.sliderInitialized = 'true';
+
+        var existingClones = track.querySelectorAll('[data-slider-clone]');
+        existingClones.forEach(function (c) {
+            c.remove();
+        });
+
+        var firstRealCard = originalCards[0];
+        originalCards.forEach(function (card) {
+            var cloneBefore = card.cloneNode(true);
+            cloneBefore.setAttribute('data-slider-clone', 'true');
+            cloneBefore.classList.remove('is-active');
+            track.insertBefore(cloneBefore, firstRealCard);
+        });
+
+        originalCards.forEach(function (card) {
+            var cloneAfter = card.cloneNode(true);
+            cloneAfter.setAttribute('data-slider-clone', 'true');
+            cloneAfter.classList.remove('is-active');
+            track.appendChild(cloneAfter);
+        });
+
+        var allCards = Array.prototype.slice.call(track.querySelectorAll('[data-slider-item]'));
+        var currentIndex = N;
+        var isTransitioning = false;
+        var startX = 0;
+        var isDragging = false;
+
+        function buildPagination() {
+            if (!pagination) return;
+            pagination.innerHTML = '';
+            for (var i = 0; i < N; i++) {
+                (function (realIndex) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'iq-pagination-dot' + (realIndex === 0 ? ' is-active' : '');
+                    dot.setAttribute('data-slider-dot-index', realIndex);
+                    dot.setAttribute('aria-label', 'Go to slide ' + (realIndex + 1));
+                    dot.addEventListener('click', function () {
+                        if (isTransitioning) return;
+                        currentIndex = N + realIndex;
+                        updateSlider(true);
+                    });
+                    pagination.appendChild(dot);
+                })(i);
+            }
+        }
+
+        function updateSlider(animate) {
+            track.style.transition = animate
+                ? 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)'
+                : 'none';
+
+            var inactiveCard = track.querySelector('[data-slider-item]:not(.is-active)');
+            var cardWidth = inactiveCard ? inactiveCard.offsetWidth : 297;
+            var gap = parseFloat(window.getComputedStyle(track).gap) || 24;
+            var moveDistance = (cardWidth + gap) * currentIndex;
+            track.style.transform = 'translateX(-' + moveDistance + 'px)';
+
+            var realActive = ((currentIndex % N) + N) % N;
+
+            allCards.forEach(function (card, idx) {
+                card.classList.toggle('is-active', idx === currentIndex);
+            });
+
+            if (pagination) {
+                var dots = pagination.querySelectorAll('.iq-pagination-dot');
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === realActive);
+                });
+            }
+
+            if (prevBtn) prevBtn.disabled = false;
+            if (nextBtn) nextBtn.disabled = false;
+        }
+
+        track.addEventListener('transitionend', function (e) {
+            if (e.target !== track) return;
+            isTransitioning = false;
+
+            if (currentIndex >= 2 * N) {
+                currentIndex = currentIndex - N;
+                updateSlider(false);
+            } else if (currentIndex < N) {
+                currentIndex = currentIndex + N;
+                updateSlider(false);
+            }
+        });
+
+        allCards.forEach(function (card, idx) {
+            card.addEventListener('click', function (e) {
+                if (idx !== currentIndex) {
+                    e.preventDefault();
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentIndex = idx;
+                    updateSlider(true);
+                }
+            });
+        });
+
+        function slideNext() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            currentIndex++;
+            updateSlider(true);
+        }
+
+        function slidePrev() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            currentIndex--;
+            updateSlider(true);
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                slideNext();
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                slidePrev();
+            });
+        }
+
+        viewport.addEventListener('mousedown', function (e) {
+            isDragging = true;
+            startX = e.pageX;
+            viewport.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mouseup', function (e) {
+            if (!isDragging) return;
+            isDragging = false;
+            viewport.classList.remove('is-dragging');
+            var diff = e.pageX - startX;
+            if (diff < -45) slideNext();
+            else if (diff > 45) slidePrev();
+        });
+
+        viewport.addEventListener('touchstart', function (e) {
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', function (e) {
+            var endX = e.changedTouches[0].clientX;
+            var diff = endX - startX;
+            if (diff < -40) slideNext();
+            else if (diff > 40) slidePrev();
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+            updateSlider(false);
+        });
+
+        buildPagination();
+        updateSlider(false);
     }
 
-    function slidePrev() {
-      if (isTransitioning) return;
-      isTransitioning = true;
-      currentIndex--;
-      updateSlider(true);
+    function initWebinarSliders(root) {
+        var scope = root || document;
+        var sections = scope.querySelectorAll('[data-slider-root]');
+        sections.forEach(function (sec) {
+            initWebinarSlider(sec);
+        });
     }
 
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        slideNext();
-      });
+    window.iQuantiInitWebinarSliders = initWebinarSliders;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+            initWebinarSliders(document);
+        });
+    } else {
+        initWebinarSliders(document);
     }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        slidePrev();
-      });
-    }
-
-    // Drag & Touch gestures
-    viewport.addEventListener('mousedown', function (e) {
-      isDragging = true;
-      startX = e.pageX;
-      viewport.classList.add('is-dragging');
-    });
-
-    window.addEventListener('mouseup', function (e) {
-      if (!isDragging) return;
-      isDragging = false;
-      viewport.classList.remove('is-dragging');
-      var diff = e.pageX - startX;
-      if (diff < -45) slideNext();
-      else if (diff > 45) slidePrev();
-    });
-
-    viewport.addEventListener('touchstart', function (e) {
-      startX = e.touches[0].clientX;
-    }, { passive: true });
-
-    viewport.addEventListener('touchend', function (e) {
-      var endX = e.changedTouches[0].clientX;
-      var diff = endX - startX;
-      if (diff < -40) slideNext();
-      else if (diff > 40) slidePrev();
-    }, { passive: true });
-
-    window.addEventListener('resize', function () {
-      updateSlider(false);
-    });
-
-    buildPagination();
-    updateSlider(false);
-  }
-
-  function initWebinarSliders(root) {
-    var scope = root || document;
-    var sections = scope.querySelectorAll('[data-slider-root]');
-    sections.forEach(function (sec) {
-      initWebinarSlider(sec);
-    });
-  }
-
-  window.iQuantiInitWebinarSliders = initWebinarSliders;
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      initWebinarSliders(document);
-    });
-  } else {
-    initWebinarSliders(document);
-  }
 })(window);
- 
 
 
-// Sticky Contact Form JS 
-// (function (window, document) {
-//     'use strict';
-
-//     var MQ = '(min-width: 1024px)';
-//     var TOP_GAP = 24;
-//     var BOTTOM_GAP = 0; // Bottom ki extra space hatane ke liye 0 kiya gaya hai
-//     var END_CLASS = 'sticky-contact-end';
-//     var HEADER_MOTION_MS = 350;
-
-//     function initStickyContactForm(form) {
-//         if (!form || form.getAttribute('data-sticky-contact-init') === 'true') {
-//             return;
-//         }
-
-//         form.setAttribute('data-sticky-contact-init', 'true');
-
-//         var footer = document.querySelector('.site-footer');
-//         var header = document.querySelector('.site-header');
-//         var media = window.matchMedia(MQ);
-//         var slot = document.createElement('div');
-//         slot.className = 'sticky-contact-form-slot';
-//         slot.setAttribute('aria-hidden', 'true');
-//         form.parentNode.insertBefore(slot, form);
-
-//         var metrics = {
-//             top: 0,
-//             left: 0,
-//             width: 0,
-//             height: 0
-//         };
-//         var ticking = false;
-//         var headerMotionUntil = 0;
-//         var headerMotionRaf = 0;
-//         var lenisBound = false;
-
-//         function clearPinned() {
-//             form.classList.remove('is-sticky-fixed', 'is-sticky-bottom', 'has-scroll-bg');
-//             form.style.position = '';
-//             form.style.top = '';
-//             form.style.left = '';
-//             form.style.width = '';
-//             form.style.marginLeft = '';
-//             form.style.maxHeight = '';
-//             slot.style.display = '';
-//             slot.style.height = '';
-//             slot.style.width = '';
-//         }
-
-//         function headerOffset() {
-//             if (!header) {
-//                 header = document.querySelector('.site-header');
-//             }
-//             if (!header) {
-//                 return TOP_GAP;
-//             }
-
-//             if (
-//                 header.classList.contains('header-hidden') &&
-//                 performance.now() >= headerMotionUntil
-//             ) {
-//                 return TOP_GAP;
-//             }
-
-//             var bottom = Math.ceil(header.getBoundingClientRect().bottom);
-//             if (bottom <= 0) {
-//                 return TOP_GAP;
-//             }
-
-//             return bottom + 12;
-//         }
-
-//         function boundaryStopY(el, formHeight, scrollY, useBottom, gap) {
-//             if (!el) {
-//                 return Number.POSITIVE_INFINITY;
-//             }
-//             var rect = el.getBoundingClientRect();
-//             var edgeY = useBottom
-//                 ? rect.bottom + scrollY
-//                 : rect.top + scrollY;
-//             return edgeY - formHeight - gap;
-//         }
-
-//         function resolveStopY(formHeight, scrollY, startY) {
-//             var stopY = Number.POSITIVE_INFINITY;
-//             var customSel = form.getAttribute('data-sticky-end');
-
-//             if (customSel) {
-//                 try {
-//                     var customEl = document.querySelector(customSel);
-//                     var candidate = boundaryStopY(
-//                         customEl,
-//                         formHeight,
-//                         scrollY,
-//                         true,
-//                         BOTTOM_GAP
-//                     );
-//                     if (candidate > startY) {
-//                         stopY = Math.min(stopY, candidate);
-//                     }
-//                 } catch (err) {
-//                     // Invalid selector
-//                 }
-//             }
-
-//             var endNodes = document.querySelectorAll('.' + END_CLASS);
-//             for (var i = 0; i < endNodes.length; i++) {
-//                 var candidateEnd = boundaryStopY(
-//                     endNodes[i],
-//                     formHeight,
-//                     scrollY,
-//                     true,
-//                     BOTTOM_GAP
-//                 );
-//                 if (candidateEnd > startY) {
-//                     stopY = Math.min(stopY, candidateEnd);
-//                 }
-//             }
-
-//             // Footer ke upar thoda gap (TOP_GAP) banaye rakhega
-//             var candidateFooter = boundaryStopY(
-//                 footer,
-//                 formHeight,
-//                 scrollY,
-//                 false,
-//                 TOP_GAP
-//             );
-//             if (candidateFooter > startY) {
-//                 stopY = Math.min(stopY, candidateFooter);
-//             }
-
-//             return stopY;
-//         }
-
-//         function measure() {
-//             clearPinned();
-//             if (!media.matches) {
-//                 return;
-//             }
-
-//             var rect = form.getBoundingClientRect();
-//             metrics.top = rect.top + window.pageYOffset;
-//             metrics.left = rect.left + window.pageXOffset;
-//             metrics.width = rect.width;
-//             metrics.height = rect.height;
-//         }
-
-//         function update() {
-//             if (!media.matches) {
-//                 clearPinned();
-//                 return;
-//             }
-
-//             var scrollY = window.pageYOffset;
-//             if (
-//                 window.iquantiLenis &&
-//                 typeof window.iquantiLenis.scroll === 'number'
-//             ) {
-//                 scrollY = Math.max(0, window.iquantiLenis.scroll);
-//             }
-
-//             var topOffset = headerOffset();
-//             var heroSection = form.closest('.iq-split-hero-section, .iq-contact-section');
-//             var nextSection = document.querySelector('.iq-contact-content-section') || (heroSection ? heroSection.nextElementSibling : null);
-//             var inNextSection = false;
-
-//             if (nextSection) {
-//                 var nextRect = nextSection.getBoundingClientRect();
-//                 if (nextRect.top <= topOffset + 60) {
-//                     inNextSection = true;
-//                 }
-//             } else if (heroSection) {
-//                 var heroRect = heroSection.getBoundingClientRect();
-//                 if (heroRect.bottom <= topOffset + (metrics.height / 2)) {
-//                     inNextSection = true;
-//                 }
-//             }
-
-//             var pad = 20;
-//             var padX = inNextSection ? pad : 0;
-
-//             if (inNextSection) {
-//                 form.classList.add('has-scroll-bg');
-//             } else {
-//                 form.classList.remove('has-scroll-bg');
-//             }
-
-//             var start = metrics.top - topOffset;
-
-//             if (scrollY < start) {
-//                 clearPinned();
-//                 return;
-//             }
-
-//             slot.style.display = 'block';
-//             slot.style.height = metrics.height + 'px';
-//             slot.style.width = metrics.width + 'px';
-
-//             form.classList.add('is-sticky-fixed');
-//             form.style.position = 'fixed';
-//             form.style.left = (metrics.left - padX) + 'px';
-//             form.style.width = (metrics.width + (padX * 2)) + 'px';
-//             form.style.marginLeft = '0';
-//             form.style.maxHeight =
-//                 'calc(100vh - ' + (topOffset + TOP_GAP) + 'px)';
-
-//             // has-scroll-bg lagne ke baad actual rendered height measure karein
-//             var formHeight = form.getBoundingClientRect().height || metrics.height;
-//             var stopY = resolveStopY(formHeight, scrollY, start);
-
-//             if (scrollY + topOffset >= stopY) {
-//                 form.classList.add('is-sticky-bottom');
-//                 form.style.top = (stopY - scrollY) + 'px';
-//             } else {
-//                 form.classList.remove('is-sticky-bottom');
-//                 form.style.top = topOffset + 'px';
-//             }
-//         }
-
-//         function requestUpdate() {
-//             if (ticking) {
-//                 return;
-//             }
-//             ticking = true;
-//             window.requestAnimationFrame(function () {
-//                 ticking = false;
-//                 update();
-//             });
-//         }
-
-//         function followHeaderMotion() {
-//             headerMotionUntil = performance.now() + HEADER_MOTION_MS;
-//             if (headerMotionRaf) {
-//                 return;
-//             }
-
-//             function tick() {
-//                 update();
-//                 if (performance.now() < headerMotionUntil) {
-//                     headerMotionRaf = window.requestAnimationFrame(tick);
-//                 } else {
-//                     headerMotionRaf = 0;
-//                     update();
-//                 }
-//             }
-
-//             headerMotionRaf = window.requestAnimationFrame(tick);
-//         }
-
-//         function onResize() {
-//             measure();
-//             update();
-//         }
-
-//         function onHeaderClassChange() {
-//             followHeaderMotion();
-//         }
-
-//         function bindLenisScroll() {
-//             if (
-//                 lenisBound ||
-//                 !window.iquantiLenis ||
-//                 typeof window.iquantiLenis.on !== 'function'
-//             ) {
-//                 return !!lenisBound;
-//             }
-//             window.iquantiLenis.on('scroll', requestUpdate);
-//             lenisBound = true;
-//             return true;
-//         }
-
-//         function watchLenis() {
-//             if (bindLenisScroll()) {
-//                 return;
-//             }
-
-//             document.addEventListener('iquanti:lenisready', function onReady() {
-//                 document.removeEventListener('iquanti:lenisready', onReady);
-//                 bindLenisScroll();
-//             });
-//         }
-
-//         measure();
-//         update();
-//         watchLenis();
-
-//         window.addEventListener('scroll', requestUpdate, { passive: true });
-//         window.addEventListener('resize', onResize);
-//         if (typeof media.addEventListener === 'function') {
-//             media.addEventListener('change', onResize);
-//         } else if (typeof media.addListener === 'function') {
-//             media.addListener(onResize);
-//         }
-
-//         if (header && typeof window.MutationObserver === 'function') {
-//             var observer = new window.MutationObserver(onHeaderClassChange);
-//             observer.observe(header, {
-//                 attributes: true,
-//                 attributeFilter: ['class']
-//             });
-//         }
-//     }
-
-//     function boot() {
-//         var forms = document.querySelectorAll('.sticky-contact-form');
-//         for (var i = 0; i < forms.length; i++) {
-//             initStickyContactForm(forms[i]);
-//         }
-//     }
-
-//     if (document.readyState === 'loading') {
-//         document.addEventListener('DOMContentLoaded', boot);
-//     } else {
-//         boot();
-//     }
-// })(window, document);
-
-
-/**
- * Keep .sticky-contact-form pinned while scrolling until an end boundary.
- *
- * End points (earliest wins):
- * - [data-sticky-end] selector on the form → that element's bottom
- * - .sticky-contact-end → that element's bottom
- * - .site-footer → footer top (fallback; do not overlap footer)
- *
- * Top offset tracks .site-header visibility for every reveal path
- * (scroll up, top-edge hover, class toggles) including its CSS transition.
- *
- * Native CSS sticky cannot span past .iq-contact-section (separate sibling content).
- */
+// Sticky Contact Form JS
 (function (window, document) {
     'use strict';
 
     var MQ = '(min-width: 1024px)';
     var TOP_GAP = 24;
-    var BOTTOM_GAP = 0; // Bottom ki extra space hatane ke liye 0 kiya gaya hai
+    var BOTTOM_GAP = 0;
     var END_CLASS = 'sticky-contact-end';
     var HEADER_MOTION_MS = 350;
     var PAST_FIRST_SECTION_CLASS = 'is-passed-first-section';
@@ -1380,7 +1002,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            // Footer ke upar thoda gap (TOP_GAP) banaye rakhega
             var candidateFooter = boundaryStopY(
                 footer,
                 formHeight,
@@ -1580,6 +1201,39 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 })(window, document);
 
-$(document).ready(function () {
 
-});
+// Sticky Mobile Contact Form (Works on Real Mobile + DevTools 100% Zoom)
+var $stickyContactBtn = $('.iq-sticky-contact-btn');
+
+if ($stickyContactBtn.length) {
+  function updateStickyButton() {
+    var scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    // 1. Scroll threshold check
+    if (scrollPos > 80) {
+      $stickyContactBtn.addClass('is-scrolled');
+    } else {
+      $stickyContactBtn.removeClass('is-scrolled');
+    }
+
+    // 2. Visible viewport ke bottom par pin rakhein (DevTools 100% zoom / mobile address bar fix)
+    if (window.visualViewport) {
+      var vv = window.visualViewport;
+      var layoutHeight = document.documentElement.clientHeight;
+      var hiddenBottom = layoutHeight - (vv.height + vv.offsetTop);
+
+      // Agar viewport ka niche wala hissa monitor se kat raha hai, toh button ko upar shift karein
+      var bottomOffset = Math.max(20, hiddenBottom + 20);
+      $stickyContactBtn.css('bottom', bottomOffset + 'px');
+    }
+  }
+
+  $(window).on('scroll resize', updateStickyButton);
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateStickyButton);
+    window.visualViewport.addEventListener('scroll', updateStickyButton);
+  }
+
+  updateStickyButton();
+}
