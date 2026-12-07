@@ -137,7 +137,7 @@
     width: 100%;
     overflow: hidden;
     border-radius: 7px 7px 0 0;
-    height: 244px;
+    aspect-ratio: 402 / 244;
 }
 
 .media-content-card-front-media img {
@@ -356,7 +356,6 @@
     top: 60%;
     left: -40%;
 }
-
 
 
 /* ========================================

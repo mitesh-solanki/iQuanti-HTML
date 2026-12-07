@@ -234,16 +234,16 @@
 
 /* ==========================================================================
    PAGINATION DOTS (ALIGNED UNDER CARD 1)
-   ========================================================================== */
+========================================================================== */
 .peek-slider-section .peek-slider-pagination,
 .iq-webinar-slider-section .iq-webinar-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-    width: 404px;
-    margin-left: max(0px, calc((100% - 1260px) / 2)) !important;
-    margin-top: 12px !important;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        width: 404px;
+        margin-left: calc(max(0px, calc((100% - 1260px) / 2))) !important;
+        margin-top: 12px !important;
 }
 
 .peek-slider-section .iq-pagination-dot,

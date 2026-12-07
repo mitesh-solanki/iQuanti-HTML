@@ -506,12 +506,24 @@
 .case-study-hero-section  .hero-content {
     width: 40%;
 }
-
+.case-studies-content-showcase-section,
+.blog-content-showcase-section {
+    background-image: url("../../assets/images/case-studies-content-showcase-checks-line.svg.svg");
+}
 /* Report and White Paper Banner CSS  */
 .report-and-white-paper-hero-section .hero-content {
     width: 44%;
 }
 
+
+/* Blog Page CSS */
+.blog-hero-section  {
+    background-image: url("../../assets/images/blog-listing-banner-image.webp");
+}
+
+.blog-hero-section .hero-content {
+    max-width: 484px;
+}
 
 
 /* ==========================================================
