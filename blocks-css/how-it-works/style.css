@@ -428,8 +428,10 @@
         left: 24px;
     }
 
-    .iq-vertical-timeline-curve-tab .timeline-curve-tab-item:nth-child(3) .timeline-curve-tab-icon {
-        display: flex;
+    .iq-vertical-timeline-curve-tab .timeline-curve-tab-item:nth-child(3) .timeline-curve-tab-icon,
+    .iq-vertical-timeline-curve-tab .timeline-curve-tab-item:nth-child(3):not(.curve-active.active) .timeline-curve-tab-icon {
+        display: inline-flex;
+ 
     }
 
     .iq-vertical-timeline-curve-tab .timeline-curve-tab-item:nth-child(3) .timeline-curve-tab-content {

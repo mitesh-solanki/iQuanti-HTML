@@ -321,6 +321,7 @@ h2,
 ======================================== */
 
 .body-text-reg,
+.sm-text-reg,
 .text-w-reg {
     font-weight: 400 !important;
 }
