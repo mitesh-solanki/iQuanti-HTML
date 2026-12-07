@@ -48,7 +48,7 @@
 }
 
 .hero-section.has-dark-bg .hero-content .sub-head-2 {
-    color: var(--color-cool-gray);
+    color: var(--color-off-white);
 }
 
 .hero-section.has-dark-bg .hero-content .sub-head-2:not(:last-child) {
@@ -425,6 +425,10 @@
     background-image: url("../../assets/images/about-checks-line-bg-sec-wrap-2.svg");
 }
 
+.about-hero-section.hero-section.has-dark-bg .sub-head-2 {
+    color: var(--color-cool-gray)
+}
+
 .about-hero-section .hero-grid .hero-content {
     width: 42%;
 }
@@ -497,6 +501,11 @@
     color: inherit;
 }
 
+
+
+.case-study-hero-section  .hero-content {
+    width: 40%;
+}
 
 
 /* ==========================================================

@@ -80,7 +80,6 @@
     perspective: 1400px;
     min-width: 0;
     max-width: 100%;
-    overflow: hidden;
 }
 
 .media-content-card-inner {
@@ -127,7 +126,7 @@
 
 .media-content-card:hover .media-content-card-front,
 .media-content-card:hover .media-content-card-back {
-     box-shadow: 0 10px 16px rgba(0,0,0,0.1)
+     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
 
 .media-content-card:hover {
@@ -157,7 +156,6 @@
 
 .media-content-card:hover {
     transform:  translateY(-8px) scale(1.02) translateZ(0) !important;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
 
 .media-content-card .media-content-card-front-body {
@@ -313,6 +311,16 @@
 .filter-media-content-card-grid .media-content-card .media-content-card-front-title {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+}
+
+/* Case Study Content Show Case Section */
+.content-showcase-section .content-showcase-blurb-left-top {
+    top: 10%;
+}
+
+.content-showcase-section .content-showcase-blurb-right-center {
+    top: 20%;
+    right: 0;
 }
 
 /* ========================================

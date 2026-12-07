@@ -718,6 +718,10 @@ body.motion-paused .glow-bg span {
     margin-bottom: 0 !important;
 } 
 
+.iq-mt-0 {
+    margin-top: 0 !important;
+}
+
 .iq-pb-default {
     padding-bottom: 120px !important;
 }
