@@ -1,62 +1,8 @@
-/* =========================================================
-   GLOBAL DESIGN TOKENS
-   ========================================================= */
-:root {
-  --color-primary-blue: #0073ea;
-  --color-accent-orange: #f47920;
-  --color-heading-dark: #2c313a;
-  --color-body-text: #4a505c;
-  --color-muted-text: #6c7380;
-  --color-border-subtle: #e6e9ef;
-  --color-surface-white: #ffffff;
-
-  /* Ambient Page Glow */
-  --ambient-blue-glow: rgba(168, 212, 255, 0.32);
-
-  /* Radii */
-  --radius-card: 12px;
-
-  /* Typography */
-  --font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --transition-fast: 0.2s ease;
-}
-
-/* =========================================================
-   BASE & AMBIENT PAGE BACKGROUND
-   ========================================================= */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-family-base);
-  color: var(--color-body-text);
-  background-color: #ffffff;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-.page-ambient-bg {
-  background-image: 
-    radial-gradient(circle at 0% 35%, var(--ambient-blue-glow) 0%, transparent 32%),
-    radial-gradient(circle at 5% 88%, rgba(150, 200, 255, 0.38) 0%, transparent 40%);
-  background-repeat: no-repeat;
-}
-
 
 /* =========================================================
    GLOBAL COMPONENT: STICKY RAIL LAYOUT
    ========================================================= */
 .sticky-rail-section {
-  padding-block: 48px 96px;
 }
 
 .sticky-rail-layout {
@@ -71,7 +17,7 @@ body {
    ========================================================= */
 .sticky-rail-sidebar {
   position: sticky;
-  top: 32px;
+  top: 100px;
 }
 
 .rail-nav {
@@ -93,221 +39,220 @@ body {
 }
 
 .rail-nav-item {
-  border-bottom: 1px solid var(--color-border-subtle);
-  padding-block: 16px;
+  border-bottom: 1px solid var(--color-cool-gray);
+  padding-block: 24px;
 }
 
 .rail-nav-item:first-child {
   padding-top: 0;
 }
 
-.rail-nav-item:last-child {
-  border-bottom: none;
-}
-
 .rail-nav-link {
   display: block;
   text-decoration: none;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  font-weight: 400;
-  color: var(--color-muted-text);
-  transition: color var(--transition-fast);
+  color: var(--color-elevate-gray);
+  transition: color 0.4s ease;
+  max-width: 75%;
 }
 
 .rail-nav-link:hover {
-  color: var(--color-primary-blue);
+  color: #025ec2;
 }
 
 .rail-nav-link.is-active {
-  color: var(--color-primary-blue);
-  font-weight: 600;
+  color: var(--color-electric-blue);
+  font-weight: 900 !important;
 }
+
 
 /* =========================================================
    RIGHT COLUMN: UNIVERSAL CONTENT BLOCKS
    ========================================================= */
-.sticky-rail-main {
-
+.sticky-rail-main h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 16px;
 }
 
-.content-block {
-  margin-bottom: 44px;
-  scroll-margin-top: 32px;
+.sticky-rail-main p {
+    font-size: 18px;
+    line-height: 1.4445;
+    margin-bottom: 24px;
 }
 
-.content-block-intro {
-  margin-bottom: 40px;
-}
 
-.content-block-heading {
-  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--color-heading-dark);
-  margin-bottom: 16px;
-}
-
-.content-block-text {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-body-text);
-  margin-bottom: 16px;
-}
-
-.content-block-text:last-child {
+.sticky-rail-main p:last-child {
   margin-bottom: 0;
 }
 
-.content-block-list {
-  margin: 12px 0 20px 20px;
-  padding-left: 4px;
+.content-block {
+  margin-bottom: 64px;
+  scroll-margin-top: 100px;
 }
 
-.content-block-list li {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-body-text);
-  margin-bottom: 6px;
+.content-block p:has(+ ul) {
+    margin-bottom:0
 }
 
-.content-block-list li strong {
-  font-weight: 600;
-  color: var(--color-heading-dark);
+.sticky-rail-main ul {
+    margin: 16px 0;
+    list-style: none;
 }
 
-/* =========================================================
-   REUSABLE CARD: KPI METRICS
-   ========================================================= */
-.kpi-card {
-  background-color: var(--color-surface-white);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-card);
-  padding: 40px 44px;
-  margin-block: 44px 32px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  box-shadow: 0 4px 20px rgba(18, 26, 42, 0.03);
+ .sticky-rail-main ul li {
+    position: relative;
+    padding: 0 0 0 24px;
+    font-size: 18px;
+    line-height: 1.3335;
+    color: var(--color-slate-grey);
+    font-weight: 900;
+}
+ 
+ .sticky-rail-main ul li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-elevate-gray);
 }
 
-.kpi-card-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+ .sticky-rail-main ul li:last-child {
+    margin-bottom: 0;
 }
 
-.kpi-card-value {
-  font-size: clamp(2.25rem, 3.5vw, 2.875rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--color-primary-blue);
+ .sticky-rail-main strong {
+    line-height: 1.4445;
+    display: inline-block;
+ }
+
+ .sticky-rail-main ul li strong {
+    line-height: 1.3335;
 }
 
-.kpi-card-label {
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--color-muted-text);
-  max-width: 180px;
+/* Bas ye 6 lines — kitne bhi sections hon, sab par kaam karega */
+.rail-nav-list {
+  scroll-target-group: auto;
 }
 
-/* =========================================================
-   REUSABLE CARD: QUOTE / TESTIMONIAL BANNER
-   ========================================================= */
-.quote-card {
-  position: relative;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  padding: 36px 40px;
-  background-color: #1f2433;
-  background-image: var(--quote-bg-image);
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
+.sticky-rail-main .stats-bar-box {
+    margin-bottom: 64px;
 }
 
-.quote-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    95deg,
-    rgba(24, 28, 42, 0.92) 0%,
-    rgba(32, 38, 58, 0.82) 55%,
-    rgba(42, 50, 78, 0.65) 100%
-  );
-  z-index: 1;
-}
-
-.quote-card-content {
-  position: relative;
-  z-index: 2;
-  max-width: 580px;
-}
-
-.quote-card-icon {
-  display: block;
-  margin-bottom: 18px;
-}
-
-.quote-card-text {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 22px;
-}
-
-.quote-card-author {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.quote-card-name {
-  font-style: normal;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-accent-orange);
-}
-
-.quote-card-role {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.75);
-}
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
-@media (max-width: 1024px) {
-  :root {
-    --rail-gap: 48px;
-    --rail-width: 200px;
-  }
+@media(max-width : 1380px) {
+    .sticky-rail-main h2 {
+        font-size: 38px;
+    }
+}
+   
+@media(max-width : 1199px) {
+    .sticky-rail-main h2 {
+        font-size: 34px;
+    }
+
+    .sticky-rail-main p {
+        font-size: 17px;
+    }
+}
+   
+@media (max-width: 1023px) {
+    .sticky-rail-main h2 {
+        font-size: 32px;
+    }
+
+    .sticky-rail-main p {
+        font-size: 16px;
+    }
+
+    .sticky-rail-main ul li {
+        font-size: 16px;
+    }
+
+    .sticky-rail-layout {
+        gap: 48px !important;
+    }
+
+    .sticky-rail-layout { 
+        grid-template-columns: 0.5fr 1fr;
+    }
+
+    .rail-nav {
+        gap: 48px;
+    }
+
+    .rail-nav-link {
+        max-width: 100%;
+    }
+    
+    .content-block {
+        margin-bottom: 48px;
+    }
+
+    .sticky-rail-main .stats-bar-box {
+        margin-bottom: 48px;
+    }
 }
 
-@media (max-width: 768px) {
-  .sticky-rail-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
+@media (max-width: 767px) {
+    .sticky-rail-layout { 
+        grid-template-columns: 1fr;
+    }
 
-  .sticky-rail-sidebar {
-    position: static;
-    background: #f8fafd;
-    padding: 20px;
-    border-radius: var(--radius-card);
-    border: 1px solid var(--color-border-subtle);
-  }
+    .sticky-rail-sidebar {
+        position: relative;
+        top:0;
+        border-radius: 8px;
+        border: 1px solid rgba(102, 105, 112, 0.2) !important;
+        padding: 20px;
+        background: rgba(250, 250, 250, 0.2);
+        backdrop-filter: url(#glass-effect-white) blur(4.8px) brightness(1.06);
+        box-shadow: inset 0 0 0px rgba(255, 255, 255, 0.2), inset -1.41px -1.41px 6px rgba(255, 255, 255, 0.1), 0 0px 0px rgba(0, 0, 0, 0.14);
+    }
 
-  .kpi-card {
-    grid-template-columns: 1fr;
-    padding: 28px 24px;
-    gap: 24px;
-  }
+    .sticky-rail-sidebar::before {
+        content: "";
+        box-shadow: inset 5px 6px 16px #f2f2f2, inset -10px -10px 5px #ffffff;
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        z-index: -1;
+    } 
 
-  .quote-card {
-    padding: 28px 24px;
-  }
+    .rail-nav {
+        gap: 24px;
+    }
+
+    .rail-nav-item {
+        padding-block: 16px;
+    }
+
+    .sticky-rail-main h2 {
+        font-size: 28px;
+    }
+
+    .content-block {
+        margin-bottom: 32px;
+    }
+
+    .rail-nav-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .sticky-rail-main .stats-bar-box {
+        margin-bottom: 32px;
+    }
 }

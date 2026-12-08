@@ -5,9 +5,8 @@
 /* Testimonial Slider Widget */
 
 .testimonial .testimonial-card {
-    margin-bottom: 20px;
     padding: 46px 32px 32px;
-    background-image: url('../../assets/images/testimonial-card-image.webp');
+    background-image: url(../../assets/images/testimonial-card-image.webp);
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
@@ -15,6 +14,13 @@
     border: 1px solid #E0E0E0;
     border-radius: 8px;
     overflow: hidden;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial .testimonial-slide .testimonial-card {
+    margin-bottom: 20px;
 }
 
 .testimonial .testimonial-card::before {
@@ -25,6 +31,10 @@
     height: 100%;
     background-color: #00000020;
     z-index: -1;
+}
+
+.testimonial .testimonial-card .testimonial-content { 
+    margin-bottom: auto;
 }
 
 .testimonial-card .testimonial-quote-icon {
@@ -42,7 +52,7 @@
 }
 
 .testimonial-card .testimonial-author {
-    margin-top: 42px;
+    margin-top: 24px;
     display: inline-flex;
     flex-direction: column;
     gap: 4px;
@@ -50,7 +60,8 @@
     background-color: var(--color-elevate-gray-60);
     border-radius: 4px;
     position: relative;
-    background:#191919;
+    background: #191919;
+    width: fit-content;
 }
 
 .testimonial-author::before {
@@ -72,7 +83,7 @@
 
 .testimonial-card .testimonial-author .testimonial-company-title {
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.2;
     font-weight: 700;
     color: var(--color-off-white);
 }
@@ -136,6 +147,13 @@
     box-sizing: border-box;
 }
 
+/* Case Study Inner Testimonial */
+.case-study-inner-testimonial .testimonial-card{
+    background-image: url(../../assets/images/case-study-inner-testimonial-card-image.webp);
+    min-height: auto;
+}
+
+
 /* ========================================
    RESPONSIVE
 ======================================== */
@@ -144,6 +162,10 @@
     .testimonial-card .testimonial-quote-icon {
        width: 71px;
        height: 47px;
+    }
+
+    .testimonial .testimonial-card {
+        min-height: 400px;
     }
 
 }
@@ -165,8 +187,11 @@
     }
 
     .testimonial .testimonial-card {
-        margin-bottom: 32px;
         padding: 24px;
+    }
+
+    .testimonial .testimonial-slide .testimonial-card {
+      margin-bottom: 32px;
     }
 
     .testimonial-card .testimonial-author {

@@ -1,6 +1,20 @@
 /* ========================================
    CONTENT SHOWCASE BLOCK
 ======================================== */
+.content-showcase-section .pill-tab-button {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+ 
+.content-showcase-section .pill-switch .cta-action:focus-visible,
+.content-showcase-section .pill-tab-button:focus-visible,
+.media-content-card .media-content-card-front-actions .cta-action:focus-visible,
+.media-content-card-back .media-content-card-close:focus-visible,
+.media-content-card-back .media-content-card-actions .cta-action:focus-visible {
+    outline: 3px solid var(--color-electric-blue, #0070E3);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-pure-white, #FFFFFF);
+}
+
 
 /* Pill Switch Widget */
 .pill-switch {

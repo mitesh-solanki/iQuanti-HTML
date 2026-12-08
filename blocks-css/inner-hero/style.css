@@ -1,5 +1,5 @@
-.inner-hero-section {
-
+html:has(.case-studies-inner-page) {
+    scroll-behavior: smooth;
 }
 
 .inner-hero-section .inner-hero {
@@ -45,11 +45,14 @@
         text-align: center;
         margin-inline: auto;
     }
+
+
 }
 
-@media(max-width: 1023px) {
+@media(max-width: 767px) {
     .inner-hero-section .inner-hero {
         min-height: 500px;
         padding: 64px 32px;
     }
+
 }

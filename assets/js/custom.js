@@ -210,6 +210,85 @@ jQuery(document).ready(function ($) {
     });
 
 
+    // Sticky Rail
+const $navLinks = $(".rail-nav-link");
+  const $sections = $(".sticky-rail-main .content-block[id]");
+
+  if (!$navLinks.length || !$sections.length) return;
+
+  let isManualClick = false;
+  let clickTimeout = null;
+  let observer = null;
+
+  function setActiveLink(hash) {
+    $navLinks.removeClass("is-active");
+    $navLinks.filter(`[href="${hash}"]`).addClass("is-active");
+  }
+
+  // 1. Click Handler (Desktop + Mobile Smooth Scroll with Dynamic Header Offset)
+  $navLinks.on("click", function (e) {
+    const targetHash = $(this).attr("href");
+    const targetEl = document.querySelector(targetHash);
+
+    if (targetEl) {
+      e.preventDefault();
+
+      // Update active link immediately
+      setActiveLink(targetHash);
+
+      // Pause scroll-spy during smooth scroll animation
+      isManualClick = true;
+      clearTimeout(clickTimeout);
+
+      // Calculate dynamic header height + breathing space
+      const headerHeight = $("header").outerHeight() || 80;
+      const extraGap = window.innerWidth <= 767 ? 20 : 24;
+      const targetPosition =
+        targetEl.getBoundingClientRect().top + window.pageYOffset - (headerHeight + extraGap);
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: "smooth"
+      });
+
+      clickTimeout = setTimeout(function () {
+        isManualClick = false;
+      }, 650);
+    }
+  });
+
+  // 2. Desktop-Only Scroll-Spy (Disabled on Mobile <= 767px)
+  function handleScrollSpy() {
+    if (window.innerWidth > 767) {
+      if (!observer) {
+        observer = new IntersectionObserver(
+          function (entries) {
+            if (isManualClick) return;
+
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveLink(`#${entry.target.id}`);
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+
+        $sections.each(function () {
+          observer.observe(this);
+        });
+      }
+    } else if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+  }
+
+  handleScrollSpy();
+  $(window).on("resize", handleScrollSpy);
+
+  
+
 }); // <-- Properly closes Line 1 jQuery(document).ready
 
 

@@ -45,6 +45,10 @@
     background-color: #E6F2FF;
     margin: 0 40px 0 0;
 }
+.stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat{
+    flex: 1 1 calc(50% - 66px);
+    max-width: calc(50% - 66px);
+}
 
 .stats-bar-box.stats-bar-box-cols-3 {
     justify-content: center;
@@ -79,6 +83,7 @@
 .stats-bar-box.stats-bar-box-cols-6 .stats-bar-box-stat:nth-of-type(3) + .stats-bar-stat-divider {
     display: none;
 }
+
 
 /* ========================================
    RESPONSIVE

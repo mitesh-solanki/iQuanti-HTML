@@ -387,7 +387,7 @@ h2,
 /* ========================================
    GLOBAL CSS
 ======================================== */
-.add-message-btn:focus-visible,.contact-submit:focus, .contact-submit:focus-visible, .cta-action:focus-visible, .footer-tagline-toggle:focus-visible, .info-card-read-more:focus-visible, .insights-more-btn:focus-visible, .menu-toggle:focus-visible {
+.add-message-btn:focus-visible,.contact-submit:focus, .contact-submit:focus-visible, .footer-tagline-toggle:focus-visible, .info-card-read-more:focus-visible, .insights-more-btn:focus-visible, .menu-toggle:focus-visible {
     outline: 2px solid var(--color-electric-blue-75, #419BFC);
     outline-offset: 2px;
 }
@@ -399,16 +399,24 @@ input:focus-visible {
 
 }
 
-[tabindex]:focus-visible, a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--color-electric-blue-75, #419BFC);
-    outline-offset: 2px;
-}
-
 .site-header .menu-close.has-focus,.site-header .menu-close:focus,.site-header .menu-close:focus-visible {
     outline: 2px solid var(--color-electric-blue-75,#419bfc);
     outline-offset: 2px;
     border-radius: 4px
 }
+
+.cta-action:focus-visible,
+.cta-action-white.has-glass-effect:focus-visible,
+.cta-action.has-glass-effect:focus-visible,
+.cta-action-hover-state:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-electric-blue, #0070E3);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-pure-white, #FFFFFF);
+}
+
 
 /* List CSS */
  ul.iq-list-items {
@@ -850,6 +858,7 @@ form input::placeholder {
     padding: 12px 20px;
     border-radius: 100px !important;
     transition: all 0.25s ease !important;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
     font-weight: 700;
     text-decoration: none;
     gap: 10px;
@@ -858,8 +867,8 @@ form input::placeholder {
     font-family: "neulis-neue", sans-seerif;
     cursor: pointer;
     pointer-events: unset !important;
+ 
 }
-
 
 .cta-action span {
     font-family: "neulis-neue", sans-seerif;
@@ -3086,6 +3095,13 @@ html:has(.media-content-popup-main:popover-open) {
   white-space: nowrap;
 }
 
+
+/* Case Study Inner Page */
+body.case-studies-inner-page {
+    background-image: url(../../assets/images/case-studie-inner-page-checks-line.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
 
 /* Responsive stacking on small screens */
 @media (max-width: 575px) {

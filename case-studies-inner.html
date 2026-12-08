@@ -12,12 +12,15 @@
 
     <!-- 3. Block CSS  -->
     <link rel="stylesheet" href="blocks-css/inner-hero/style.css">
-    <link rel="stylesheet" href="blocks-css/sticky-rail/style.css">
+    <link rel="stylesheet" href="blocks-css/sticky-rail/style.css">    
+    <link rel="stylesheet" href="blocks-css/testimonials/style.css">    
+    <link rel="stylesheet" href="blocks-css/stats-bar/style.css">    
+
 
     <!-- 3. Custom Main CSS  -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="about-us-page bg-pure-white">
+<body class="case-studies-inner-page bg-pure-white">
 <!-- Header Section Start -->
 <header class="site-header">
     <div class="header-container container">
@@ -94,27 +97,28 @@
 <!--- Hero Banner / Case Studies Inner Banner End-->
 
 <!-- Sticky Rail Section Start -->
- <section class="sticky-rail-section">
+<section class="sticky-rail-section iq-pt-0">
   <div class="container">
     <div class="sticky-rail-layout">
 
       <!-- LEFT COLUMN: Sticky Navigation Rail -->
       <aside class="sticky-rail-sidebar" aria-label="Section Navigation">
         <div class="rail-nav">
-          <h2 class="rail-nav-heading sub-head-1">Key Points</h2>
+          <!-- Changed from <h2> to <p> so UI labels don't pollute the heading outline -->
+          <div class="rail-nav-heading sub-head-1">Key Points</div>
           <ul class="rail-nav-list">
             <li class="rail-nav-item">
-              <a href="#section-1" class="rail-nav-link is-active">
+              <a href="#section-1" class="rail-nav-link is-active body-text-18 body-text-reg">
                 The Challenge: Countering seasonal changes in demand
               </a>
             </li>
             <li class="rail-nav-item">
-              <a href="#section-2" class="rail-nav-link">
-                The Solution: Combining creative targeting and automated bidding
+              <a href="#section-2" class="rail-nav-link body-text-18 body-text-reg">
+                The Solution: <br> Combining creative targeting and automated bidding
               </a>
             </li>
             <li class="rail-nav-item">
-              <a href="#section-3" class="rail-nav-link">
+              <a href="#section-3" class="rail-nav-link body-text-18 body-text-reg">
                 The Impact: The business beat demand volatility and stayed the course on conversions and ad spend
               </a>
             </li>
@@ -202,38 +206,38 @@
         </div>
 
         <!-- Reusable Sub-Component: KPI Metrics Card -->
-        <div class="kpi-card">
-          <div class="kpi-card-item">
-            <span class="kpi-card-value">782</span>
-            <span class="kpi-card-label">conversions in 3 months</span>
-          </div>
-          <div class="kpi-card-item">
-            <span class="kpi-card-value">547%</span>
-            <span class="kpi-card-label">return on ad spend (ROAS)</span>
-          </div>
-        </div>
+            <div class="stats-bar-box has-glass-effect has-glass-white stats-bar-box-cols-2 aos-init aos-animate" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                <div class="stats-bar-box-stat">
+                    <div class="stats-bar-count-value number-headline">782</div>
+                    <p class="count-text body-text-20">conversions in 3 months</p>
+                </div>
+    
+                <span class="stats-bar-stat-divider" aria-hidden="true">
+                </span>
+    
+                <div class="stats-bar-box-stat">
+                    <div class="stats-bar-count-value number-headline">547%</div>
+                    <p class="count-text body-text-20">return on ad spend (ROAS)</p>
+                </div>
+            </div>
 
-        <!-- Reusable Sub-Component: Quote / Callout Card -->
-        <blockquote 
-          class="quote-card" 
-          style="--quote-bg-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80');"
-        >
-          <div class="quote-card-overlay"></div>
-          <div class="quote-card-content">
-            <svg class="quote-card-icon" width="38" height="30" viewBox="0 0 38 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M10.4 0C4.6 3.8 0.8 10.2 0.8 17.8C0.8 25.1 5.4 29.6 10.7 29.6C15.4 29.6 18.8 26.2 18.8 21.8C18.8 17.5 15.7 14.3 11.7 14.3C10.8 14.3 9.7 14.5 9.2 14.8C9.7 10.4 12.6 6.4 16.5 4.1L10.4 0ZM29.4 0C23.6 3.8 19.8 10.2 19.8 17.8C19.8 25.1 24.4 29.6 29.7 29.6C34.4 29.6 37.8 26.2 37.8 21.8C37.8 17.5 34.7 14.3 30.7 14.3C29.8 14.3 28.7 14.5 28.2 14.8C28.7 10.4 31.6 6.4 35.5 4.1L29.4 0Z" fill="#F47920"/>
-            </svg>
+        <!--Tstimonials -->
+        <div class="testimonial case-study-inner-testimonial">
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+            <img src="assets/images/quote-orange.svg" class="testimonial-quote-icon" alt="Quote">
 
-            <p class="quote-card-text">
-              Our client's mission is to take their unique cruise experience to customers across the world. We helped them do that by marrying data and creativity to stay agile in an ever-evolving business environment.
+            <p class="testimonial-quote-text body-text-24 body-text-bold font-neulis-neue">
+                Our client’s mission is to take their unique cruise experience to customers across the world. We helped them do that by marrying data and creativity to stay agile in an ever-evolving business environment.
             </p>
+            </div>
 
-            <footer class="quote-card-author">
-              <cite class="quote-card-name">Jennifer Scordia</cite>
-              <span class="quote-card-role">VP, Strategic Accounts</span>
-            </footer>
-          </div>
-        </blockquote>
+            <div class="testimonial-author">
+            <h4 class="testimonial-author-title dark-bg-orange-text"><em>Jennifer Scordia</em></h4>
+            <span class="testimonial-company-title"><em>VP, Strategic Accounts</em></span>
+            </div>
+        </div>
+        </div>
 
       </div>
     </div>
