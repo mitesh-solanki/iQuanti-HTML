@@ -3,6 +3,32 @@
    GLOBAL COMPONENT: STICKY RAIL LAYOUT
    ========================================================= */
 .sticky-rail-section {
+    position: relative;
+}
+
+.sticky-rail-blurb-left-top {
+    top: -5%;
+    left: 0;
+}
+
+.sticky-rail-blurb-left-center {
+    top: 30%;
+    left:0
+}
+
+.sticky-rail-blurb-left-bottom {
+    top: 50%;
+    left: 0;
+}
+
+.sticky-rail-blurb-right-center {
+    right: 0;
+    top:8%;
+}
+
+.sticky-rail-blurb-right-bottom {
+    right: 0;
+    bottom: -20%;
 }
 
 .sticky-rail-layout {
