@@ -208,6 +208,7 @@ h1,
     font-weight: 700;
 }
 
+
 h2,
 .headline-2 {
     font-size: 48px;
@@ -745,6 +746,9 @@ body.motion-paused .glow-bg span {
 
 .iq-pblk-default {
     padding-block: 120px !important;
+}
+.iq-p-inline-0 {
+    padding-inline: 0 !important;
 }
 
 .iq-overflow-hidden {
@@ -1324,6 +1328,8 @@ section {
     color: var(--color-elevate-gray);
     margin: 0 0 24px;
 }
+
+
 
 .heading-wrap h2:last-child{
    margin: 0;

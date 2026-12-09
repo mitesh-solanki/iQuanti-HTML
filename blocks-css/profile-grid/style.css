@@ -1,41 +1,217 @@
-/* Content with Sticky Callout block styles moved to acf-blocks/content-sticky-callout/style.css for isolated loading */
+/**
+ * Profile Grid Block Styles
+ *
+ * Self-contained styles for the Profile Grid / Leadership / Team Listing block,
+ * desktop/tablet smooth morphing expand animation (>= 768px), and mobile modal popup (<= 767px).
+ *
+ * @package IQuanti
+ */
 
+/* ==========================================================================
+   1. SECTION & OVERLAY BACKDROP
+   ========================================================================== */
 
-/* Webinar Slider block styles moved to acf-blocks/webinar-slider/style.css for isolated loading */
+.overlay-bg {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    background: rgba(34, 34, 34, 0.9);
+    border: 1px solid rgba(63, 69, 81, 0.4);
+    backdrop-filter: blur(8px);
+    position: fixed;
+    z-index: 9992;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s ease;
+}
 
-/* ==========================================
-   LEADERSHIP SECTION
-========================================== */
 .iq-profile-grid-section {
     position: relative;
     overflow: hidden;
 }
 
 .iq-profile-grid-section .heading-wrap {
-   max-width: 954px;
-   width: 100%;
+    max-width: 954px;
+    width: 100%;
 }
 
-/* ==========================================
-   LEADERSHIP GRID
-========================================== */
+.iq-profile-grid-lsiting-blurb-top-left {
+    top: -3%;
+    left: 0;
+}
+
+.iq-profile-grid-lsiting-blurb-top-right {
+    right: 0;
+    top: 10%;
+}
+
+.iq-profile-grid-lsiting-section {
+    position: relative;
+    background-image: url("../../assets/images/iq-profile-grid-lsiting-sec-checks-line-bg.svg");
+    background-position: bottom right;
+}
+
+.iq-profile-grid-lsiting-section .container {
+    position: relative;
+}
+
+/* ==========================================================================
+   2. GRID WRAPPER & LAYOUT EXTENSIONS
+   ========================================================================== */
 
 .iq-profile-grid-wrapper {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details{
+.iq-profile-grid-wrapper.columns-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.iq-profile-grid-wrapper.columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.iq-profile-grid-wrapper.columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.iq-profile-grid-wrapper.is-staggered,
+.iq-profile-grid-wrapper.columns-4.has-card-updown {
+    padding-bottom: 50px;
+}
+
+.iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n) {
+    top: 50px;
+}
+
+.iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 1),
+.iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 3) {
+    top: 50px;
+}
+
+.iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 48px) / 3);
+}
+
+.iq-profile-grid-wrapper.has-cols-4 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded) {
+    width: calc((100% - 48px) / 4);
+}
+
+/* ==========================================================================
+   3. PROFILE CARD & BADGE
+   ========================================================================== */
+
+.iq-profile-grid-wrapper .iq-profile-card-item {
+    position: relative;
+    z-index: 0;
+    cursor: pointer;
+    outline: none;
+}
+
+.iq-profile-card-item:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid var(--color-electric-blue, #0070E3);
+    outline-offset: 4px;
+}
+
+.iq-profile-card-item.is-morphing-source {
+    visibility: hidden !important;
+}
+
+.iq-profile-card {
+    position: relative;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 81px;
+    padding: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.iq-profile-grid-lsiting-section .iq-profile-card {
+    height: 500px;
+    padding: 15px;
+    position: relative;
+}
+
+.iq-profile-card:hover .iq-profile-card-badge {
+    background-color: var(--color-electric-blue);
+}
+
+.iq-profile-grid-wrapper.has-expanded-card .iq-profile-card:hover .iq-profile-card-badge {
+    background: rgba(34, 34, 34, 0.40);
+}
+
+.iq-profile-grid-wrapper.has-expanded-card .iq-profile-card {
+    cursor: inherit;
+}
+
+.iq-profile-grid-wrapper .iq-profile-card-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.iq-profile-grid-wrapper .iq-profile-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.iq-profile-grid-wrapper .iq-profile-details-body .iq-profile-card-image {
+    display: none;
+}
+
+.iq-profile-card-badge {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    padding: 18px 22px;
+    background: rgba(34, 34, 34, 0.40);
+    border-radius: 999px !important;
+    min-height: 90px;
+}
+
+.iq-profile-card-badge.has-glass-effect.has-glass-dark {
+    border: 0 !important;
+}
+
+.iq-profile-card-badge h3,
+.iq-profile-card-badge h2,
+.iq-profile-card-badge p {
+    color: var(--color-off-white);
+}
+
+/* ==========================================================================
+   4. INLINE CARD DETAILS & CLOSE BUTTON
+   ========================================================================== */
+
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details {
     display: none;
     padding: 28px 26px 76px 134px;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio{
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio {
     margin-top: 24px;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn  {
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn {
     width: 39px;
     height: 39px;
     background-color: rgb(217 217 217 / 25%);
@@ -45,6 +221,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn svg {
@@ -52,17 +229,8 @@
     height: 19px;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn:hover  { 
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn:hover {
     opacity: 0.8;
-}
-
-.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    background-color: #323232;
-    border-radius: 8px;
-    border: 1px solid rgb(102 105 112 / 20%);
 }
 
 .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
@@ -72,15 +240,15 @@
     grid-column: span 2;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body :where(h3,p){
+.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body :where(h3, p) {
     color: var(--color-off-white);
-} 
+}
 
 .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body h3 {
     margin-bottom: 8px;
 }
 
-.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio > p  {
+.iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio > p {
     color: var(--color-smoke-white) !important;
 }
 
@@ -99,438 +267,306 @@
     border: none !important;
 }
 
+/* ==========================================================================
+   5. DESKTOP / TABLET MORPH OVERLAY (>= 768px)
+   ========================================================================== */
 
-.iq-profile-card-item.is-expanded {
-    grid-column: 1 / -1;
-}
-
-.iq-profile-grid-wrapper .iq-profile-card-image {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-}
-
-.iq-profile-grid-wrapper .iq-profile-card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-}
-
-
-.iq-profile-grid-wrapper .iq-profile-details-body .iq-profile-card-image {
-    display: none;
-}
-
-
-/* Default pseudo-element setup taaki transition smoothly chale */
-.iq-profile-grid-wrapper .iq-profile-card-item {
-    position: relative;
-    z-index: 0;
-}
-
-.iq-profile-grid-wrapper .iq-profile-card-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #323232;
-    border-radius: 12px;
-    z-index: 0;
-    opacity: 0;
-    transform-origin: left center;
-    transition: opacity 0.4s ease, transform 0.45s ease-out;
-    pointer-events: none;
-    z-index: -1;
-}
-
-
-.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
-    animation: profileCardExpand 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded::after {
-    opacity: 1;
-}
-
-.iq-profile-grid-wrapper.has-expanded-card .iq-profile-card:hover .iq-profile-card-badge {
-    background:rgba(34, 34, 34, 0.40);
-}
-
-.iq-profile-grid-wrapper.has-expanded-card .iq-profile-card {
-    cursor:inherit;
-}
-
-/* Right side details content ka smooth slide-in */
-.iq-profile-card-item.is-expanded .iq-profile-card-details {
-    animation: profileDetailsSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-}
-
-@keyframes profileCardExpand {
-    from {
-        opacity: 0.7;
+@media (min-width: 768px) {
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded,
+    .iq-profile-card-item.is-expanded {
+        display: block !important;
+        grid-column: auto !important;
+        background-color: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        animation: none !important;
     }
-    to {
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded::after {
+        display: none !important;
+    }
+
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card {
+        display: flex !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(28px) !important;
+    }
+
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-expanded,
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:has(.is-expanded) {
+        grid-column: auto !important;
+    }
+
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item + .iq-profile-card-item,
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))),
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item + .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))),
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))) {
+        display: block !important;
+    }
+
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-single-last-card {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: calc((100% - 48px) / 3) !important;
+    }
+
+    /* Static in-card details stay hidden on desktop/tablet (content renders inside .iq-profile-morph-card) */
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details {
+        display: none !important;
+    }
+
+    .iq-profile-morph-card {
+        position: absolute;
+        z-index: 90;
+        background-color: #323232;
+        border-radius: 8px;
+        border: 1px solid rgba(102, 105, 112, 0.25);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        overscroll-behavior: contain;
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        pointer-events: auto;
         opacity: 1;
+        transition: left 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                    top 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                    width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.38s ease,
+                    opacity 0.25s ease;
+        will-change: left, top, width, height, opacity;
     }
-}
 
-@keyframes profileDetailsSlide {
-    from {
+    .iq-profile-morph-card.is-collapsing {
         opacity: 0;
-        transform: translateX(24px);
+        transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.35s ease,
+                    opacity 0.22s ease 0.12s;
     }
-    to {
+
+    .iq-profile-morph-media {
+        flex: 0 0 auto;
+        height: 100%;
+        min-height: 500px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 15px;
+        background: transparent;
+    }
+
+    .iq-profile-morph-media .iq-profile-card-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+
+    .iq-profile-morph-media .iq-profile-card-badge {
+        cursor: default;
+    }
+
+    .iq-profile-morph-details {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 26px 76px 134px;
+        position: relative;
+        height: 500px;
+        max-height: 500px;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateX(28px);
+        transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+                    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+        will-change: opacity, transform;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding-right: 55px;
+    }
+
+    .iq-profile-morph-card.is-expanded .iq-profile-morph-details {
         opacity: 1;
         transform: translateX(0);
     }
+
+    .iq-profile-morph-details .iq-profile-details-body :where(h3, p) {
+        color: var(--color-off-white);
+    }
+
+    .iq-profile-morph-details .iq-profile-details-body h3,
+    .iq-profile-morph-details .iq-profile-details-role {
+        flex: 0 0 auto;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio {
+        flex: 1 1 auto;
+        min-height: 0;
+        margin-top: 24px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.35);
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio > p {
+        color: var(--color-smoke-white) !important;
+    }
+
+    .iq-profile-morph-details .iq-profile-details-bio p:not(:last-child) {
+        margin-bottom: 24px;
+    }
+
+    .iq-profile-morph-details .iq-profile-close-btn {
+        position: absolute;
+        top: 28px;
+        right: 26px;
+        width: 39px;
+        height: 39px;
+        background-color: rgb(217 217 217 / 25%);
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, transform 0.25s ease;
+        z-index: 10;
+        outline: none;
+        padding: 0;
+    }
+
+    .iq-profile-morph-details .iq-profile-close-btn:hover {
+        background-color: rgb(217 217 217 / 40%);
+        transform: rotate(90deg);
+    }
+
+    .iq-profile-morph-details .iq-profile-close-btn:focus-visible {
+        outline: 2px solid #FFFFFF;
+        outline-offset: 2px;
+    }
+
+    .iq-profile-morph-details .iq-profile-close-btn svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+    }
 }
 
+/* ==========================================================================
+   6. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 
-/* ==========================================
-   LEADER CARD
-========================================== */
-
-.iq-profile-card {
-    position: relative;
-    height: 500px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap:81px;
-    padding: 30px;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: pointer;
+@media (min-width: 1024px) {
+    .iq-profile-grid-lsiting-section {
+        padding-top: 184px;
+    }
 }
 
-.iq-profile-card:hover .iq-profile-card-badge {
-    background-color: var(--color-electric-blue);
+@media (min-width: 1381px) {
+    .iq-profile-grid-lsiting-section .container > .heading-wrap {
+        margin-bottom: 125px;
+    }
+
+    .iq-profile-grid-lsiting-section {
+        padding-top: 204px;
+    }
 }
 
-.popup-open-btn {
-    background: var(--color-elevate-gray);
-    width: 24px;
-    height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 3;
-    border: none;
-    cursor: pointer;
-    opacity: 0;
-}
-
-.iq-profile-card:hover .popup-open-btn {
-    opacity: 1;
-}
-
-button.popup-open-btn img {
-    margin-left: 1px;
-}
-
-.our-leadership-section .popup-open-btn {
-    width: 32px;
-    height: 32px;
-}
-
-
-/* Media Content Popup */
-.media-content-popup-main{
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    background: rgba(0, 0, 0, 0.65);
-    padding: 60px 0;
-    overflow: auto;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.media-content-popup-main:popover-open {
-  opacity: 1;
-  padding-right: 15px;
-  pointer-events: auto;
-}
-
-html:has(.media-content-popup-main:popover-open),
-body:has(.media-content-popup-main:popover-open) {
-  overflow: hidden;
-}
-
-body:has(.media-content-popup-main:popover-open) header.site-header {
-    width: calc(100% - 15px);
-}
-
-html:has(.media-content-popup-main:popover-open) {
-    padding-right:15px;
-}
-
-.media-content-popup.has-popup-hr {
-    display: grid;
-    grid-template-columns: 27.1% 68.7236%;
-    gap: 38px;
-}
-
-.media-content-popup {
-    width: 1006px;
-    max-width: calc(100% - 40px);
-    padding: 56px 42px 91px 46px;
-    backdrop-filter: blur(16px);
-    background: rgba(34, 34, 34, 0.6);
-    border: 0.5px solid var(--color-warm-gray);
-    border-radius: 8px;
-    align-items: start;
-    margin: auto;
-}
-
-.media-content-popup .media-content-popup-media {
-    border-radius: 8px;
-    overflow: hidden;
-    height: 307px;
-}
-
-.media-content-popup .media-content-popup-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-}
-
-.media-content-popup.has-popup-dark .media-content-popup-content  *{
-    color: var(--color-pure-white);
-}
-
-.media-content-popup.has-popup-dark .media-content-popup-content p {
-    color: var(--color-off-white);
-}
-
-.media-content-popup.has-popup-dark .media-content-popup-content p:not(:last-child) {
-    margin-bottom: 24px;
-}
-
-.media-content-popup .media-content-popup-content {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.popup-close-btn {
-    width: 38px;
-    height: 38px;
-    background-color: #D9D9D920;
-    border: 0;
-    border-radius: 50%;
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.popup-close-btn img {
-    width: 19px;
-    height: 19px;
-}
-
-/* ==========================================
-   LEADER INFO
-========================================== */
-
-.iq-profile-card-badge {
-    position: relative;
-    width: 100%;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 22px;
-    border-radius: 999px !important;
-    text-align: center;
-    min-height: 90px;
-}
-
-.iq-profile-card-badge.has-glass-effect.has-glass-dark {
-    border: 0 !important;
-}
-
-.iq-profile-card-badge h3,
-.iq-profile-card-badge h2 {
-    color: var(--color-off-white);
-}
-
-.iq-profile-card-badge p {
-    color:var(--color-off-white);
-}
-
-/* ==========================================
-   Profile Grid Block Extensions
-========================================== */
- 
-
-.iq-profile-grid-wrapper.columns-2 {
-    grid-template-columns: repeat(2, 1fr);
-}
- 
-.iq-profile-grid-wrapper.columns-3 {
-    grid-template-columns: repeat(3, 1fr);
-}
- 
-.iq-profile-grid-wrapper.columns-4 {
-    grid-template-columns: repeat(4, 1fr);
-}
- 
-
-/* Staggered / Up-Down Layout */
-
-.iq-profile-grid-wrapper.is-staggered {
-    padding-bottom: 50px;
-}
-
-.iq-profile-grid-lsiting-blurb-top-left {
-    top: -3%;
-    left: 0;
-}
-
-.iq-profile-grid-lsiting-blurb-top-right {
-    right: 0;
-    top: 10%;
-}
-
-/* Our Team Page css */
-.iq-profile-grid-lsiting-section {
-    position: relative;
-    background-image: url("../images/iq-profile-grid-lsiting-sec-checks-line-bg.svg");
-    background-position: bottom right;
-}
-
-.iq-profile-grid-lsiting-section .container {
-    position: relative;
-}
-
-.iq-profile-grid-lsiting-section .iq-profile-card {
-    height: 500px;
-    padding: 15px;
-    position: relative;
-}
-
-.iq-profile-grid-wrapper.columns-4.has-card-updown {
-    padding-bottom: 50px;
-}
-
-
-
-/* 2-column staggered: 2nd column pushed down */
-
-.iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n) {
-    top:50px;
-}
-
-/* 4-column staggered: 1st and 3rd columns pushed down */
-/* .iq-profile-grid-wrapper.is-staggered.columns-3 > .iq-profile-card:not(:nth-child(3n + 2)) {
-    top: 106px;
-} */
-
-
-.iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded),
-.iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded){
-        grid-column: 1 / -1;
-       justify-self: center; 
-}
-
-.iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded){
-    width: calc((100% - 48px) / 3);
-}
-
-.iq-profile-grid-wrapper.has-cols-4 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded){
-    width: calc((100% - 48px) / 4);
-}
-
-
-
-/* 1. Expanded Item Poori Row (Column 1 se 4 tak) Fill Karega */
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-expanded,
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:has(.is-expanded) {
-    grid-column: 1 / -1 !important;
-}
-
-/* 2. Case A: Row 1st Card (1, 4, 7...) Expand  2nd and 3rd Hide */
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item + .iq-profile-card-item,
-
-/* Case B: Row  2nd Card (2, 5, 8...) Expand -> 1st and 3rd Hide */
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))),
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
-
-/* Case C: Row 3rd Card (3, 6, 9...) Expand -> 1st and 2nd Hide */
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item + .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))),
-.iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))) {
-    display: none !important;
-}
-
-
-/* 4-column staggered: 1st and 3rd columns pushed down */
-
-.iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 1),
-.iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 3) { 
-    top:50px;
-}
-
-.iq-profile-grid-wrapper .overlay-bg {
-    display: none;
-}
-
-@media (max-width:1380px) {
-    /* IQ profile Cards CSS */
-    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details {
+@media (max-width: 1380px) {
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details,
+    .iq-profile-morph-details {
         padding: 28px 26px 76px 28px;
     }
 }
 
-@media (max-width:1199px) {
-    .iq-profile-card {
+@media (max-width: 1199px) {
+    .iq-profile-card,
+    .iq-profile-grid-lsiting-section .iq-profile-card {
         height: 400px;
+    }
+
+    .iq-profile-morph-media {
+        min-height: 400px;
+    }
+
+    .iq-profile-morph-details {
+        height: 400px;
+        max-height: 400px;
     }
 
     .iq-profile-grid-wrapper.columns-4 {
         grid-template-columns: repeat(3, 1fr);
     }
 
-
     .iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 1),
     .iq-profile-grid-wrapper.is-staggered.columns-4 > .iq-profile-card:nth-child(4n + 3) {
         top: 0;
     }
 
-    /* Our Team Page css */
-    /* 4-column staggered: 2nd column pushed down */
     .iq-profile-grid-wrapper.columns-4.is-staggered > :nth-child(3n + 2) {
-        top:50px !important;
+        top: 50px !important;
     }
 }
 
-@media (max-width: 1023px) { 
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .iq-profile-grid-section .sub-head-3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 1024px) {
     .iq-profile-grid-wrapper {
         grid-template-columns: repeat(3, 1fr);
-    }   
+    }
 
     .iq-profile-card {
-        gap:30px;
-        padding:20px;
+        gap: 30px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .iq-profile-grid-wrapper,
+    .iq-profile-grid-wrapper.columns-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
     }
 
     .iq-profile-grid-wrapper.columns-4.is-staggered > :nth-child(3n + 2),
@@ -540,108 +576,71 @@ html:has(.media-content-popup-main:popover-open) {
     }
 
     .iq-profile-grid-wrapper.is-staggered > :nth-child(2n + 1),
-    .iq-profile-grid-wrapper.columns-4.is-staggered> :nth-child(2n + 1),
+    .iq-profile-grid-wrapper.columns-4.is-staggered > :nth-child(2n + 1),
     .iq-profile-grid-wrapper.is-staggered.columns-3 > .iq-profile-card:nth-child(2n + 1),
-    .iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n + 1){
+    .iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n + 1) {
         top: 50px !important;
     }
-    
+
     .iq-profile-grid-wrapper.columns-4.has-card-updown {
         padding-bottom: 0;
     }
 
-    /* IQ Profile Cards CSS  */
-
-    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
-        grid-column: auto;
-    }
-
-    .iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded) {
-        width: calc((100% - 48px) / 2);
-    }
-
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item, 
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item + .iq-profile-card-item,
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))),
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 1):has(+ .iq-profile-card-item + .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))), 
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(3n + 2):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))) {
-        display: block !important;
-    }
-
-    /* Case A: Row  1st Card (1, 3, 5...) Expand  -> 2nd Card Hide */
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(2n + 1):is(.is-expanded, :has(.is-expanded)) + .iq-profile-card-item,
-
-    /* Case B: Row  2nd Card (2, 4, 6...) Expand -> 1st Card Hide */
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item:nth-child(2n + 1):has(+ .iq-profile-card-item:is(.is-expanded, :has(.is-expanded))) {
-        display: none !important;
-    }
-
-        /* about us page css */
-    .iq-profile-grid-wrapper,
-    .iq-profile-grid-wrapper.columns-4 {
-        grid-template-columns: repeat(2, 1fr);
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-single-last-card {
+        width: calc((100% - 48px) / 2) !important;
     }
 }
 
-@media (min-width: 1024px) and (max-width: 1199px) {
-    .iq-profile-grid-section  .sub-head-3 {
-        font-size: 18px;
-    } 
-}
-
+/* Mobile Modal Popup (<= 767px) */
 @media (max-width: 767px) {
-    
     .iq-profile-grid-wrapper,
     .iq-profile-grid-wrapper.columns-4 {
         grid-template-columns: 1fr !important;
     }
 
-    /* IQ Profile Cards CSS  */
-    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
-        grid-template-columns: repeat(1, 1fr);
-        gap: 0;
-    }
-
+    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-single-last-card,
     .iq-profile-grid-wrapper.has-cols-3 .iq-profile-card-item:last-child:nth-child(3n + 1):not(.is-expanded) {
-        width: 100%;
+        width: 100% !important;
     }
 
-    /* IQ Profile Cards Mobile Popup CSS  */
-    
     .iq-profile-grid-wrapper .iq-profile-card-item {
         z-index: unset;
     }
-    
+
     .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details {
         background-color: #22222290;
         backdrop-filter: blur(8px);
         border-radius: 12px;
         opacity: 0;
-        transform:  translate(-50%, -50%) ;
-        transition: opacity 0.25s ease, transform 0.25s ease,;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.25s ease, transform 0.25s ease;
         padding: 24px 24px 30px 24px;
         gap: 12px;
     }
 
-    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
-        gap: 12px;
+    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 0;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: unset;
+        transition-delay: unset;
     }
-    
+
     .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details {
-        position:fixed;
+        position: fixed;
         top: 50%;
         left: 50%;
-        transform:  translate(-50%, -50%) ;
+        transform: translate(-50%, -50%);
         max-width: 100%;
         width: calc(75% - 32px);
+        max-height: calc(100svh - 48px);
+        overflow-y: auto;
         z-index: 99999;
         animation: none !important;
         opacity: 1;
+        gap: 12px;
     }
 
     .iq-profile-grid-wrapper:has(.iq-profile-card-item.is-expanded) + .overlay-bg,
@@ -655,17 +654,6 @@ html:has(.media-content-popup-main:popover-open) {
         overflow: hidden;
     }
 
-    .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded {
-        animation: none !important;
-    }
-
-    .iq-profile-grid-wrapper.has-cols-3 > .iq-profile-card-item.is-expanded {
-        opacity: 1 !important;
-        transform: none;
-        pointer-events:unset;
-        transition-delay: unset;
-    }
-
     .iq-profile-grid-wrapper .iq-profile-card-details .iq-profile-card-image {
         aspect-ratio: 343 / 341;
         margin-bottom: 16px;
@@ -676,18 +664,18 @@ html:has(.media-content-popup-main:popover-open) {
         display: block;
     }
 
-    .iq-profile-grid-wrapper .iq-profile-card-image .iq-profile-card-details img {
-        object-position: center;
+    .iq-profile-grid-wrapper .iq-profile-card-details .iq-profile-card-image img {
+        object-position: top center;
     }
 
     .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio {
+        margin-top: 16px;
         height: 100px;
         overflow-y: scroll;
-        scrollbar-width: thin; /* Firefox */
+        scrollbar-width: thin;
         scrollbar-color: rgba(255, 255, 255, 0.4) rgba(255, 255, 255, 0.08);
     }
 
-    /* Chrome, Edge, Safari par always visible scrollbar */
     .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio::-webkit-scrollbar {
         width: 6px;
         display: block;
@@ -712,7 +700,7 @@ html:has(.media-content-popup-main:popover-open) {
         height: 30px;
     }
 
-    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn svg{
+    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-close-btn svg {
         width: 16px;
         height: 16px;
     }
@@ -721,28 +709,23 @@ html:has(.media-content-popup-main:popover-open) {
         margin-bottom: 4px;
     }
 
-    .iq-profile-grid-wrapper .iq-profile-card-item .iq-profile-card-details .iq-profile-details-bio {
-        margin-top: 16px;
-    }
-
-    .iq-profile-grid-wrapper .overlay-bg {
-        display: block;
+    .iq-profile-morph-card {
+        display: none !important;
     }
 }
 
 @media (max-width: 575px) {
-    /* Our Team Page css */
     .iq-profile-grid-wrapper,
     .iq-profile-grid-wrapper.columns-4,
     .iq-profile-grid-wrapper.columns-3,
-    .iq-profile-grid-wrapper.columns-2 { 
+    .iq-profile-grid-wrapper.columns-2 {
         grid-template-columns: 1fr;
     }
-    
+
     .iq-profile-grid-wrapper.is-staggered > :nth-child(2n + 1),
-    .iq-profile-grid-wrapper.columns-4.is-staggered> :nth-child(2n + 1),
+    .iq-profile-grid-wrapper.columns-4.is-staggered > :nth-child(2n + 1),
     .iq-profile-grid-wrapper.is-staggered.columns-3 > .iq-profile-card:nth-child(2n + 1),
-    .iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n + 1){
+    .iq-profile-grid-wrapper.is-staggered.columns-2 > .iq-profile-card:nth-child(2n + 1) {
         top: 0 !important;
     }
 

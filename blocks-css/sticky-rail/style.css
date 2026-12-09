@@ -53,11 +53,7 @@
 }
 
 .rail-nav-heading {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-heading-dark);
-  margin-bottom: 24px;
-  letter-spacing: -0.015em;
+  color: var(--color-elevate-gray);
 }
 
 .rail-nav-list {
@@ -78,7 +74,7 @@
   text-decoration: none;
   color: var(--color-elevate-gray);
   transition: color 0.4s ease;
-  max-width: 75%;
+  max-width: 220px;
 }
 
 .rail-nav-link:hover {
@@ -90,6 +86,13 @@
   font-weight: 900 !important;
 }
 
+.rail-nav-social {
+    margin-top: 8px;
+}
+
+.rail-nav-social a:hover svg path{
+    fill: var(--color-primary-orange);
+}
 
 /* =========================================================
    RIGHT COLUMN: UNIVERSAL CONTENT BLOCKS
@@ -110,6 +113,19 @@
 
 .sticky-rail-main p:last-child {
   margin-bottom: 0;
+}
+
+.sticky-rail-main h2[id] {
+    scroll-margin-top: 100px;
+}
+ 
+.sticky-rail-main .stats-section {
+    padding: 0;
+}
+ 
+.sticky-rail-main .stats-section > .container {
+    padding-inline: 0;
+    max-width: 100%;
 }
 
 .content-block {
@@ -207,6 +223,11 @@
 
     .sticky-rail-layout { 
         grid-template-columns: 0.5fr 1fr;
+    }
+
+     .sticky-rail-layout--no-sidebar {
+        grid-template-columns: 1fr;
+        gap: 0 !important;
     }
 
     .rail-nav {

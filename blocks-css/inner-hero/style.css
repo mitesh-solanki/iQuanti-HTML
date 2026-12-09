@@ -28,6 +28,18 @@ html:has(.case-studies-inner-page) {
     color: var(--color-pure-white);
 }
 
+.inner-hero-content .inner-hero-meta {
+    color: var(--color-off-white);
+    margin-top: 24px;
+}
+
+
+/* Blog Inner Banner Section */
+.blog-inner-hero-section .inner-hero-content {
+    max-width: 593px;
+}
+
+
 @media(min-width: 1024px) {
     .inner-hero-section {
         padding-block: 64px 80px;

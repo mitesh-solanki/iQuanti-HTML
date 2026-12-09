@@ -14,6 +14,10 @@
     z-index: 0;
 }
 
+.hero-section:not(.has-dark-bg) .section-label-sup {
+    color: var(--color-qunatum-purpule);
+} 
+
 .hero-section.hero-section-has-bg-image {
     min-height: 700px;
     background-position: center;
@@ -425,12 +429,12 @@
     background-image: url("../../assets/images/about-checks-line-bg-sec-wrap-2.svg");
 }
 
-.about-hero-section.hero-section.has-dark-bg .sub-head-2 {
-    color: var(--color-cool-gray)
+.hero-section.has-dark-bg .hero-subhead {
+    color: var(--color-off-white)
 }
 
 .about-hero-section .hero-grid .hero-content {
-    width: 42%;
+    width: 38%;
 }
 
 .aboutus-sec-wrap-1-blurb-top-left {
@@ -475,7 +479,7 @@
 
 /* Webinar Listing Hero Section CSS */
 .webinar-listing-hero-section.hero-section .hero-grid .hero-content {
-    width: 60%;
+    width: 47%;
 }
 
 .webinar-listing-hero-section.hero-section .hero-content .sub-head-2 {
@@ -522,7 +526,7 @@
 }
 
 .blog-hero-section .hero-content {
-    max-width: 484px;
+    max-width: 601px;
 }
 
 
