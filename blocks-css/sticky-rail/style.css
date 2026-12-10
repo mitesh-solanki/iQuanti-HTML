@@ -107,7 +107,6 @@
 .sticky-rail-main p {
     font-size: 18px;
     line-height: 1.4445;
-    margin-bottom: 24px;
 }
 
 
@@ -133,47 +132,18 @@
   scroll-margin-top: 100px;
 }
 
+.content-block:last-child {
+    margin-bottom: 0;
+}
+
 .content-block p:has(+ ul) {
     margin-bottom:0
-}
-
-.sticky-rail-main ul {
-    margin: 16px 0;
-    list-style: none;
-}
-
- .sticky-rail-main ul li {
-    position: relative;
-    padding: 0 0 0 24px;
-    font-size: 18px;
-    line-height: 1.3335;
-    color: var(--color-slate-grey);
-    font-weight: 900;
-}
- 
- .sticky-rail-main ul li::before {
-    content: "";
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background-color: var(--color-elevate-gray);
-}
-
- .sticky-rail-main ul li:last-child {
-    margin-bottom: 0;
 }
 
  .sticky-rail-main strong {
     line-height: 1.4445;
     display: inline-block;
  }
-
- .sticky-rail-main ul li strong {
-    line-height: 1.3335;
-}
 
 /* Bas ye 6 lines — kitne bhi sections hon, sab par kaam karega */
 .rail-nav-list {
@@ -183,6 +153,7 @@
 .sticky-rail-main .stats-bar-box {
     margin-bottom: 64px;
 }
+
 
 
 /* =========================================================
@@ -202,6 +173,14 @@
     .sticky-rail-main p {
         font-size: 17px;
     }
+
+    .sticky-rail-layout {
+        gap: 64px !important;
+    }
+
+    .sticky-rail-layout { 
+        grid-template-columns: 0.5fr 1fr;
+    }
 }
    
 @media (max-width: 1023px) {
@@ -219,10 +198,6 @@
 
     .sticky-rail-layout {
         gap: 48px !important;
-    }
-
-    .sticky-rail-layout { 
-        grid-template-columns: 0.5fr 1fr;
     }
 
      .sticky-rail-layout--no-sidebar {

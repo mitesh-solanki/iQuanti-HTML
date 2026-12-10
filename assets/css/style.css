@@ -155,7 +155,9 @@ h2[class*="body-text"],
 h3[class*="body-text"],
 h4[class*="body-text"],
 h5[class*="body-text"],
-h6[class*="body-text"] {
+h6[class*="body-text"],
+.wp-block-heading,
+.wp-block-heading * {
     font-family: "neulis-neue",sans-seerif;
 
 }
@@ -416,6 +418,11 @@ button:focus-visible {
     outline: 3px solid var(--color-electric-blue, #0070E3);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--color-pure-white, #FFFFFF);
+}
+
+
+.wp-block-columns:not(:last-child):has(.wp-block-column .wp-block-image:last-child) {
+    margin-bottom: 16px
 }
 
 
@@ -2610,6 +2617,255 @@ body.case-studies-inner-page {
     background-repeat: no-repeat;
 }
 
+
+
+/* Post Gloabl CSS :-*/
+html:has(body.single-post),
+body.single-post {
+    overflow-x: clip;
+}
+
+/* Wp Block Image CSS */
+.wp-block-image:not(:last-child) {
+    margin-bottom: 16px;
+}
+/* Wp Columns CSS */ 
+.content-block .wp-block-columns:not(last-child) {
+    margin-bottom: 16px
+}
+
+/* Wp Block Paragraph CSS*/
+.wp-block-paragraph {
+    font-size: 18px;
+    line-height: 1.4445;
+    margin-bottom: 24px;
+}
+
+.wp-block-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+/* List CSS */
+ul.wp-block-list {
+    list-style: none;
+}
+
+.wp-block-list {
+    margin-bottom: 16px;
+}
+
+.wp-block-list:last-child {
+    margin-bottom: 0;
+}
+
+.wp-block-list li {
+    position: relative;
+    padding: 0 0 0 24px;
+    font-size: 18px;
+    line-height: 1.3335;
+    color: var(--color-slate-grey);
+    margin-bottom: 4px;
+    font-weight: 400 !important;
+}
+ 
+ ul.wp-block-list li::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-elevate-gray);
+}
+
+.wp-block-list li:last-child {
+    margin-bottom: 0;
+}
+
+ .wp-block-list li strong {
+    line-height: 1.3335;
+}
+
+ol.wp-block-list {
+    padding-left: 16px;
+}
+
+ol.wp-block-list li {
+    padding-left: 6px;
+}
+
+
+
+/* Table  CSS*/
+.wp-block-table {
+    position: relative;
+    background: rgba(250, 250, 250, 0.2);
+    border: 1px solid var(--color-cool-gray);
+    border-radius: 8px;
+    backdrop-filter: url(#glass-effect-white) blur(4.8px) brightness(1.06);
+    box-shadow: inset 0 0 0px rgba(255, 255, 255, 0.2), inset -1.41px -1.41px 6px rgba(255, 255, 255, 0.1), 0 0px 0px rgba(0, 0, 0, 0.14);
+    overflow-x: auto;
+}
+
+.wp-block-table:not(:last-child) {
+    margin-bottom: 16px
+}
+
+.wp-block-heading {
+    margin-bottom: 16px;
+}
+
+.wp-block-table::before {
+    content:"";
+    box-shadow: inset 5px 6px 16px #f2f2f2, inset -10px -10px 5px #ffffff;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 65%, rgba(255, 255, 255, 0.4) 100%); */
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: -1;
+}
+
+.wp-block-table table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.wp-block-table table tbody tr {
+    position:relative;
+    width: 100%;
+ }
+
+.wp-block-table table th {
+    background-color: var(--color-electric-blue);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.333;
+    color: var(--color-off-white);
+    font-family: "neulis-neue", sans-serif;
+}
+
+.wp-block-table table :where(th,td){
+    padding: 22px 22px 22px 81px;
+    text-align:left;
+    border: 0;
+}
+
+.wp-block-table table td {
+     padding-block: 28px;
+     color: var(--color-elevate-gray);
+     font-size: 18px;
+     line-height: 1.4445;
+}
+
+/* Remove the ::after rule completely and use this instead: */
+.wp-block-table table tbody tr:not(:last-child) {
+  background-image: linear-gradient(to right, var(--color-ice-blue), var(--color-ice-blue));
+  background-size: calc(100% - 64px) 1px;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+/* Accordion CSS  */
+.wp-block-details {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    padding: 20px 24px;
+    background: rgba(250, 250, 250, 0.2);
+    backdrop-filter: url(#glass-effect-white) blur(4.8px) brightness(1.06);
+    box-shadow: inset 0 0 0px rgba(255, 255, 255, 0.2), inset -1.41px -1.41px 6px rgba(255, 255, 255, 0.1), 0 0px 0px rgba(0, 0, 0, 0.14);
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid rgba(102, 105, 112, 0.2) !important;
+    interpolate-size: allow-keywords; 
+}
+
+.wp-block-details::before {
+    box-shadow: inset 5px 6px 16px #f2f2f2, inset -10px -10px 5px #ffffff;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.wp-block-details:not(:last-child) {
+    margin-bottom: 16px;
+}
+
+.wp-block-details summary {
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    color: var(--color-elevate-gray);
+    font-size: 18px;
+    line-height: 1.4445;
+}
+
+.wp-block-details[open] {
+    border-color: var(--color-electric-blue) !important;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Smooth Open & Close Animation */
+.wp-block-details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+        height 0.35s ease,
+        opacity 0.25s ease,
+        content-visibility 0.35s allow-discrete;
+}
+
+.wp-block-details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+
+.wp-block-details .wp-block-paragraph {
+    margin: 16px 0 0;
+}
+
+/* Plus (+) Icon using linear-gradient lines */
+.wp-block-details summary::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background:
+        linear-gradient(var(--color-electric-blue), var(--color-electric-blue)) center / 16px 2px no-repeat,
+        linear-gradient(var(--color-electric-blue), var(--color-electric-blue)) center / 2px 16px no-repeat;
+    transition: transform 0.25s ease;
+}
+
+/* Smoothly morphs into Minus (−) when open */
+.wp-block-details[open] summary::after {
+    transform: rotate(180deg);
+    background:
+        linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat;
+}
+
+
+
 /* Responsive stacking on small screens */
 @media (max-width: 575px) {
   .inline-cta-form-group {
@@ -2839,6 +3095,13 @@ body.case-studies-inner-page {
         flex-shrink: 0;
     }
 
+    /* Post Gloabl CSS :-*/
+
+    /* Table  CSS*/
+    .wp-block-table table th {
+        font-size: 23px;
+    }
+
 }
 
 
@@ -2986,6 +3249,31 @@ body.case-studies-inner-page {
 
     .split-content-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Post Gloabl CSS :-*/
+    /* Wp Block Paragraph CSS*/
+    .wp-block-paragraph {
+        font-size: 17px;
+    }
+
+    /* List CSS */
+    .wp-block-list li {
+        font-size: 17px;
+    }
+
+    /* Table  CSS*/
+    .wp-block-table table th {
+        font-size: 22px;
+    }
+
+    /* Accordion CSS  */
+    .wp-block-details summary {
+        font-size: 17px;
+    }
+
+    .wp-block-table table :where(th,td) {
+        padding: 22px !important;
     }
 
 }
@@ -3262,6 +3550,32 @@ body.case-studies-inner-page {
 
     .iq-filter-bar {
         margin-bottom: 40px;
+    }
+
+    
+    /* Post Gloabl CSS :-*/
+    /* List CSS */
+
+    /* Wp Block Paragraph CSS*/
+    .wp-block-paragraph {
+        font-size: 16px;
+    }
+
+    .wp-block-list li {
+        font-size: 16px;
+    }
+
+    /* Tabel CSS */
+    .wp-block-table table th {
+        font-size: 21px;
+    }
+
+    .wp-block-table table td {
+        font-size: 16px;
+    }
+    /* Accordion CSS  */
+    .wp-block-details summary {
+        font-size: 16px;
     }
 
 }
@@ -3556,6 +3870,25 @@ body.case-studies-inner-page {
         gap: 16px;
     }
 
+    /* Post Gloabl CSS :-*/
+    .wp-block-paragraph { 
+        margin-bottom: 16px;
+    }
+
+    /* Table  CSS*/
+    .wp-block-table table th {
+        font-size: 20px;
+    }
+
+    .wp-block-table table :where(th,td) {
+        padding: 20px !important;
+    }
+
+    /* Accordion CSS */
+    .wp-block-table table th {
+        font-size: 21px;
+    }
+
 }
 
 /* =========================================
@@ -3632,7 +3965,14 @@ body.case-studies-inner-page {
     .split-content-grid .split-content-grid-right .image-box {
         max-width: 100%;
         margin-inline: auto;
-    }   
+    }
+    
+    /* Post Gloabl CSS :-*/
+
+    /* Table  CSS*/
+    .wp-block-table table th {
+        font-size: 18px;
+    }
 
 }
 
