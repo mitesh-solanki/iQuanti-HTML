@@ -244,6 +244,10 @@
     color: var(--color-off-white);
 }
 
+.iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body .iq-profile-details-role {
+    color: var(--color-primary-light-orange);
+}
+
 .iq-profile-grid-wrapper .iq-profile-card-item.is-expanded .iq-profile-card-details .iq-profile-details-body h3 {
     margin-bottom: 8px;
 }
@@ -374,10 +378,6 @@
         z-index: 1;
     }
 
-    .iq-profile-morph-media .iq-profile-card-badge {
-        cursor: default;
-    }
-
     .iq-profile-morph-details {
         flex: 1 1 auto;
         min-width: 0;
@@ -410,6 +410,10 @@
 
     .iq-profile-morph-details .iq-profile-details-body :where(h3, p) {
         color: var(--color-off-white);
+    }
+
+    .iq-profile-morph-details .iq-profile-details-body .iq-profile-details-role {
+        color: var(--color-primary-light-orange);
     }
 
     .iq-profile-morph-details .iq-profile-details-body h3,
