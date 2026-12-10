@@ -3871,6 +3871,9 @@ ol.wp-block-list li {
     }
 
     /* Post Gloabl CSS :-*/
+    .wp-block-columns {
+        gap:24px;
+    }
     .wp-block-paragraph { 
         margin-bottom: 16px;
     }
