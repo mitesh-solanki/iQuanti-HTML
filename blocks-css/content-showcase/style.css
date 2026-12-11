@@ -85,13 +85,16 @@
 }
 
 /* Media Content Card Widget */
+.media-content-card-grid > div {
+    perspective: 1400px;
+}
+
 .media-content-card {
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     height: 100%;
     flex: 1;
     display: flex;
     flex-direction: column;
-    perspective: 1400px;
     min-width: 0;
     max-width: 100%;
 }
@@ -143,10 +146,6 @@
      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
 
-.media-content-card:hover {
-    transform: none !important;
-}
-
 .media-content-card-front-media {
     width: 100%;
     overflow: hidden;
@@ -159,17 +158,27 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .3s ease-in-out;
 }
 
-.media-content-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    backface-visibility: hidden;
-    -webkit-font-smoothing: subpixel-antialiased;
-}
-
+/* Whole-card zoom (image + content together); no separate image scale */
 .media-content-card:hover {
-    transform:  translateY(-8px) scale(1.02) translateZ(0) !important;
+    transform: translate3d(0, -8px, 0) scale(1.02);
+}
+
+/* Flat faces until flip — keeps hover scale from blurring text */
+.media-content-card:not(.is-flipped) .media-content-card-inner:not(.is-flipped) {
+    transform-style: flat;
+}
+
+.media-content-card:not(.is-flipped) .media-content-card-inner:not(.is-flipped) .media-content-card-front {
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+}
+
+.media-content-card:not(.is-flipped) .media-content-card-inner:not(.is-flipped) .media-content-card-back {
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .media-content-card .media-content-card-front-body {
@@ -294,7 +303,7 @@
 }
 
 /* Media Content Card Grid & Component */
-.content-showcase-section .media-content-card-grid {
+.media-content-card-grid {
     width: 100%;
     margin-top: 32px;
     display: grid;
@@ -303,7 +312,7 @@
 }
 
 .media-content-card-grid > div,
-.content-showcase-section .media-content-card-grid > div {
+.media-content-card-grid > div {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -405,12 +414,12 @@
         gap: 40px;
     }
 
-    .content-showcase-section .media-content-card-grid {
+.media-content-card-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         margin-top: 0;
     }
 
-    .content-showcase-section .media-content-card-grid > div:last-child {
+ .media-content-card-grid > div:last-child {
         grid-column: auto;
         justify-self: stretch;
         width: 100%;
@@ -422,7 +431,7 @@
 }
 
 @media (max-width: 1023px) {
-    .content-showcase-section .media-content-card-grid {
+    .media-content-card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -432,7 +441,7 @@
         gap: 30px;
     }
 
-    .content-showcase-section .media-content-card-grid {
+    .media-content-card-grid {
         grid-template-columns: repeat(1, minmax(0, 1fr));
     }
 
@@ -446,7 +455,7 @@
     min-height: 42px;
 }
 
-.content-showcase-section .media-content-card-grid > div.aos-animate {
+ .media-content-card-grid > div.aos-animate {
     opacity: 1 !important;
     transform: none !important;
 }

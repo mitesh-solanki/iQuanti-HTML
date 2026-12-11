@@ -198,97 +198,92 @@ jQuery(document).ready(function ($) {
         toggleStickyButton();
     }
 
-
     $('.iq-profile-grid-wrapper .overlay-bg').on('click', function () {
-    var $parent = $(this).closest('.iq-profile-grid-wrapper');
-    
-    // Parent par class add karega
-    $parent.addClass('popup-closed'); 
-    
-    // Open card se is-expanded hatakar popup close karega
-    $parent.find('.iq-profile-card-item.is-expanded').removeClass('is-expanded');
+        var $parent = $(this).closest('.iq-profile-grid-wrapper');
+
+        // Parent par class add karega
+        $parent.addClass('popup-closed');
+
+        // Open card se is-expanded hatakar popup close karega
+        $parent.find('.iq-profile-card-item.is-expanded').removeClass('is-expanded');
     });
 
+    // Sticky Rail (Scoped inside if-block so it never stops following scripts)
+    const $navLinks = $(".rail-nav-link");
+    const $sections = $(".sticky-rail-main .content-block[id]");
 
-    // Sticky Rail
-const $navLinks = $(".rail-nav-link");
-  const $sections = $(".sticky-rail-main .content-block[id]");
+    if ($navLinks.length && $sections.length) {
+        let isManualClick = false;
+        let clickTimeout = null;
+        let observer = null;
 
-  if (!$navLinks.length || !$sections.length) return;
+        function setActiveLink(hash) {
+            $navLinks.removeClass("is-active");
+            $navLinks.filter(`[href="${hash}"]`).addClass("is-active");
+        }
 
-  let isManualClick = false;
-  let clickTimeout = null;
-  let observer = null;
+        // 1. Click Handler (Desktop + Mobile Smooth Scroll with Dynamic Header Offset)
+        $navLinks.on("click", function (e) {
+            const targetHash = $(this).attr("href");
+            const targetEl = document.querySelector(targetHash);
 
-  function setActiveLink(hash) {
-    $navLinks.removeClass("is-active");
-    $navLinks.filter(`[href="${hash}"]`).addClass("is-active");
-  }
+            if (targetEl) {
+                e.preventDefault();
 
-  // 1. Click Handler (Desktop + Mobile Smooth Scroll with Dynamic Header Offset)
-  $navLinks.on("click", function (e) {
-    const targetHash = $(this).attr("href");
-    const targetEl = document.querySelector(targetHash);
+                // Update active link immediately
+                setActiveLink(targetHash);
 
-    if (targetEl) {
-      e.preventDefault();
+                // Pause scroll-spy during smooth scroll animation
+                isManualClick = true;
+                clearTimeout(clickTimeout);
 
-      // Update active link immediately
-      setActiveLink(targetHash);
+                // Calculate dynamic header height + breathing space
+                const headerHeight = $("header").outerHeight() || 80;
+                const extraGap = window.innerWidth <= 767 ? 20 : 24;
+                const targetPosition =
+                    targetEl.getBoundingClientRect().top + window.pageYOffset - (headerHeight + extraGap);
 
-      // Pause scroll-spy during smooth scroll animation
-      isManualClick = true;
-      clearTimeout(clickTimeout);
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: "smooth"
+                });
 
-      // Calculate dynamic header height + breathing space
-      const headerHeight = $("header").outerHeight() || 80;
-      const extraGap = window.innerWidth <= 767 ? 20 : 24;
-      const targetPosition =
-        targetEl.getBoundingClientRect().top + window.pageYOffset - (headerHeight + extraGap);
-
-      window.scrollTo({
-        top: targetPosition,
-        behavior: "smooth"
-      });
-
-      clickTimeout = setTimeout(function () {
-        isManualClick = false;
-      }, 650);
-    }
-  });
-
-  // 2. Desktop-Only Scroll-Spy (Disabled on Mobile <= 767px)
-  function handleScrollSpy() {
-    if (window.innerWidth > 767) {
-      if (!observer) {
-        observer = new IntersectionObserver(
-          function (entries) {
-            if (isManualClick) return;
-
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                setActiveLink(`#${entry.target.id}`);
-              }
-            });
-          },
-          { rootMargin: "-20% 0px -65% 0px" }
-        );
-
-        $sections.each(function () {
-          observer.observe(this);
+                clickTimeout = setTimeout(function () {
+                    isManualClick = false;
+                }, 650);
+            }
         });
-      }
-    } else if (observer) {
-      observer.disconnect();
-      observer = null;
+
+        // 2. Desktop-Only Scroll-Spy (Disabled on Mobile <= 767px)
+        function handleScrollSpy() {
+            if (window.innerWidth > 767) {
+                if (!observer) {
+                    observer = new IntersectionObserver(
+                        function (entries) {
+                            if (isManualClick) return;
+
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) {
+                                    setActiveLink(`#${entry.target.id}`);
+                                }
+                            });
+                        },
+                        { rootMargin: "-20% 0px -65% 0px" }
+                    );
+
+                    $sections.each(function () {
+                        observer.observe(this);
+                    });
+                }
+            } else if (observer) {
+                observer.disconnect();
+                observer = null;
+            }
+        }
+
+        handleScrollSpy();
+        $(window).on("resize", handleScrollSpy);
     }
-  }
-
-  handleScrollSpy();
-  $(window).on("resize", handleScrollSpy);
-
-  
-
 }); // <-- Properly closes Line 1 jQuery(document).ready
 
 
@@ -1295,37 +1290,79 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 // Sticky Mobile Contact Form (Works on Real Mobile + DevTools 100% Zoom)
-var $stickyContactBtn = $('.iq-sticky-contact-btn');
+jQuery(function ($) {
+    var $stickyContactBtn = $('.iq-sticky-contact-btn');
 
-if ($stickyContactBtn.length) {
-  function updateStickyButton() {
-    var scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    if ($stickyContactBtn.length) {
+        function updateStickyButton() {
+            var scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
 
-    // 1. Scroll threshold check
-    if (scrollPos > 80) {
-      $stickyContactBtn.addClass('is-scrolled');
-    } else {
-      $stickyContactBtn.removeClass('is-scrolled');
+            // 1. Scroll threshold check
+            if (scrollPos > 80) {
+                $stickyContactBtn.addClass('is-scrolled');
+            } else {
+                $stickyContactBtn.removeClass('is-scrolled');
+            }
+
+            // 2. Visible viewport ke bottom par pin rakhein (DevTools 100% zoom / mobile address bar fix)
+            if (window.visualViewport) {
+                var vv = window.visualViewport;
+                var layoutHeight = document.documentElement.clientHeight;
+                var hiddenBottom = layoutHeight - (vv.height + vv.offsetTop);
+
+                // Agar viewport ka niche wala hissa monitor se kat raha hai, toh button ko upar shift karein
+                var bottomOffset = Math.max(20, hiddenBottom + 20);
+                $stickyContactBtn.css('bottom', bottomOffset + 'px');
+            }
+        }
+
+        $(window).on('scroll resize', updateStickyButton);
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', updateStickyButton);
+            window.visualViewport.addEventListener('scroll', updateStickyButton);
+        }
+
+        updateStickyButton();
     }
+});
 
-    // 2. Visible viewport ke bottom par pin rakhein (DevTools 100% zoom / mobile address bar fix)
-    if (window.visualViewport) {
-      var vv = window.visualViewport;
-      var layoutHeight = document.documentElement.clientHeight;
-      var hiddenBottom = layoutHeight - (vv.height + vv.offsetTop);
 
-      // Agar viewport ka niche wala hissa monitor se kat raha hai, toh button ko upar shift karein
-      var bottomOffset = Math.max(20, hiddenBottom + 20);
-      $stickyContactBtn.css('bottom', bottomOffset + 'px');
-    }
-  }
+// IQ Switcherbar / Faceted Deck Tabs JS
+jQuery(function ($) {
+    $('[data-faceted-deck]').each(function () {
+        const $section = $(this);
+        const $triggers = $section.find('.iq-switcher-bar-trigger');
+        const $panels = $section.find('.iq-triple-grid');
 
-  $(window).on('scroll resize', updateStickyButton);
+        $triggers.off('click.iqFacetedTabs').on('click.iqFacetedTabs', function (e) {
+            e.preventDefault();
 
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', updateStickyButton);
-    window.visualViewport.addEventListener('scroll', updateStickyButton);
-  }
+            const $clicked = $(this);
+            const targetId = $clicked.attr('data-tab-target');
 
-  updateStickyButton();
-}
+            if (!targetId) return;
+
+            // Update active button state & ARIA attributes
+            $triggers
+                .removeClass('is-selected')
+                .attr('aria-selected', 'false');
+
+            $clicked
+                .addClass('is-selected')
+                .attr('aria-selected', 'true');
+
+            // Show matching panel and hide others
+            $panels.each(function () {
+                const $panel = $(this);
+                const isMatch = $panel.attr('id') === targetId;
+                $panel.prop('hidden', !isMatch);
+            });
+
+            // Refresh AOS animations if AOS is loaded on the page
+            if (typeof AOS !== 'undefined') {
+                AOS.refresh();
+            }
+        });
+    });
+});

@@ -1,0 +1,287 @@
+/* ==========================================================================
+       1. DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --iq-deck-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --iq-deck-blue: #0066db;
+      --iq-deck-blue-hover: #0052b3;
+      --iq-deck-ink: #353b45;
+      --iq-deck-slate: #525a67;
+      --iq-deck-muted: #94a3b8;
+      --iq-deck-stroke: #e1e8f2;
+      --iq-deck-surface: #ffffff;
+      --iq-deck-radius-outer: 12px;
+      --iq-deck-radius-inner: 8px;
+      --iq-deck-radius-pill: 9999px;
+      --iq-deck-gutter: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--iq-deck-font);
+      color: var(--iq-deck-slate);
+      background-color: var(--iq-deck-surface);
+    }
+
+    /* ==========================================================================
+       2. SECTION SHELL (.iq-faceted-deck)
+       ========================================================================== */
+
+    .iq-faceted-deck-footer {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       3. SWITCHER BAR (.iq-switcher-bar)
+       ========================================================================== */
+    .iq-faceted-deck  .iq-switcher-bar {
+        margin-bottom: 80px;
+    }
+
+    .iq-faceted-deck .iq-switcher-bar-rail {
+        max-width: 1054px;
+        width: 100%;
+    }
+
+    /* ==========================================================================
+       4. 3-COLUMN CARD MATRIX (.iq-triple-grid)
+       ========================================================================== */
+    .iq-triple-grid {
+      gap: var(--iq-deck-gutter);
+      align-items: stretch;
+    }
+
+    .iq-triple-grid[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       5. GLOBAL VERTICAL MEDIA CARD (.iq-vertical-tile)
+       ========================================================================== */
+    .iq-vertical-tile {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      border: 1px solid var(--iq-deck-stroke);
+      border-radius: var(--iq-deck-radius-outer);
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .iq-vertical-tile:hover {
+      transform: translateY(-3px);
+      border-color: #cbd8ec;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    .iq-vertical-tile-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 215px;
+      border-radius: var(--iq-deck-radius-inner);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .iq-vertical-tile-media-obsidian {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(71, 85, 105, 0.5) 0%, transparent 60%),
+        linear-gradient(145deg, #1b222c 0%, #2c3645 55%, #12171f 100%);
+    }
+
+    .iq-vertical-tile-media-azure {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(125, 211, 252, 0.5) 0%, transparent 55%),
+        linear-gradient(135deg, #1e90ff 0%, #0066db 55%, #004bb5 100%);
+    }
+
+    .iq-vertical-tile-media-iris {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(165, 180, 252, 0.5) 0%, transparent 55%),
+        linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #3730a3 100%);
+    }
+
+    .iq-vertical-tile-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .iq-vertical-tile-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 42px 42px;
+      transform: perspective(280px) rotateX(32deg) scale(1.3);
+      transform-origin: center bottom;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .iq-vertical-tile-mark {
+      position: relative;
+      z-index: 1;
+      align-self: flex-end;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .iq-vertical-tile-banner {
+      position: relative;
+      z-index: 1;
+      margin-bottom: auto;
+      padding-top: 8px;
+    }
+
+    .iq-vertical-tile-banner-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .iq-vertical-tile-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .iq-vertical-tile-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 8px 8px;
+    }
+
+    .iq-vertical-tile-meta {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--iq-deck-muted);
+      margin-bottom: 8px;
+    }
+
+    .iq-vertical-tile-headline {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--iq-deck-ink);
+      margin-bottom: 12px;
+    }
+
+    .iq-vertical-tile-headline a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .iq-vertical-tile-headline a:hover {
+      color: var(--iq-deck-blue);
+    }
+
+    .iq-vertical-tile-summary {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--iq-deck-slate);
+      margin-bottom: 22px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       6. GLOBAL LINK CONTROLS (.iq-inline-link)
+       ========================================================================== */
+    .iq-inline-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--iq-deck-blue);
+      text-decoration: none;
+      margin-top: auto;
+      transition: color 0.18s ease, gap 0.18s ease;
+    }
+
+    .iq-inline-link:hover {
+      color: var(--iq-deck-blue-hover);
+      gap: 9px;
+    }
+
+    .iq-inline-link-center {
+      align-self: center;
+    }
+
+    /* MediaQuery Start Here */
+
+    @media (min-width: 1024px) {
+        .iq-faceted-deck .heading-wrap {
+            margin-bottom: 80px;
+        }
+    }
+
+
+    @media(max-width: 1199px) {
+        .iq-faceted-deck .iq-switcher-bar {
+            margin-bottom: 50px;
+        }
+    }
+
+    @media (max-width: 1023px) {
+        .iq-triple-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .iq-faceted-deck .iq-switcher-bar {
+            margin-bottom: 40px;
+        }
+    }
+
+    @media (max-width: 767px) {
+
+      .iq-switcher-bar {
+        justify-content: flex-start;
+        margin-bottom: 28px;
+      }
+
+      .iq-switcher-bar-rail {
+        padding: 10px 14px;
+      }
+
+      .iq-triple-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }

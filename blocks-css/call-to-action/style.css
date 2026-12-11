@@ -104,6 +104,11 @@
     top:0;
 }
 
+/* Insight Call To Action CSS */
+.insight-call-to-action-section .call-to-action-content {
+    max-width: 967px;
+}
+
 /* ========================================
    RESPONSIVE
 ======================================== */

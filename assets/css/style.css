@@ -1285,6 +1285,50 @@ form input::placeholder {
 } 
 
 
+
+/* ========================================
+   Global Widget
+======================================== */
+
+/* SWITCHER BAR (.iq-switcher-bar) */
+
+.iq-switcher-bar {
+    display: flex;
+    justify-content: center;
+}
+
+.iq-switcher-bar-rail {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 30px 10px 28px;
+    border-radius: 999px;
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+}
+
+.iq-switcher-bar-trigger {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--color-elevate-gray);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.iq-switcher-bar-trigger:hover {
+    color: var(--color-electric-blue);
+    font-weight: 500 !important;
+}
+
+.iq-switcher-bar-trigger.is-selected {
+    color: var(--iq-deck-blue);
+    font-weight: 900 !important;
+}
+
+
 /* Page Banner block styles moved to acf-blocks/page-banner/style.css for isolated loading */
 
 /* ========================================

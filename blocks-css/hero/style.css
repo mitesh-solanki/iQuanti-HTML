@@ -506,15 +506,17 @@
 }
 
 
-/* Case Study Banner */
+/* Case Study Hero Section CSS */
 .case-study-hero-section  .hero-content {
     width: 40%;
 }
+
 .case-studies-content-showcase-section,
 .blog-content-showcase-section {
     background-image: url("../../assets/images/case-studies-content-showcase-checks-line.svg.svg");
 }
-/* Report and White Paper Banner CSS  */
+
+/* Report and White Paper Hero Section CSS  */
 .report-and-white-paper-hero-section .hero-content {
     width: 44%;
 }
@@ -529,6 +531,15 @@
     max-width: 601px;
 }
 
+
+/* Insight Hero Section CSS */
+.insight-hero-section .hero-grid .hero-content {
+    width: 50%;
+}
+
+.insight-hero-section .hero-grid .hero-content .hero-subhead  {
+    max-width: 92%;
+}
 
 /* ==========================================================
    RESPONSIVE / MEDIA QUERIES

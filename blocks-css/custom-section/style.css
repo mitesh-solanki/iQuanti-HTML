@@ -32,3 +32,8 @@
     right:0;
     top: 120%;
 }
+
+/* Insight Page CSS */
+.insight-checks-line-bg-sec-wrap-1 {
+    background-image: url("../../assets/images/insight-checks-line-bg-sec-wrap-1.svg");
+}
