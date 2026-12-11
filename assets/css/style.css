@@ -1324,7 +1324,7 @@ form input::placeholder {
 }
 
 .iq-switcher-bar-trigger.is-selected {
-    color: var(--iq-deck-blue);
+    color: var(--color-electric-blue);
     font-weight: 900 !important;
 }
 
@@ -3911,6 +3911,17 @@ ol.wp-block-list li {
     .iq-contact-content-left {
         gap: 48px !important;
     }
+
+    /* Global Component */
+      .iq-switcher-bar {
+        justify-content: flex-start;
+        margin-bottom: 28px;
+      }
+
+      .iq-switcher-bar-rail {
+        padding: 10px 14px;
+      }
+
 
     /* about us page css */
 
