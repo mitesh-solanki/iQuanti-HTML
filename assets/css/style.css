@@ -2864,6 +2864,44 @@ ol.wp-block-list li {
         linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat;
 }
 
+/* Status Box CSS */
+.single-post .stats-section .heading-wrap  {
+    margin-bottom: 16px;
+    text-align:left;
+}
+
+.single-post .stats-bar-box {
+    padding: 30px;
+    min-height: auto;
+}
+
+.single-post .stats-bar-box .number-headline {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat {
+    align-items: center;
+}
+
+.stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat {
+    align-items: center;
+}
+
+.single-post .stats-bar-box .stats-bar-stat-divider {
+    margin: 0 20px 0 0;
+}
+
+.single-post .stats-bar-box .count-text {
+   font-size: 16px;
+   line-height: 1.5;
+}
+
+.single-post .stats-bar-box-stat {
+    gap: 12px;
+} 
+
 
 
 /* Responsive stacking on small screens */
@@ -2961,6 +2999,14 @@ ol.wp-block-list li {
     .iq-profile-grid-lsiting-section {
         padding-top: 184px;
     }
+
+    /* Post Gloabl CSS :-*/
+    /* Status Box CSS */
+    .single-post .stats-bar-box.stats-bar-box-cols-2 .number-headline {
+        font-size: 48px;
+        line-height: 1.2;
+        font-weight: 700;
+    }
 }
 
 @media (min-width: 1200px) {
@@ -2984,6 +3030,8 @@ ol.wp-block-list li {
 @media (min-width: 1440px) {
 
 }
+
+/* Max Media Query */
 
 @media(max-width:1380px){
 
@@ -3103,7 +3151,6 @@ ol.wp-block-list li {
     }
 
 }
-
 
 /* =========================================
    TABLET LANDSCAPE / SMALL LAPTOP — 1199px and below
@@ -3274,6 +3321,25 @@ ol.wp-block-list li {
 
     .wp-block-table table :where(th,td) {
         padding: 22px !important;
+    }
+
+    /* Status Box CSS */
+    .single-post .stats-bar-box {
+        gap: 20px;
+    }
+        
+    .single-post .stats-bar-box .count-text {
+        text-align: center;
+    }
+
+    .single-post .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat {
+        flex: 1 1 calc(50% - 40px);
+        max-width: calc(50% - 40px);
+        align-items: center;
+    }
+        
+    .single-post .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat:nth-of-type(2) + .stats-bar-stat-divider {
+        display: none;
     }
 
 }
@@ -3576,6 +3642,11 @@ ol.wp-block-list li {
     /* Accordion CSS  */
     .wp-block-details summary {
         font-size: 16px;
+    }
+
+    /* Stats Box CSS */
+    .single-post .stats-bar-box {
+        padding: 60px 30px;
     }
 
 }
@@ -3890,6 +3961,15 @@ ol.wp-block-list li {
     /* Accordion CSS */
     .wp-block-table table th {
         font-size: 21px;
+    }
+
+    /* Status Box CSS */
+    .single-post .stats-bar-box .number-headline {
+        font-size: 42px
+    }
+
+    .single-post .stats-section .heading-wrap  {
+        text-align: center;
     }
 
 }
