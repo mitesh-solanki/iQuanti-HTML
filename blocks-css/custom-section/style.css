@@ -37,3 +37,40 @@
 .insight-checks-line-bg-sec-wrap-1 {
     background-image: url("../../assets/images/insight-checks-line-bg-sec-wrap-1.svg");
 }
+
+/* IQ Asymmetric Deck CSS*/
+.insight-checks-line-bg-sec-wrap-1 .iq-asymmetric-deck-blurb-left-top.blurb-bg {
+    top: -35%;
+    left: 0;
+}
+
+.insight-checks-line-bg-sec-wrap-1 .iq-asymmetric-deck-blurb-left-center.blurb-bg {
+    top: 0;
+    left: 0;
+}
+
+.insight-checks-line-bg-sec-wrap-1 .iq-asymmetric-deck-blurb-right-bottom.blurb-bg {
+    bottom: 0;
+    right: 0;
+}
+
+.insight-checks-line-bg-sec-wrap-1 .iq-asymmetric-deck-blurb-right-bottom.blurb-bg {
+    bottom: -40%;
+    right: 0;
+}
+
+/* IQ Faceted Deck CSS */
+.insight-checks-line-bg-sec-wrap-1 .iq-faceted-deck-blurb-left-center {
+    left: 0;
+    top: -20%;
+}
+
+/* Insight Call To Action CSS */
+.insight-checks-line-bg-sec-wrap-1 .call-to-action-blurb-left-top {
+    left: -10%;
+}
+
+.insight-checks-line-bg-sec-wrap-1 .call-to-action-blurb-right-top {
+    bottom: -50%;
+    right: 0;
+}
