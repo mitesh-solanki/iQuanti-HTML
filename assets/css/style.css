@@ -2946,35 +2946,31 @@ ol.wp-block-list li {
     text-align:left;
 }
 
-.single-post .stats-bar-box {
+.single-post .sticky-rail-layout .stats-bar-box {
     padding: 30px;
     min-height: auto;
 }
 
-.single-post .stats-bar-box .number-headline {
+.single-post .sticky-rail-layout .stats-bar-box .number-headline {
     font-size: 36px;
     line-height: 1.2;
     font-weight: 700;
 }
 
-.stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat {
+.single-post .sticky-rail-layout .stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat {
     align-items: center;
 }
 
-.stats-bar-box.stats-bar-box-cols-2 .stats-bar-box-stat {
-    align-items: center;
-}
-
-.single-post .stats-bar-box .stats-bar-stat-divider {
+.single-post .sticky-rail-layout.single-post .stats-bar-box .stats-bar-stat-divider {
     margin: 0 20px 0 0;
 }
 
-.single-post .stats-bar-box .count-text {
+.single-post .sticky-rail-layout .stats-bar-box .count-text {
    font-size: 16px;
    line-height: 1.5;
 }
 
-.single-post .stats-bar-box-stat {
+.single-post .sticky-rail-layout .stats-bar-box-stat {
     gap: 12px;
 } 
 
@@ -3078,7 +3074,7 @@ ol.wp-block-list li {
 
     /* Post Gloabl CSS :-*/
     /* Status Box CSS */
-    .single-post .stats-bar-box.stats-bar-box-cols-2 .number-headline {
+    .single-post .sticky-rail-layout .stats-bar-box.stats-bar-box-cols-2 .number-headline {
         font-size: 48px;
         line-height: 1.2;
         font-weight: 700;
@@ -3400,21 +3396,21 @@ ol.wp-block-list li {
     }
 
     /* Status Box CSS */
-    .single-post .stats-bar-box {
+    .single-post .sticky-rail-layout .stats-bar-box {
         gap: 20px;
     }
         
-    .single-post .stats-bar-box .count-text {
+    .single-post .sticky-rail-layout .stats-bar-box .count-text {
         text-align: center;
     }
 
-    .single-post .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat {
+    .single-post .sticky-rail-layout .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat {
         flex: 1 1 calc(50% - 40px);
         max-width: calc(50% - 40px);
         align-items: center;
     }
         
-    .single-post .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat:nth-of-type(2) + .stats-bar-stat-divider {
+    .single-post .sticky-rail-layout .stats-bar-box.stats-bar-box-cols-4 .stats-bar-box-stat:nth-of-type(2) + .stats-bar-stat-divider {
         display: none;
     }
 
@@ -4051,7 +4047,7 @@ ol.wp-block-list li {
     }
 
     /* Status Box CSS */
-    .single-post .stats-bar-box .number-headline {
+    .single-post .sticky-rail-layout .stats-bar-box .number-headline {
         font-size: 42px
     }
 

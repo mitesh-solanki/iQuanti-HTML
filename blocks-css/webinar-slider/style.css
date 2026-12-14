@@ -132,8 +132,9 @@
 .iq-webinar-slider-section .iq-webinar-slider-viewport {
     overflow: hidden;
     position: relative;
-    margin-left: max(0px, calc((100% - 1260px) / 2)) !important;
-    width: calc(100% - max(0px, calc((100% - 1260px) / 2))) !important;
+    --zero: 0px;
+    margin-left: max(var(--zero), calc((100% - 1260px) / 2)) !important;
+    width: calc(100% - max(var(--zero), calc((100% - 1260px) / 2))) !important;
     padding: 8px 0 0 0 !important;
     min-height: 260px !important;
     cursor: grab;
