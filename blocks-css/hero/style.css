@@ -511,9 +511,14 @@
     width: 40%;
 }
 
-.case-studies-content-showcase-section,
+/* .case-studies-content-showcase-section,
 .blog-content-showcase-section {
     background-image: url("../../assets/images/case-studies-content-showcase-checks-line.svg.svg");
+} */
+
+.blog-content-showcase-section.content-showcase-section .content-showcase-blurb-left-bottom {
+    top: 65%;
+    left: -40%;
 }
 
 /* Report and White Paper Hero Section CSS  */

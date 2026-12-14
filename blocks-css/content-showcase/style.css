@@ -348,37 +348,47 @@
 
 /* Case Study Content Show Case Section */
 
-.case-studies-content-showcase-section {
+/* .case-studies-content-showcase-section {
     background-image: url("../../assets/images/case-studies-content-showcase-checks-line.svg");
+} */
+
+.case-studies-content-showcase-section .content-showcase-blurb-left-center {
+    left: 0;
 }
 
-.case-studies-content-showcase-section .content-showcase-section .content-showcase-blurb-left-top {
-    top: 10%;
+.case-studies-content-showcase-section .content-showcase-blurb-right-bottom {
+    right: -50%;
+    bottom: -15%;
 }
 
-.case-studies-content-showcase-section .content-showcase-section .content-showcase-blurb-right-center {
-    top: 20%;
+.case-studies-content-showcase-section .content-showcase-blurb-left-bottom {
     right: 0;
+    bottom: -50%;
 }
 
 .case-studies-content-showcase-section .content-showcase-blurb-left-bottom.blurb-bg {
-    top: 75%;
-    left: -40%;
+    left: 0;
+    bottom: -5%;
 }
 
 /* Report and whitepapers Content Show Case Section */
-.report-and-white-paper-content-showcase-section {
+/* .report-and-white-paper-content-showcase-section {
     background-image: url("../../assets/images/reports-and-whitepapers-checks-line.svg");
-}
+} */
 
 .report-and-white-paper-content-showcase-section.content-showcase-section .content-showcase-blurb-left-top {
     top: 0;
 }
 
 .report-and-white-paper-content-showcase-section.content-showcase-section .content-showcase-blurb-left-bottom {
-    top: 60%;
+    top: 65%;
     left: -40%;
 }
+
+
+
+
+
 
 
 /* ========================================

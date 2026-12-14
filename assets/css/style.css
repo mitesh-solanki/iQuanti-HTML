@@ -476,8 +476,40 @@ button:focus-visible {
 }
 
 .has-checks-line-bg {
-    background-size: cover;
-    background-repeat: no-repeat;
+    /* background-size: cover;
+    background-repeat: no-repeat; */
+    background-size: 100% auto; /* Ensures exact 100% width scaling without vertical constraints */
+    background-repeat: repeat-y;
+   
+}
+
+.has-grid-pattern-bg {
+    position: relative;
+    background-color: #ffffff;
+    z-index: 0;
+}
+
+.has-grid-pattern-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    
+    /* 1px vertical aur horizontal orange lines */
+        background-image: linear-gradient(to right, #FFC281 1px, transparent 1px),
+                          linear-gradient(to bottom, #FFC281 2px, transparent 1px);
+    background-size: 85px 74px;
+    background-position: bottom left;
+
+    /* Bottom (0%) se full orange, upar (top 100%) jaate-jaate white mein fade hoga */
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 76%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 100%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+.has-grid-pattern-bg .blurb-bg {
+    z-index: 0;
 }
 
 .glow-bg {
@@ -2655,11 +2687,11 @@ body.contact-page {
 
 
 /* Case Study Inner Page */
-body.case-studies-inner-page {
+/* body.case-studies-inner-page {
     background-image: url(../../assets/images/case-studie-inner-page-checks-line.svg);
     background-size: cover;
     background-repeat: no-repeat;
-}
+} */
 
 
 
