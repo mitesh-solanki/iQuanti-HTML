@@ -1,0 +1,133 @@
+/* =========================================
+   Global Focal Banner Component
+   ========================================= */
+.focal-banner-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 470px;
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.focal-banner-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.focal-banner-grid {
+    display: grid;
+    grid-template-columns: 47.6190% 49.0476%;
+    align-items: center;
+    gap: 40px;
+}
+
+/* =========================================
+   Reusable Media / Badge List
+   ========================================= */
+.focal-banner-media-list {
+    display: grid;
+    align-items: flex-start;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+}
+
+.focal-banner-media-list-items-3 {
+     grid-template-columns: repeat(3, 1fr);
+}
+
+.focal-banner-media-list-items-2 {
+     grid-template-columns: repeat(2, 1fr);
+}
+
+.focal-banner-media-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.focal-banner-media-box {
+    width: 100%;
+}
+
+.focal-banner-media-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   Right Content Column
+   ========================================= */
+.focal-banner-desc {
+    margin: 0;
+    max-width: 510px;
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+@media (min-width: 1200px) {
+    .focal-banner-section {
+        padding-block: 70px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .focal-banner-grid {
+        gap: 48px;
+    }
+
+    .focal-banner-media-list {
+        gap: 32px;
+    }
+
+    .focal-banner-grid {
+        grid-template-columns: 0.8fr 1fr;
+    }
+}
+
+@media (max-width: 1023px) {
+    .focal-banner-section {
+        min-height: auto;
+    }
+
+    .focal-banner-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .focal-banner-desc {
+        display: block;
+        margin-inline: auto !important;
+    }
+
+    .focal-banner-content {
+        order: -1;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .focal-banner-media-list {
+        gap: 24px;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .focal-banner-media-item {
+        width: 152px;
+        margin-inline: auto;
+    }
+
+    .focal-banner-media-title {
+        font-size: 14px;
+    }
+
+    .focal-banner-media-subtitle {
+        font-size: 12px;
+    }
+}

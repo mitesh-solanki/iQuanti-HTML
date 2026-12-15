@@ -9,8 +9,7 @@
     align-items: center;
     overflow: hidden;
     overflow-x: clip;
-    background-color: var(--color-pure-white, #ffffff);
-    background-image: url("../../assets/images/hero-banner-checks-line-bg.svg");
+    /* background-image: url("../../assets/images/hero-banner-checks-line-bg.svg"); */ 
     z-index: 0;
 }
 
@@ -381,7 +380,7 @@
     position: relative;
 }
 
-.iq-impact-hero-section::before {
+/* .iq-impact-hero-section::before {
     content: "";
     background: url(../../assets/images/big-radial-vector.webp);
     background-repeat: no-repeat;
@@ -393,7 +392,7 @@
     background-size: contain;
     bottom: 0;
     left: 0;
-}
+} */
 /* Hero Artwork Floating Animation */
 
 @keyframes iqHeroFloat {
@@ -546,6 +545,17 @@
     max-width: 92%;
 }
 
+
+/* Career hero Section CSS */
+.career-hero-section .hero-grid .hero-content {
+    width: 47.0635%;
+}
+
+.career-hero-section .hero-grid .hero-image {
+    width: 50.5556%;
+}
+
+
 /* ==========================================================
    RESPONSIVE / MEDIA QUERIES
    ========================================================== */
@@ -560,8 +570,9 @@
     .hero-section {
         padding-block: 147px 90px;
     }
+
     .iqq-hero-section {
-        padding-block: 80px 85px;
+      padding-block: 114px 90px;
     }
 }
 
@@ -665,7 +676,7 @@
     }
 
     .hero-grid .hero-image {
-        width: 60%;
+        width: 60% !important;
     }
 
     .hero-grid .hero-content .cta-action-group {
@@ -685,6 +696,9 @@
         margin-inline: auto;
     }
 
+    .career-hero-section .hero-grid .hero-image img{
+        margin-block: 10px 0;
+    }
 
 }
 
@@ -717,7 +731,7 @@
 
 
     .hero-grid .hero-image {
-        width: 100%;
+        width: 100% !important;
     }
 
 

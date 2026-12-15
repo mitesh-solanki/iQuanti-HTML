@@ -1,0 +1,226 @@
+/* =========================================
+   Global Mosaic Feature Section
+   ========================================= */
+.mosaic-feature-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Default Row Split (Image Left 45%, Content Right 55%) */
+.mosaic-feature-row {
+    display: grid;
+    grid-template-columns: 41.736% 58.2638%;
+    min-height: 468px;
+}
+
+/* Reversed Row Split (Content Left 46%, Image Right 54% - 839x469) */
+.mosaic-feature-row.is-reversed {
+    grid-template-columns: 49.1666% 51.3889%;
+}
+
+/* Media / Photo Half */
+.mosaic-feature-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.mosaic-feature-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Content Half */
+.mosaic-feature-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 98px 48px;
+}
+
+.mosaic-feature-inner {
+    width: 100%;
+    max-width: 618px;
+}
+
+.mosaic-feature-title {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 2.8vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.mosaic-feature-desc {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Add spacing only when CTA actions are present */
+.mosaic-feature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.mosaic-feature-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background-color: #0b6ef6;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.mosaic-feature-btn:hover {
+    background-color: #0958c9;
+}
+
+/* =========================================
+   Direction Modifier: Content Left, Image Right
+   ========================================= */
+.mosaic-feature-row.is-reversed .mosaic-feature-media {
+    order: 2;
+}
+
+.mosaic-feature-row.is-reversed .mosaic-feature-content {
+    order: 1;
+}
+
+/* =========================================
+   Reusable Theme Modifiers
+   ========================================= */
+/* 1. Light Theme (White with subtle right-side blue glow) */
+.mosaic-feature-row.theme-light .mosaic-feature-content {
+    color: #2b303a;
+}
+
+.mosaic-feature-row.theme-light .mosaic-feature-title {
+    color: #2b303a;
+}
+
+.mosaic-feature-row.theme-light .mosaic-feature-desc {
+    color: #4a505c;
+}
+
+/* 2. Deep Royal Blue Theme (Diversity & belonging) */
+.mosaic-feature-row.theme-blue .mosaic-feature-content {
+    background-color: #002da4;
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-blue .mosaic-feature-title {
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-blue .mosaic-feature-desc {
+    color: #e6ecf8;
+}
+
+/* 3. Dark Slate Theme (Benefits) */
+.mosaic-feature-row.theme-slate .mosaic-feature-content {
+    background-color: #3a414d;
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-slate .mosaic-feature-title {
+    color: #ffffff;
+}
+
+.mosaic-feature-row .text-accent-orange {
+    color: #ff8a00;
+}
+
+.mosaic-feature-row.theme-slate .mosaic-feature-desc {
+    color: #d0d5dd;
+}
+
+/* 4. Bright Azure Blue Theme (Learning & Development) */
+.mosaic-feature-row.theme-azure .mosaic-feature-content {
+    background-color: #0077e6;
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-azure .mosaic-feature-title {
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-azure .mosaic-feature-desc {
+    color: #f0f6ff;
+}
+
+/* 5. Vivid Purple Theme (Life beyond work) */
+.mosaic-feature-row.theme-purple .mosaic-feature-content {
+    background-color: #5b54f0;
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-purple .mosaic-feature-title {
+    color: #ffffff;
+}
+
+.mosaic-feature-row.theme-purple .mosaic-feature-desc {
+    color: #f0efff;
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+@media (max-width: 991px) {
+    .mosaic-feature-row,
+    .mosaic-feature-row.is-reversed {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .mosaic-feature-row.is-reversed .mosaic-feature-media {
+        order: 1;
+    }
+
+    .mosaic-feature-row.is-reversed .mosaic-feature-content {
+        order: 2;
+    }
+
+    .mosaic-feature-media {
+        min-height: 320px;
+        max-height: 400px;
+    }
+
+    .mosaic-feature-content {
+        padding: 48px 24px;
+        justify-content: flex-start;
+    }
+
+    .mosaic-feature-inner {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575px) {
+    .mosaic-feature-media {
+        min-height: 260px;
+    }
+
+    .mosaic-feature-content {
+        padding: 36px 20px;
+    }
+
+    .mosaic-feature-actions {
+        margin-top: 22px;
+    }
+}

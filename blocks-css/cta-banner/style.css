@@ -65,6 +65,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    color: var(--color-off-white);
 }
 
 .iq-overlay-cta-title {
@@ -76,14 +77,35 @@
 }
 
 .iq-overlay-cta-desc {
-    margin: 0 0 28px;
+    margin: 0 0 24px !important;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.6;
     color: var(--color-off-white);
-    margin-bottom: 40px !important;
 }
 
+.iq-overlay-cta-btn {
+    margin-top: 40px !important;
+}
+
+/* Career Iq CTA Banner */
+.career-iq-cta-banner .iq-overlay-cta-content::before {
+    background: linear-gradient(270deg, rgba(63, 69, 81, 0) 0%, rgba(63, 69, 81, 0.85) 95.58%);
+}
+
+.career-iq-cta-banner .iq-overlay-cta-card .sub-head-2 {
+    max-width: 432px;
+}
+
+.career-iq-cta-banner .iq-cta-banner-blurb-left-top.blurb-bg {
+    bottom: 5%;
+    left: -40%;
+}
+
+.career-iq-cta-banner .iq-cta-banner-blurb-right-bottom.blurb-bg {
+    right: -40%;
+    top: 0%;
+}
 
 /* ========================================
    RESPONSIVE
@@ -151,6 +173,6 @@
     margin: 0 0 16px !important;
 }
     .iq-overlay-cta-desc {
-        margin-bottom: 30px !important;
+        margin-bottom: 16px !important;
     }
 }
