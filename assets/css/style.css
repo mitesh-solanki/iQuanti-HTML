@@ -2741,7 +2741,8 @@ body.single-post {
 }
 
 /* List CSS */
-ul.wp-block-list {
+ul.wp-block-list,
+ul.wp-block-list ul {
     list-style: none;
 }
 
@@ -2749,11 +2750,13 @@ ul.wp-block-list {
     margin-bottom: 16px;
 }
 
-.wp-block-list:last-child {
+.wp-block-list:last-child,
+ul.wp-block-list ul:last-child  {
     margin-bottom: 0;
 }
 
-.wp-block-list li {
+.wp-block-list li,
+.wp-block-list ul li {
     position: relative;
     padding: 0 0 0 24px;
     font-size: 18px;
@@ -2763,7 +2766,8 @@ ul.wp-block-list {
     font-weight: 400 !important;
 }
  
- ul.wp-block-list li::before {
+ ul.wp-block-list li::before,
+ ul.wp-block-list ul li::before {
     content: "";
     position: absolute;
     top: 10px;
@@ -2778,7 +2782,7 @@ ul.wp-block-list {
     margin-bottom: 0;
 }
 
- .wp-block-list li strong {
+.wp-block-list li strong {
     line-height: 1.3335;
 }
 
@@ -2786,11 +2790,16 @@ ol.wp-block-list {
     padding-left: 16px;
 }
 
-ol.wp-block-list li {
+ol.wp-block-list li,
+ol.wp-block-list ol li {
     padding-left: 6px;
 }
 
-
+ul.wp-block-list ol li::before,
+ol.wp-block-list li::before,
+ol.wp-block-list ol li::before {
+    display: none;
+}
 
 /* Table  CSS*/
 .wp-block-table {
@@ -3742,7 +3751,14 @@ ol.wp-block-list li {
 
 }
 
-
+/* =========================================
+   MOBILE — 767px and below
+========================================= */
+@media screen and (max-width: 767px) {
+    body.admin-bar .site-header {
+        top: 46px;
+    }
+}
 
 /* =========================================
    MOBILE — 767px and below
@@ -4074,6 +4090,15 @@ ol.wp-block-list li {
         text-align: center;
     }
 
+}
+
+/* =========================================
+   MOBILE — 575px and below
+========================================= */
+@media screen and (max-width: 600px) {
+    #wpadminbar {
+        position: fixed;
+    }
 }
 
 /* =========================================

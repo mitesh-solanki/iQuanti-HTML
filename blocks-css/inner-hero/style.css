@@ -1,4 +1,5 @@
-html:has(.case-studies-inner-page) {
+html:has(.case-studies-inner-page),
+html:has(.blog-inner-page) {
     scroll-behavior: smooth;
 }
 
