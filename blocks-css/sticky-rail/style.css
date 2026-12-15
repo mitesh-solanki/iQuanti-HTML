@@ -2,6 +2,9 @@
 /* =========================================================
    GLOBAL COMPONENT: STICKY RAIL LAYOUT
    ========================================================= */
+body:has(.sticky-rail-section)::before {
+    background-attachment:fixed;
+}
 .sticky-rail-section {
     position: relative;
 }
@@ -17,7 +20,7 @@
 }
 
 .sticky-rail-blurb-left-bottom {
-    top: 50%;
+    bottom: -20%;
     left: 0;
 }
 
@@ -109,7 +112,6 @@
     line-height: 1.4445;
 }
 
-
 .sticky-rail-main p:last-child {
   margin-bottom: 0;
 }
@@ -125,6 +127,11 @@
 .sticky-rail-main .stats-section > .container {
     padding-inline: 0;
     max-width: 100%;
+}
+
+.sticky-rail-layout.sticky-rail-layout--no-sidebar {
+  grid-template-columns: 1fr;
+  gap: 0 !important;
 }
 
 .content-block {
@@ -152,6 +159,15 @@
 
 .sticky-rail-main .stats-bar-box {
     margin-bottom: 64px;
+}
+
+/* 14-12-2026 */
+body.has-grid-pattern-bg.single-post::before {
+    top: -84px;
+}
+
+body.blog-inner-page .sticky-rail-layout .rail-nav-link {
+    max-width: 230px;
 }
 
 
@@ -198,11 +214,6 @@
 
     .sticky-rail-layout {
         gap: 48px !important;
-    }
-
-     .sticky-rail-layout--no-sidebar {
-        grid-template-columns: 1fr;
-        gap: 0 !important;
     }
 
     .rail-nav {

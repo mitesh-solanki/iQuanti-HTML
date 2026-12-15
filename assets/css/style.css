@@ -2696,6 +2696,20 @@ body.contact-page {
 
 
 /* Post Gloabl CSS :-*/
+.article-intro-section .article-intro-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.article-intro-section .article-intro-header .sub-head-1 {
+    color: var(--color-elevate-gray);
+}
+
+.article-intro-section .article-intro-header .article-intro-meta {
+    color: var(--color-elevate-gray);    
+}
+
+
 html:has(body.single-post),
 body.single-post {
     overflow-x: clip;
@@ -2705,6 +2719,11 @@ body.single-post {
 .wp-block-image:not(:last-child) {
     margin-bottom: 16px;
 }
+
+.wp-block-image :where(figcaption) {
+    color:var(--color-slate-grey);
+}
+
 /* Wp Columns CSS */ 
 .content-block .wp-block-columns:not(last-child) {
     margin-bottom: 16px

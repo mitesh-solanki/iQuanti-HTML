@@ -39,6 +39,10 @@ html:has(.case-studies-inner-page) {
     max-width: 593px;
 }
 
+/* Article Intro CSS */
+body:has(.article-intro-section) .inner-hero-section {
+    padding-bottom: 40px !important;
+}
 
 @media(min-width: 1024px) {
     .inner-hero-section {
@@ -67,4 +71,8 @@ html:has(.case-studies-inner-page) {
         padding: 64px 32px;
     }
 
+    /* Article Intro CSS */
+    body:has(.article-intro-section) .inner-hero-section {
+        padding-bottom: 30px !important;
+    }
 }
