@@ -102,81 +102,8 @@
     order: 1;
 }
 
-/* =========================================
-   Reusable Theme Modifiers
-   ========================================= */
-/* 1. Light Theme (White with subtle right-side blue glow) */
-.mosaic-feature-row.theme-light .mosaic-feature-content {
-    color: #2b303a;
-}
 
-.mosaic-feature-row.theme-light .mosaic-feature-title {
-    color: #2b303a;
-}
 
-.mosaic-feature-row.theme-light .mosaic-feature-desc {
-    color: #4a505c;
-}
-
-/* 2. Deep Royal Blue Theme (Diversity & belonging) */
-.mosaic-feature-row.theme-blue .mosaic-feature-content {
-    background-color: #002da4;
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-blue .mosaic-feature-title {
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-blue .mosaic-feature-desc {
-    color: #e6ecf8;
-}
-
-/* 3. Dark Slate Theme (Benefits) */
-.mosaic-feature-row.theme-slate .mosaic-feature-content {
-    background-color: #3a414d;
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-slate .mosaic-feature-title {
-    color: #ffffff;
-}
-
-.mosaic-feature-row .text-accent-orange {
-    color: #ff8a00;
-}
-
-.mosaic-feature-row.theme-slate .mosaic-feature-desc {
-    color: #d0d5dd;
-}
-
-/* 4. Bright Azure Blue Theme (Learning & Development) */
-.mosaic-feature-row.theme-azure .mosaic-feature-content {
-    background-color: #0077e6;
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-azure .mosaic-feature-title {
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-azure .mosaic-feature-desc {
-    color: #f0f6ff;
-}
-
-/* 5. Vivid Purple Theme (Life beyond work) */
-.mosaic-feature-row.theme-purple .mosaic-feature-content {
-    background-color: #5b54f0;
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-purple .mosaic-feature-title {
-    color: #ffffff;
-}
-
-.mosaic-feature-row.theme-purple .mosaic-feature-desc {
-    color: #f0efff;
-}
 
 /* =========================================
    Responsive Breakpoints

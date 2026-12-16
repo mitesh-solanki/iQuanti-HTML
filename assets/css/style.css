@@ -54,10 +54,11 @@
     --color-neutral-gray : #5B5D61;
     --color-dim-gray : #51565B;
     --color-cool-gray : #CCCDCF;
+
     /* ========================================
        BLUE
     ======================================== */
-
+    --color-midnight-blue: #001FAB;
     --color-electric-blue: #0070E3;
     --color-electric-blue-75: #419BFC;
     --color-electric-blue-50: #80BCFE;
@@ -726,6 +727,22 @@ body.motion-paused .glow-bg span {
     background-color: var(--color-pure-white) !important;
 }
 
+.iq-bg-midnight-blue {
+    background-color: var(--color-midnight-blue) !important;
+}
+
+.iq-bg-elevate-grey {
+    background-color: var(--color-elevate-gray) !important;
+}
+
+.iq-bg-electric-blue {
+    background-color: var(--color-electric-blue) !important;
+}
+
+.iq-bg-qunatum-purple {
+    background-color: var(--color-qunatum-purpule) !important;
+}
+
 .iq-text-center {
     text-align: center;
 }
@@ -894,7 +911,9 @@ form input::placeholder {
     display: flex;
     gap: 24px;
 }
-.cta-action {
+
+.cta-action,
+.wp-block-button .wp-element-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -915,7 +934,8 @@ form input::placeholder {
  
 }
 
-.cta-action span {
+.cta-action span,
+.wp-block-button .wp-element-button strong {
     font-family: "neulis-neue", sans-seerif;
 }
 
@@ -925,7 +945,8 @@ form input::placeholder {
     top: 1px;
 }
 
-.cta-action-primary {
+.cta-action-primary,
+.wp-block-button.is-style-fill .wp-element-button {
     background-color: var(--color-electric-blue);
     color: var(--color-off-white);
     border: 0;
@@ -935,7 +956,8 @@ form input::placeholder {
     fill: var(--color-off-white);
 }
 
-.cta-action-primary:hover {
+.cta-action-primary:hover,
+.wp-block-button.is-style-fill .wp-element-button:hover {
    background-color: #025ec2;
 }
 
@@ -951,7 +973,7 @@ form input::placeholder {
 }
 
 /* Primary button hover par thoda color contrast (optional) */
-.cta-action-hover-state :hover {
+.cta-action-hover-state:hover {
     filter: brightness(1.08); /* Electric blue thoda aur vibrant dikhega */
 }
 
@@ -1018,6 +1040,17 @@ form input::placeholder {
 
 .cta-action-secondary.cta-action-secondary-dark-mode:hover :where(img,svg) { 
     filter: brightness(0) saturate(100%) invert(89%) sepia(33%) saturate(5526%) hue-rotate(186deg) brightness(104%) contrast(109%);
+}
+
+
+/* Wp CTA CSS */
+.wp-block-button.is-style-fill.has-icon .wp-element-button::after {
+    content: "";
+    width: 17px;
+    height: 15px;
+    background-image: url("https://www.iquanti.com.iquantidev.com/wp-content/uploads/2026/12/arrow-right-icon.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 /* CTA ACTION LINK */
