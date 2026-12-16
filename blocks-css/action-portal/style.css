@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Global Action Portal Section (.action-portal-section)
+   ========================================================================== */
+
+.action-portal-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.action-portal-blurb-left-top.blurb-bg {
+    bottom: -20%;
+    left: -50%;
+}
+
+.action-portal-blurb-right-bottom.blurb-bg {
+    top: 10%;
+    right: -50%;
+}
+
+.action-portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* ==========================================================================
+   Modular Card Component (.action-portal-card)
+   ========================================================================== */
+
+.action-portal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 523px;
+    padding: 40px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.action-portal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+}
+
+
+/* Card Inner Content */
+.action-portal-content {
+    position: relative;
+}
+
+.action-portal-card .action-portal-title {
+    margin-bottom: 24px ;
+}
+
+.action-portal-desc {
+    margin: 0 0 28px;
+}
+/* ==========================================================================
+   Action Portal Pill Button (.action-portal-btn)
+   ========================================================================== */
+
+.action-portal-footer {
+    margin-top: 40px;
+}
+
+/* Media Query Start Here */
+
+@media (max-width: 991px) {
+    .action-portal-card {
+        min-height: 380px;
+        padding: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .action-portal-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .action-portal-card {
+        min-height: 340px;
+        padding: 24px;
+    }
+
+    .action-portal-card .action-portal-title {
+        margin-bottom: 16px;
+    }
+}

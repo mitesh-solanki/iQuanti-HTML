@@ -107,6 +107,16 @@
     top: 0%;
 }
 
+.iq-overlay-cta-subhead {
+    margin: 0;
+    color: var(--color-off-white);
+}
+ 
+.iq-overlay-cta-title:last-child,
+.iq-overlay-cta-desc:last-child {
+    margin-bottom: 0 !important;
+}
+
 /* ========================================
    RESPONSIVE
 ======================================== */

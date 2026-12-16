@@ -1,153 +1,54 @@
-/* =========================================
-   Global Mosaic Feature Section
-   ========================================= */
-.mosaic-feature-section {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
+/*Temp add for defult block*/
 
-/* Default Row Split (Image Left 45%, Content Right 55%) */
-.mosaic-feature-row {
-    display: grid;
-    grid-template-columns: 41.736% 58.2638%;
-    min-height: 468px;
+.mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-group h2 {
+    margin-bottom: 24px
 }
-
-/* Reversed Row Split (Content Left 46%, Image Right 54% - 839x469) */
-.mosaic-feature-row.is-reversed {
-    grid-template-columns: 49.1666% 51.3889%;
+.mosaic-feature-section .wp-block-columns {
+    min-height: 469px;
+	  gap:0;		
 }
+.mosaic-feature-section .wp-block-columns:has(.wp-block-column:first-child > .wp-block-image) .wp-block-group {
+    max-width: 618px
+} 
 
-/* Media / Photo Half */
-.mosaic-feature-media {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 420px;
-    overflow: hidden;
+.mosaic-feature-section .wp-block-columns .wp-block-group {
+    max-width: 511px;
+	justify-self: center;
 }
-
-.mosaic-feature-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* Content Half */
-.mosaic-feature-content {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 98px 48px;
-}
-
-.mosaic-feature-inner {
-    width: 100%;
-    max-width: 618px;
-}
-
-.mosaic-feature-title {
-    margin: 0 0 18px;
-    font-size: clamp(28px, 2.8vw, 38px);
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.mosaic-feature-desc {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-/* Add spacing only when CTA actions are present */
-.mosaic-feature-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 40px;
-}
-
-.mosaic-feature-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 22px;
-    border-radius: 999px;
-    background-color: #0b6ef6;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    transition: background-color 0.25s ease, transform 0.25s ease;
-}
-
-.mosaic-feature-btn:hover {
-    background-color: #0958c9;
-}
-
-/* =========================================
-   Direction Modifier: Content Left, Image Right
-   ========================================= */
-.mosaic-feature-row.is-reversed .mosaic-feature-media {
-    order: 2;
-}
-
-.mosaic-feature-row.is-reversed .mosaic-feature-content {
-    order: 1;
+.mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-image,
+.mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-image img{
+	height:100%;
+	object-fit:cover;
 }
 
 
+/* Media Query Start Here  */
+@media(max-width:1199px) {
+	.mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-group {
+		padding:40px;
+	}
+}
 
-
-/* =========================================
-   Responsive Breakpoints
-   ========================================= */
-@media (max-width: 991px) {
-    .mosaic-feature-row,
-    .mosaic-feature-row.is-reversed {
-        grid-template-columns: 1fr;
-        min-height: auto;
+@media(max-width:1023px) { 
+    .mosaic-feature-section .wp-block-columns {
+        min-height: 350px;
     }
 
-    .mosaic-feature-row.is-reversed .mosaic-feature-media {
-        order: 1;
-    }
-
-    .mosaic-feature-row.is-reversed .mosaic-feature-content {
-        order: 2;
-    }
-
-    .mosaic-feature-media {
-        min-height: 320px;
-        max-height: 400px;
-    }
-
-    .mosaic-feature-content {
-        padding: 48px 24px;
-        justify-content: flex-start;
-    }
-
-    .mosaic-feature-inner {
-        max-width: 100%;
-    }
 }
 
-@media (max-width: 575px) {
-    .mosaic-feature-media {
-        min-height: 260px;
+@media(max-width: 768px) {
+    .mosaic-feature-section .wp-block-columns .wp-block-group {
+        justify-self: flex-start;
+    }
+    .mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-group {
+        padding: 30px;
+    }
+    .mosaic-feature-section .wp-block-columns:has(.wp-block-column:first-child > .wp-block-image) .wp-block-column:first-child,
+    .mosaic-feature-section .wp-block-columns  .wp-block-column:last-child{
+        order: -1;
     }
 
-    .mosaic-feature-content {
-        padding: 36px 20px;
-    }
-
-    .mosaic-feature-actions {
-        margin-top: 22px;
+    .mosaic-feature-section .wp-block-columns .wp-block-column .wp-block-group h2 {
+        margin-bottom: 16px;
     }
 }
