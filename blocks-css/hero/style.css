@@ -546,6 +546,9 @@
 }
 
 
+body.category-careers .case-study-hero-section .hero-content{
+    width: 42%;
+}
 
 /* ==========================================================
    RESPONSIVE / MEDIA QUERIES
