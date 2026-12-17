@@ -540,7 +540,7 @@
     width: 50.5556%;
 }
 
-.career-hero-section .hero-grid .hero-image {
+.career-hero-section .hero-grid .hero-image.has-lottie {
     transform: scale(1.38);
     transform-origin: 30%;
 }
@@ -725,7 +725,7 @@
         width: 100% !important;
     }
 
-    .career-hero-section .hero-grid .hero-image {
+    .career-hero-section .hero-grid .hero-image.has-lottie {
          transform: scale(1.1);
     }
 }

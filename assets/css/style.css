@@ -3204,7 +3204,7 @@ ol.wp-block-list ol li::before {
     }
 
     .body-text-24 {
-        font-size: 23px;
+        font-size: 23px !important;
     }
 
     .body-text-20 {
@@ -3331,7 +3331,7 @@ ol.wp-block-list ol li::before {
     }
 
     .body-text-24 {
-        font-size: 22px;
+        font-size: 22px !important;
     }
 
     .body-text-20 {
@@ -3549,7 +3549,7 @@ ol.wp-block-list ol li::before {
     }
 
     .body-text-24 {
-        font-size: 21px;
+        font-size: 21px !important;
     }
 
     .body-text-20 {
@@ -3839,7 +3839,7 @@ ol.wp-block-list ol li::before {
     }
 
     .body-text-24 {
-        font-size: 20px;
+        font-size: 20px !important;
     }
 
     .body-text-20 {
@@ -4180,7 +4180,7 @@ ol.wp-block-list ol li::before {
     }
 
     .body-text-24 {
-        font-size: 18px;
+        font-size: 18px !important;
     }
 
     .body-text-20 {
