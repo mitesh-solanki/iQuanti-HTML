@@ -286,10 +286,6 @@
     border-radius: inherit;
 }
  
-.media-content-card-grid,
-.media-content-card-grid.media-content-card-grid-cols-2 {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-}
 
 /* Our Works Filters */
 .content-showcase-section {
@@ -390,8 +386,43 @@
     left: -40%;
 }
 
+/* Media Content Card Boxed Style CSS */
+.category-careers .content-showcase-section .container {
+    gap: 40px;
+}
 
+.case-studies-content-showcase-section .media-content-card-grid.media-content-card-grid-cols-2 {
+    margin-bottom: 80px
+}
 
+.media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front{
+    padding: 24px
+}
+
+.media-content-card-grid.media-content-card-boxed .media-content-card  .media-content-card-front-body {
+    padding:0;
+    margin-top: 16px
+}
+
+.media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-media {
+    border-radius: 8px
+}
+
+.media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title {
+    margin-bottom: 8px !important;
+    font-size: 24px;
+    line-height: 1.3335 !important;
+}
+
+.media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-body p:last-child {
+    margin-bottom: 0;
+}
+
+.category-careers .media-content-card .media-content-card-front .media-content-card-front-title,
+.media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title {
+    font-size: 24px;
+    line-height: 1.3335 !important;
+}
 
 
 
@@ -399,8 +430,15 @@
    RESPONSIVE
 ======================================== */
 
-@media (min-width: 1200px) {
-
+@media (max-width: 1380px) {
+    .case-studies-content-showcase-section .media-content-card-grid.media-content-card-grid-cols-2 {
+        margin-bottom: 60px
+    }
+    
+    .media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title,
+    .category-careers .media-content-card .media-content-card-front .media-content-card-front-title{
+        font-size: 23px;
+    }
 }
 
 @media (max-width: 1199px) {
@@ -428,12 +466,12 @@
         gap: 40px;
     }
 
-.media-content-card-grid {
+    .media-content-card-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         margin-top: 0;
     }
 
- .media-content-card-grid > div:last-child {
+    .media-content-card-grid > div:last-child {
         grid-column: auto;
         justify-self: stretch;
         width: 100%;
@@ -442,11 +480,20 @@
     .content-showcase-section .section-footer {
         margin-top: 0 !important;
     }
+
+    .media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title,
+    .category-careers .media-content-card .media-content-card-front .media-content-card-front-title{
+        font-size: 22px;
+    }
 }
 
 @media (max-width: 1023px) {
     .media-content-card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-studies-content-showcase-section .media-content-card-grid.media-content-card-grid-cols-2 {
+        margin-bottom: 24px;
     }
 }
 
@@ -461,6 +508,23 @@
 
     .media-content-card .media-content-card-front-title {
         margin-bottom: 16px;
+    }
+
+    .media-content-card-grid,
+    .media-content-card-grid.media-content-card-grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+    }
+
+    .case-studies-content-showcase-section .media-content-card-grid.media-content-card-grid-cols-2 {
+        margin-bottom: 18px;
+    }
+    
+    .content-showcase-section .container {
+        gap: 30px;
+    }
+    .media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title,
+    .category-careers .media-content-card .media-content-card-front .media-content-card-front-title{
+        font-size: 20px;
     }
 }
 
