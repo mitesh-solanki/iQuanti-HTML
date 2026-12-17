@@ -545,9 +545,22 @@
     transform-origin: 30%;
 }
 
-
 body.category-careers .case-study-hero-section .hero-content{
     width: 42%;
+}
+
+body.category-careers .content-showcase-blurb-left-top.blurb-bg {
+    top: 0;
+    left: 0;
+}
+ 
+body.category-careers .content-showcase-blurb-left-center.blurb-bg {
+    top: 40%;
+    left: -40%;
+}
+ 
+body.category-careers .content-showcase-blurb-left-bottom.blurb-bg {
+    bottom:0;
 }
 
 /* ==========================================================
