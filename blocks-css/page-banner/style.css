@@ -128,22 +128,6 @@ body.our-works-page {
     position: relative;
 }
 
-body.our-works-page::before {
-    content: "";
-    background: url(../../assets/images/our-works-checks-line-bg.svg);
-    background-color: #fafafa;
-    width: 100%;
-    height: 100%;
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-size: cover;
-    pointer-events: none;
-    opacity: 0.61;
-}
-
-
 
 /* ========================================
    RESPONSIVE

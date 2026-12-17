@@ -122,12 +122,31 @@
 html {
     scroll-behavior: auto;
     overflow-x: clip;
+    z-index: 0;
+    position: relative;
+}
+
+
+html::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* 1px vertical aur horizontal orange lines */
+        background-image: linear-gradient(to right, #FFC281 1px, transparent 1px),
+                          linear-gradient(to bottom, #FFC281 2px, transparent 1px);
+    background-size: 85px 74px;
+    background-position: bottom left;
+    background-attachment: fixed;
+    /* Bottom (0%) se full orange, upar (top 100%) jaate-jaate white mein fade hoga */
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 76%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.4) 100%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.2;
+    z-index: -1;
 }
 
 body {
     background: #FCFAF6;
-     /* background-image: url('../images/checked-line.png'); */
-     background-size: cover;
 }
 
 body,* {
@@ -811,6 +830,10 @@ body.motion-paused .glow-bg span {
 
 .iq-overflow-clip {
     overflow: clip !important;
+}
+
+.iq-overflow-x-clip {
+    overflow-x: clip !important;
 }
 
 .iq-w-full {
@@ -2292,18 +2315,8 @@ body .cls-superscript .superscript {
 }
 
 
-/* ==========================================================================
-    LAYOUT CSS
-   ========================================================================== */
-
-/* Multi-section combined background wrapper */
-.home-checks-line-bg-sec-wrap-1 {
-    background-image: url("../images/home-checks-line-bg-sec-wrap-1.svg");
-}
 
 /* Contact Page CSS */
-
-/* Contact section */
 
 /* =========================================
    CONTACT SECTION
@@ -2321,7 +2334,6 @@ body.contact-page {
 /* IQ Contact Content Section */
 .iq-contact-content-section {
     position: relative;
-    background-image: url("../images/contact-us-chceks-line-bg.svg");
     overflow: hidden;
 }
 
@@ -2396,16 +2408,6 @@ body.contact-page {
 .has-content-light > * {
     color: var(--color-pure-white);
 }
-
-
-/* Stats Bar block styles moved to acf-blocks/stats-bar/style.css for isolated loading */
-
-
-.webinar-checks-line-bg-sec-wrap {
-    background-image: url("../images/webinar-sec-wrap-checks-line-bg.svg");
-}
-
-
 
 /* Core values section start */
 /* 28-09-2026 */

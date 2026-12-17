@@ -1,11 +1,6 @@
 /* ========================================
    HOW IT WORKS BLOCK
 ======================================== */
-
-.how-it-works-section {
-    background-image: url("../../assets/images/how-it-works-checks-line-bg.svg");
-} 
-
 .how-it-works-section .heading-wrap p {
     max-width: 562px;
 }

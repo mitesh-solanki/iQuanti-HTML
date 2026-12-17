@@ -9,7 +9,6 @@
     align-items: center;
     overflow: hidden;
     overflow-x: clip;
-    /* background-image: url("../../assets/images/hero-banner-checks-line-bg.svg"); */ 
     z-index: 0;
 }
 
@@ -420,14 +419,6 @@
 
 
 /* Aboutus page CSS  */
-.about-checks-line-bg-sec-wrap-1 {
-    background-image: url("../../assets/images/about-checks-line-bg-sec-wrap-1.svg");
-}
-
-.about-checks-line-bg-sec-wrap-2 {
-    background-image: url("../../assets/images/about-checks-line-bg-sec-wrap-2.svg");
-}
-
 .hero-section.has-dark-bg .hero-subhead {
     color: var(--color-off-white)
 }

@@ -1,8 +1,4 @@
 /* Our Values Page CSS */
-.our-values-line-bg-sec-wrap-1 {
-    background-image: url("../../assets/images/our-values-checks-line-bg-sec-wrap-1.svg");
-}
-
 .our-values-sec-wrap-1-blurb-top-left {
     left: 0;
     top: 0;
@@ -19,10 +15,6 @@
 }
 
 /* IQQ Page css */
-.iqq-checks-line-bg-sec-wrap-1 {
-    background-image: url("../../assets/images/iqq-checks-line-bg-sec-wrap-1.svg");
-}
-
 .iqq-sec-wrap-1-blurb-top-left {
     top: 87%;
     left:0
@@ -32,12 +24,6 @@
     right:0;
     top: 120%;
 }
-
-/* Insight Page CSS */
-/* .insight-checks-line-bg-sec-wrap-1 {
-    background-image: url("../../assets/images/insight-checks-line-bg-sec-wrap-1.svg");
-} */
-
 
 /* IQ Asymmetric Deck CSS*/
 .insight-checks-line-bg-sec-wrap-1 .iq-asymmetric-deck-blurb-left-top.blurb-bg {

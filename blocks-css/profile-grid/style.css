@@ -45,12 +45,6 @@
     top: 10%;
 }
 
-.iq-profile-grid-lsiting-section {
-    position: relative;
-    background-image: url("../../assets/images/iq-profile-grid-lsiting-sec-checks-line-bg.svg");
-    background-position: bottom right;
-}
-
 .iq-profile-grid-lsiting-section .container {
     position: relative;
 }

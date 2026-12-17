@@ -12,7 +12,6 @@
     position: relative;
     overflow: hidden;
     z-index: 0;
-    background-image: url("../../assets/images/recognition-trust-checks-line-bg.svg");
 }
 
 .section-wrap .recognition-section {

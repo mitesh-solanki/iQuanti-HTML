@@ -51,7 +51,6 @@
 
 .iq-impact-call-to-action-section {
     min-height: 600px;
-    background-image: url(../../assets/images/iq-impact-call-to-action-section-checks-line.webp) !important;
 }
 
 .iq-impact-call-to-action-section .call-to-action-blurb-center-left {
@@ -81,10 +80,6 @@
 }
 
 /* IQQ Call To Action CSS */
-.iqq-call-to-action-section {
-    background-image: url(../../assets/images/iqq-call-to-action-section-checks-line-bg.svg);
-}
-
 .iqq-call-to-action-section .call-to-action-content {
     max-width: 967px;
 }

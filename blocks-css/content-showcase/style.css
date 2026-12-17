@@ -326,9 +326,6 @@
 
 
 /* Webinar Listing Filter Page CSS */
-.webinar-filter-content-showcase-section {
-    background-image: url("../../assets/images/webinar-filter-content-showcase-checks-line-bg.svg");
-}
 .webinar-filter-content-showcase-section .container {
     gap: 48px;
 }
@@ -347,11 +344,6 @@
 }
 
 /* Case Study Content Show Case Section */
-
-/* .case-studies-content-showcase-section {
-    background-image: url("../../assets/images/case-studies-content-showcase-checks-line.svg");
-} */
-
 .case-studies-content-showcase-section .content-showcase-blurb-left-center {
     left: 0;
 }
