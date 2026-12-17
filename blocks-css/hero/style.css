@@ -36,13 +36,6 @@
     letter-spacing: 0.5px;
 }
 
-.grid-lines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-}
-
 
 /* Hero Section Dark Bg */
 .hero-section.has-dark-bg .hero-content h1 {
@@ -172,6 +165,7 @@
     top: 0;
     opacity: 0.8;
 }
+
 
 @media (max-width: 1440px) {
     .blurb-bg-right-bottom {
@@ -546,6 +540,12 @@
     width: 50.5556%;
 }
 
+.career-hero-section .hero-grid .hero-image {
+    transform: scale(1.38);
+    transform-origin: 30%;
+}
+
+
 
 /* ==========================================================
    RESPONSIVE / MEDIA QUERIES
@@ -725,7 +725,9 @@
         width: 100% !important;
     }
 
-
+    .career-hero-section .hero-grid .hero-image {
+         transform: scale(1.1);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -275,6 +275,22 @@
     margin-top: auto;
 }
 
+.media-content-card-grid.media-content-card-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+ 
+.media-content-card-cover-link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+}
+ 
+.media-content-card-grid,
+.media-content-card-grid.media-content-card-grid-cols-2 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
 /* Our Works Filters */
 .content-showcase-section {
    position: relative;
@@ -364,9 +380,6 @@
 }
 
 /* Report and whitepapers Content Show Case Section */
-/* .report-and-white-paper-content-showcase-section {
-    background-image: url("../../assets/images/reports-and-whitepapers-checks-line.svg");
-} */
 
 .report-and-white-paper-content-showcase-section.content-showcase-section .content-showcase-blurb-left-top {
     top: 0;
@@ -377,10 +390,6 @@
     left: -40%;
 }
 
-/* Single Post CSS */
-.single-post-content-showcase-section {
-    
-}
 
 
 
