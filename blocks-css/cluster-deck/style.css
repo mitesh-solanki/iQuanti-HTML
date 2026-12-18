@@ -21,10 +21,6 @@
     display: flex;
     flex-direction: column;
     padding: 24px;
-    background-color: #ffffff;
-    border: 1px solid #edf2fc;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(14, 104, 240, 0.06);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -44,15 +40,15 @@
 }
 
 /* Card Media */
-.cluster-deck-media {
+.cluster-deck-card .cluster-deck-media {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 6px;
+    aspect-ratio: 356/292;
+    border-radius: 8px;
     overflow: hidden;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
 }
 
-.cluster-deck-media img {
+.cluster-deck-card .cluster-deck-media img {
     display: block;
     width: 100%;
     height: 100%;
@@ -60,25 +56,19 @@
 }
 
 /* Card Content */
-.cluster-deck-content {
+.cluster-deck-card .cluster-deck-content {
     display: flex;
     flex-direction: column;
-    flex: 1;
 }
 
-.cluster-deck-title {
-    margin: 0 0 10px;
-    color: #2f333a;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
+.cluster-deck-card .cluster-deck-title {
+    min-height: 80px;
+    margin-bottom: 24px; 
 }
 
-.cluster-deck-summary {
+.cluster-deck-card .cluster-deck-summary {
     margin: 0;
-    color: #5b6370;
-    font-size: 14px;
-    line-height: 1.55;
+    color: var(--color-dark-charcoal);
 }
 
 /* Hidden elements in collapsed / static state */
@@ -91,7 +81,7 @@
    Expanded In-Grid State (.is-expandable / .has-expanded / .is-expanded)
    ========================================================================== */
 
-/* Hide all non-active sibling cards */
+/* Hide all non-active sibling cards */.cluster-deck-card .cluster-deck-content
 .cluster-deck-section.is-expandable .cluster-deck-list.has-expanded .cluster-deck-card:not(.is-expanded) {
     display: none;
 }
@@ -101,12 +91,22 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(260px, 340px) 1fr;
-    gap: 36px;
-    align-items: center;
-    padding: 32px;
+    gap: 64px;
+    padding: 24px;
     cursor: default;
     transform: none;
     animation: cluster-deck-expand 0.35s ease;
+}
+
+
+.cluster-deck-card.is-expanded .cluster-deck-title  {
+    min-height: auto;
+    margin-bottom: 16px;
+}
+
+.cluster-deck-card.is-expanded .cluster-deck-title,
+.cluster-deck-card.is-expanded .cluster-deck-summary {
+    max-width: 356px;
 }
 
 @keyframes cluster-deck-expand {
@@ -123,23 +123,24 @@
 .cluster-deck-card.is-expanded .cluster-deck-media {
     margin-bottom: 0;
     height: 100%;
-    min-height: 260px;
-    aspect-ratio: auto;
+    aspect-ratio: 356/ 475;
+    border-radius: 0;
 }
 
 .cluster-deck-card.is-expanded .cluster-deck-content {
     padding-right: 40px;
+    padding-top: 32px;
 }
 
 .cluster-deck-card.is-expanded .cluster-deck-details {
     display: block;
-    margin-top: 20px;
+    margin-top: 40px;
 }
 
 .cluster-deck-points {
     margin: 0;
     padding-left: 18px;
-    color: #4b5563;
+    color: var(--color-dark-charcoal);
     font-size: 15px;
     line-height: 1.65;
 }
@@ -155,19 +156,17 @@
 /* Close Button */
 .cluster-deck-card.is-expanded .cluster-deck-close {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 32px;
+    right: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    background-color: #f1f5f9;
+    background-color: rgba(152, 155, 159, 0.2);
     border: none;
     border-radius: 50%;
-    color: #475569;
-    font-size: 20px;
     line-height: 1;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -180,13 +179,10 @@
 
 /* Bottom Note */
 .cluster-deck-note {
-    max-width: 680px;
-    margin: 48px auto 0;
+    max-width: 65%;
     text-align: center;
     color: #0e68f0;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.45;
+
 }
 
 /* ==========================================================================
