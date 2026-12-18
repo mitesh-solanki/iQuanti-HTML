@@ -6,31 +6,24 @@
     position: relative;
 }
 
+.matrix-display-blurb-left-bottom {
+    left: -50%;
+    bottom: -20%;
+}
+
+.matrix-display-blurb-left-bottom.blurb-bg {
+    left: 30%;
+    top: 70%;
+    transform: translate(-20%, -20%);
+}
+
+.matrix-display-blurb-right-center.blurb-bg {
+    right: -54%;
+    top: 15%;
+}
+
 .matrix-display-section .heading-wrap {
     max-width: 856px;
-}
-
-.matrix-display-heading {
-    margin: 0 0 12px;
-    color: #2f333a;
-    font-size: clamp(28px, 3vw, 40px);
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.matrix-display-subheading {
-    margin: 0 0 18px;
-    color: #2f333a;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.matrix-display-intro {
-    margin: 0;
-    color: #7c828d;
-    font-size: 15px;
-    line-height: 1.65;
 }
 
 /* ==========================================================================
@@ -46,6 +39,7 @@
     border-radius: 100px !important;
     padding: 12px 30px;
     max-width: 580px;
+    overflow-x: auto;
 }
 
 .matrix-display-trigger {
@@ -56,6 +50,7 @@
     text-transform: uppercase;
     transition: color 0.25s ease;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .matrix-display-trigger:hover,
@@ -108,6 +103,7 @@
 .matrix-display-card {
     position: relative;
     min-height: 296px;
+    height: auto;
     perspective: 1000px;
     z-index: 1;
 }
@@ -117,12 +113,11 @@
 }
 
 .matrix-display-card-inner {
-    position: relative;
+    display: grid;
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
     transition: transform 0.6s ease;
-    border-radius: 8px;
 }
 
 .matrix-display-card:hover .matrix-display-card-inner {
@@ -131,8 +126,6 @@
 
 .matrix-display-card-front,
 .matrix-display-card-back {
-    position: absolute !important;
-    inset: 0 !important;
     width: 100%;
     height: 100%;
     border-radius: 8px;
@@ -145,6 +138,7 @@
     text-align: center;
     background-color: rgba(255, 255, 255, 0.94);
     border: 1px solid #edf2fc;
+    grid-area: 1 / 1;
     box-shadow: 0 8px 24px rgba(14, 104, 240, 0.06);
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -164,8 +158,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     margin-bottom: 44px;
 }
 
@@ -183,7 +177,6 @@
     transform: rotateY(180deg);
 }
 
-
 /* Life at iQuanti Page */
 body.life-at-iqunati .matrix-display-nav {
     margin-bottom: 80px;
@@ -197,20 +190,52 @@ body.life-at-iqunati .matrix-display-nav {
     body.life-at-iqunati .matrix-display-nav {
         margin-bottom: 50px;
     }
+
+    .matrix-display-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 24px;
+    }
+
+    /* 3 cards per row (6 / 2 = 3) */
+    .matrix-display-card {
+        grid-column: span 2;
+    }
+
+    /* 3-column mein last row ke 2 remaining cards center */
+    .matrix-display-card:nth-child(3n + 1):nth-last-child(2) {
+        grid-column: 2 / span 2;
+    }
+
+    /* 3-column mein last row ka 1 akela card center */
+    .matrix-display-card:last-child:nth-child(3n + 1) {
+        grid-column: 3 / span 2;
+    }
 }
 
 @media (max-width: 1023px) {
-    .matrix-display-section {
-        padding: 64px 0;
-    }
-
     .matrix-display-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
 
+    /* 1199px wali centering rules ko reset karein */
+    .matrix-display-card,
+    .matrix-display-card:nth-child(3n + 1):nth-last-child(2),
+    .matrix-display-card:last-child:nth-child(3n + 1) {
+        grid-column: auto;
+    }
+
     .matrix-display-card {
-        height: 260px;
+        min-height: 260px;
+        height: auto;
+    }
+
+    /* 2-column mein agar last row mein 1 akela card bache to center */
+    .matrix-display-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 8px);
     }
 
     body.life-at-iqunati .matrix-display-nav {
@@ -219,30 +244,32 @@ body.life-at-iqunati .matrix-display-nav {
 }
 
 @media (max-width: 767px) {
-    .matrix-display-section {
-        padding: 48px 0;
-    }
-
-    .matrix-display-header {
-        margin-bottom: 32px;
-    }
 
     .matrix-display-nav {
         gap: 24px;
-        margin-bottom: 28px;
-        flex-wrap: wrap;
     }
 
     .matrix-display-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
     }
 
-    .matrix-display-card {
-        height: 220px;
+    /* 1-column mein reset aur full width */
+    .matrix-display-card,
+    .matrix-display-card:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+        min-height: 220px;
+        height: auto;
     }
 
     body.life-at-iqunati .matrix-display-nav {
         margin-bottom: 30px;
     }
+}
+
+@media (max-width: 575px) {
+      .matrix-display-nav {
+        justify-content: space-between;
+      }
 }
