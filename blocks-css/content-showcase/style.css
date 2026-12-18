@@ -528,6 +528,13 @@
     }
 }
 
+@media (max-width: 575px) { 
+    .media-content-card-grid.media-content-card-boxed .media-content-card .media-content-card-front .media-content-card-front-title,
+    .category-careers .media-content-card .media-content-card-front .media-content-card-front-title{
+        font-size: 18px;
+    }
+}
+
 /* Prevent AOS flicker and layout jumps during tab switching */
 .content-showcase-section .pill-tabs {
     min-height: 42px;

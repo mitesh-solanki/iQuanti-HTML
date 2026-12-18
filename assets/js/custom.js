@@ -284,6 +284,59 @@ jQuery(document).ready(function ($) {
         handleScrollSpy();
         $(window).on("resize", handleScrollSpy);
     }
+
+    document.querySelectorAll('.pillar-showcase-section').forEach(section => {
+    const items = section.querySelectorAll('.pillar-accordion-item');
+    const images = section.querySelectorAll('.pillar-showcase-img');
+
+    items.forEach(item => {
+        const trigger = item.querySelector('.pillar-accordion-trigger');
+        trigger.addEventListener('click', () => {
+            const targetIndex = item.getAttribute('data-pillar-index');
+
+            // Update accordion items
+            items.forEach(el => {
+                const isActive = el === item;
+                el.classList.toggle('is-active', isActive);
+                el.querySelector('.pillar-accordion-trigger').setAttribute('aria-expanded', isActive);
+            });
+
+            // Cross-fade matching image
+            images.forEach(img => {
+                const isMatch = img.getAttribute('data-pillar-img') === targetIndex;
+                img.classList.toggle('is-active', isMatch);
+            });
+        });
+    });
+});
+
+
+$('.pillar-showcase-section').each(function() {
+        const $section = $(this);
+        const $items = $section.find('.pillar-accordion-item');
+        const $images = $section.find('.pillar-showcase-img');
+
+        $items.find('.pillar-accordion-trigger').on('click', function() {
+            const $currentItem = $(this).closest('.pillar-accordion-item');
+            const targetIndex = $currentItem.attr('data-pillar-index');
+
+            // Update accordion items
+            $items.each(function() {
+                const $el = $(this);
+                const isActive = $el.is($currentItem);
+                $el.toggleClass('is-active', isActive);
+                $el.find('.pillar-accordion-trigger').attr('aria-expanded', isActive);
+            });
+
+            // Cross-fade matching image
+            $images.each(function() {
+                const $img = $(this);
+                const isMatch = $img.attr('data-pillar-img') === targetIndex;
+                $img.toggleClass('is-active', isMatch);
+            });
+        });
+    });
+
 }); // <-- Properly closes Line 1 jQuery(document).ready
 
 

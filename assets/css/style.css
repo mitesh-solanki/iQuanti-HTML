@@ -330,12 +330,12 @@ h2,
 }
 
 .body-text-18.body-text-bold {
-    line-height: 1.556;
-    font-family: "neulis-neue", sans-seerif;
+    line-height: 1.4445;
 }
 
 .body-text-18.body-text-bold,
-.body-text-20.body-text-bold {
+.body-text-20.body-text-bold,
+.body-text-32.body-text-bold {
     font-family: "neulis-neue", sans-seerif;
 }
 
@@ -450,6 +450,7 @@ button:focus-visible {
 /* List CSS */
  ul.iq-list-items {
     list-style: none;
+    padding: 0;
 }
 
  ul.iq-list-items li {
@@ -466,6 +467,10 @@ button:focus-visible {
     height: 5px;
     border-radius: 50%;
     background-color: var(--color-elevate-gray);
+}
+
+.has-glass-dark ul.iq-list-items li::before {
+    background-color: var(--color-off-white);
 }
 
 /* ========================================

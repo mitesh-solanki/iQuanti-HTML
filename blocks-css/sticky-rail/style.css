@@ -110,6 +110,7 @@ body:has(.sticky-rail-section)::before {
 .sticky-rail-main p {
     font-size: 18px;
     line-height: 1.4445;
+    margin-bottom: 24px;
 }
 
 .sticky-rail-main p:last-child {
@@ -144,7 +145,7 @@ body:has(.sticky-rail-section)::before {
 }
 
 .content-block p:has(+ ul) {
-    margin-bottom:0
+    margin-bottom: 16px;
 }
 
  .sticky-rail-main strong {

@@ -545,6 +545,10 @@
     transform-origin: 30%;
 }
 
+body.category-careers .content-showcase-section {
+    overflow: clip;
+}
+
 body.category-careers .case-study-hero-section .hero-content{
     width: 42%;
 }

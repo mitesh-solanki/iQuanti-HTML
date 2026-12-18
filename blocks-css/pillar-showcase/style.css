@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Global Pillar Showcase Section (.pillar-showcase-section)
+   ========================================================================== */
+
+.pillar-showcase-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Glassmorphic Showcase Card (.pillar-showcase-card)
+   ========================================================================== */
+
+.pillar-showcase-card {
+    display: grid;
+    grid-template-columns: 41.5551% 55.1003%;
+    align-items: center;
+    gap: 40px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* Left Media Container */
+.pillar-showcase-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 518px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pillar-showcase-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 0.4s ease, transform 0.5s ease;
+    pointer-events: none;
+}
+
+.pillar-showcase-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Right Accordion */
+.pillar-showcase-accordion {
+    display: flex;
+    flex-direction: column;
+}
+
+.pillar-accordion-item:not(:last-child) {
+    border-bottom: 1px solid var(--color-elevate-gray-40);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+}
+
+.pillar-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.25s ease;
+}
+
+
+.pillar-accordion-heading-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pillar-accordion-title {
+    transition: color 0.25s ease;
+    color: var(--color-cool-gray);
+    margin-bottom: 16px;
+}
+
+.pillar-accordion-item.is-active .pillar-accordion-title,
+.pillar-accordion-trigger:hover .pillar-accordion-title {
+    color: var(--color-sky-light);
+}
+
+.pillar-accordion-subtitle {
+    color: #989B9F;
+}
+
+.pillar-accordion-icon {
+    flex-shrink: 0;
+    transition: transform 0.3s ease, color 0.25s ease;
+    transform: rotate(-90deg);
+    width: 30px;
+    height: 30px;
+}
+
+.pillar-accordion-item.is-active .pillar-accordion-icon {
+    transform: rotate(0deg);
+    color: #5ea0ff;
+}
+
+/* Smooth Accordion Expand/Collapse */
+.pillar-accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s ease;
+    margin: 0;
+}
+
+.pillar-accordion-item.is-active .pillar-accordion-panel {
+    grid-template-rows: 1fr;
+    margin-top: 24px;
+    max-width: 564px;
+}
+
+.pillar-accordion-list {
+    overflow: hidden;
+    margin: 0;
+    padding: 0 0 0 18px;
+    list-style: disc;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Footer Note */
+.pillar-showcase-footer {
+    max-width: 85%;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pillar-showcase-footer .sub-head-1 {
+    color: var(--color-blue-mist);
+}
+
+
+/* Media Query Start Here  */
+@media (max-width: 1380px) {
+    .pillar-showcase-media {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .pillar-showcase-card {
+        gap: 30px;
+    }
+
+    .pillar-accordion-item:not(:last-child) {
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .pillar-accordion-heading-wrap {
+        gap: 12px;
+    }
+
+    .pillar-accordion-item.is-active .pillar-accordion-panel {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .pillar-showcase-card {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 767px) {
+    .pillar-showcase-header {
+        margin-bottom: 32px;
+    }
+
+    .pillar-showcase-card {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .pillar-showcase-media {
+        min-height: 300px;
+    }
+
+    .pillar-accordion-title {
+        font-size: 16px;
+    }
+}
