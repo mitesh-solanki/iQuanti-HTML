@@ -339,6 +339,43 @@ jQuery(document).ready(function ($) {
         });
     });
 
+    $('.cluster-deck-section.is-expandable').each(function() {
+        const $section = $(this);
+        const $list = $section.find('.cluster-deck-list');
+        const $cards = $section.find('.cluster-deck-card');
+
+        // Open detail view on card click
+        $cards.on('click', function(e) {
+            if ($(e.target).closest('.cluster-deck-close').length) {
+                return;
+            }
+
+            const $card = $(this);
+            if ($card.hasClass('is-expanded')) {
+                return;
+            }
+
+            $list.addClass('has-expanded');
+            $cards.removeClass('is-expanded').attr('aria-expanded', 'false');
+            $card.addClass('is-expanded').attr('aria-expanded', 'true');
+        });
+
+        // Keyboard support (Enter / Space)
+        $cards.on('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                $(this).trigger('click');
+            }
+        });
+
+        // Close button restores all cards in the grid
+        $section.on('click', '.cluster-deck-close', function(e) {
+            e.stopPropagation();
+            $list.removeClass('has-expanded');
+            $cards.removeClass('is-expanded').attr('aria-expanded', 'false');
+        });
+    });
+
 }); // <-- Properly closes Line 1 jQuery(document).ready
 
 
