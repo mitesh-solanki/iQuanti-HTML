@@ -4,28 +4,6 @@
 
 .cluster-deck-section {
     position: relative;
-    padding: 80px 0;
-}
-
-.cluster-deck-header {
-    max-width: 720px;
-    margin: 0 auto 48px;
-    text-align: center;
-}
-
-.cluster-deck-heading {
-    margin: 0 0 12px;
-    color: #2f333a;
-    font-size: clamp(28px, 3vw, 40px);
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.cluster-deck-subheading {
-    margin: 0;
-    color: #6b7280;
-    font-size: 16px;
-    line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -42,7 +20,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    padding: 24px;
     background-color: #ffffff;
     border: 1px solid #edf2fc;
     border-radius: 10px;
@@ -272,3 +250,4 @@
         font-size: 16px;
     }
 }
+
