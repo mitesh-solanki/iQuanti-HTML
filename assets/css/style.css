@@ -1481,10 +1481,18 @@ section {
     margin: 0 0 24px;
 }
 
-
-
 .heading-wrap h2:last-child{
    margin: 0;
+}
+
+.heading-wrap:has(.heading-wrap-sub-heading) h2 {
+    margin-bottom: 16px;
+}
+
+.heading-wrap .heading-wrap-sub-heading {
+    margin-bottom: 40px;
+    display:block;
+    color: var(--color-dark-charcoal);
 }
 
 .heading-wrap.dark h2,

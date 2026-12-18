@@ -122,15 +122,29 @@
     max-width: 564px;
 }
 
-.pillar-accordion-list {
+.pillar-accordion-panel ul {
+    list-style: none;
+    padding: 0;
+    color: var(--color-off-white);
     overflow: hidden;
-    margin: 0;
-    padding: 0 0 0 18px;
-    list-style: disc;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 14px;
-    line-height: 1.6;
 }
+
+.pillar-accordion-panel ul li {
+    position: relative;
+    padding: 0 0 0 24px;
+}
+
+.pillar-accordion-panel ul::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-elevate-gray);
+}
+
 
 /* Footer Note */
 .pillar-showcase-footer {

@@ -285,54 +285,56 @@ jQuery(document).ready(function ($) {
         $(window).on("resize", handleScrollSpy);
     }
 
-    document.querySelectorAll('.pillar-showcase-section').forEach(section => {
-    const items = section.querySelectorAll('.pillar-accordion-item');
-    const images = section.querySelectorAll('.pillar-showcase-img');
 
-    items.forEach(item => {
-        const trigger = item.querySelector('.pillar-accordion-trigger');
-        trigger.addEventListener('click', () => {
-            const targetIndex = item.getAttribute('data-pillar-index');
+    //Pillar Showcase Accordion CSS 
+    $('.pillar-showcase-section').each(function() {
+            const $section = $(this);
+            const $items = $section.find('.pillar-accordion-item');
+            const $images = $section.find('.pillar-showcase-img');
 
-            // Update accordion items
-            items.forEach(el => {
-                const isActive = el === item;
-                el.classList.toggle('is-active', isActive);
-                el.querySelector('.pillar-accordion-trigger').setAttribute('aria-expanded', isActive);
+            $items.find('.pillar-accordion-trigger').on('click', function() {
+                const $currentItem = $(this).closest('.pillar-accordion-item');
+                const targetIndex = $currentItem.attr('data-pillar-index');
+
+                // Update accordion items
+                $items.each(function() {
+                    const $el = $(this);
+                    const isActive = $el.is($currentItem);
+                    $el.toggleClass('is-active', isActive);
+                    $el.find('.pillar-accordion-trigger').attr('aria-expanded', isActive);
+                });
+
+                // Cross-fade matching image
+                $images.each(function() {
+                    const $img = $(this);
+                    const isMatch = $img.attr('data-pillar-img') === targetIndex;
+                    $img.toggleClass('is-active', isMatch);
+                });
             });
-
-            // Cross-fade matching image
-            images.forEach(img => {
-                const isMatch = img.getAttribute('data-pillar-img') === targetIndex;
-                img.classList.toggle('is-active', isMatch);
-            });
-        });
     });
-});
 
-
-$('.pillar-showcase-section').each(function() {
+    // Matrix Display Section 
+    $('.matrix-display-section').each(function() {
         const $section = $(this);
-        const $items = $section.find('.pillar-accordion-item');
-        const $images = $section.find('.pillar-showcase-img');
+        const $tabs = $section.find('.matrix-display-trigger');
+        const $panels = $section.find('.matrix-display-panel');
 
-        $items.find('.pillar-accordion-trigger').on('click', function() {
-            const $currentItem = $(this).closest('.pillar-accordion-item');
-            const targetIndex = $currentItem.attr('data-pillar-index');
+        $tabs.on('click', function() {
+            const $currentTab = $(this);
+            const target = $currentTab.attr('data-matrix-target');
 
-            // Update accordion items
-            $items.each(function() {
-                const $el = $(this);
-                const isActive = $el.is($currentItem);
-                $el.toggleClass('is-active', isActive);
-                $el.find('.pillar-accordion-trigger').attr('aria-expanded', isActive);
+            $tabs.each(function() {
+                const $tab = $(this);
+                const isActive = $tab.is($currentTab);
+                $tab.toggleClass('is-active', isActive)
+                    .attr('aria-selected', isActive);
             });
 
-            // Cross-fade matching image
-            $images.each(function() {
-                const $img = $(this);
-                const isMatch = $img.attr('data-pillar-img') === targetIndex;
-                $img.toggleClass('is-active', isMatch);
+            $panels.each(function() {
+                const $panel = $(this);
+                const isMatch = $panel.attr('data-matrix-panel') === target;
+                $panel.toggleClass('is-active', isMatch)
+                      .prop('hidden', !isMatch);
             });
         });
     });

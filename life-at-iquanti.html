@@ -14,12 +14,13 @@
     <!-- 3. Block CSS  -->
     <link rel="stylesheet" href="blocks-css/hero/style.css">
     <link rel="stylesheet" href="blocks-css/pillar-showcase/style.css">
+    <link rel="stylesheet" href="blocks-css/matrix-display/style.css">
     <link rel="stylesheet" href="blocks-css/action-portal/style.css">
 
     <!-- 3. Custom Main CSS  -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="about-us-page bg-pure-white">
+<body class="about-us-page bg-pure-white life-adt-iqunati">
 <!-- Header Section Start -->
 <header class="site-header">
     <div class="header-container container">
@@ -222,7 +223,119 @@
     </div>
 </section>
 <!-- Pillar Showcase Section End -->
- 
+
+<!-- Matrix Display Section Start -->
+<section class="matrix-display-section">
+    <div class="container">
+
+        <!-- Section Header -->
+        <div class="heading-wrap heading-wrap-center aos-init aos-animate" data-aos="fade-up" data-aos-duration="800">
+
+            <h2 class="insights-title case-studies-title headline-2 aos-init aos-animate" data-aos="fade-up" data-aos-duration="700" data-aos-delay="50">Benefits</h2>
+            <span class="heading-wrap-sub-heading body-text-18 body-text-bold font-area-normal">Support that goes beyond the workplace</span>
+            <p class="insights-description case-studies-description body-text-18 body-text-reg aos-init aos-animate" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+               At iQuanti, doing your best work starts with living your best life. We offer comprehensive benefits that support your wellbeing, flexibility, and growth because thriving isn’t just about what you receive; it’s about what you experience. Across all locations, our benefits reflect what matters most: your health, your balance, and your future.
+            </p>
+        </div>
+        <!-- Tabs Navigation (Optional) -->
+        <div class="matrix-display-nav has-glass-effect has-glass-white" role="tablist" aria-label="Benefits by location">
+            <button type="button" class="matrix-display-trigger body-text-18 body-text-semi" role="tab" aria-selected="false" aria-controls="matrix-display-panel-usa" id="matrix-display-btn-usa" data-matrix-target="usa">
+                USA
+            </button>
+            <button type="button" class="matrix-display-trigger body-text-18 body-text-semi" role="tab" aria-selected="false" aria-controls="matrix-display-panel-canada" id="matrix-display-btn-canada" data-matrix-target="canada">
+                CANADA
+            </button>
+            <button type="button" class="matrix-display-trigger body-text-18 body-text-semi is-active" role="tab" aria-selected="true" aria-controls="matrix-display-panel-india" id="matrix-display-btn-india" data-matrix-target="india">
+                INDIA
+            </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="matrix-display-panels">
+
+            <!-- Panel: INDIA (Active by default) -->
+            <div class="matrix-display-panel is-active" id="matrix-display-panel-india" role="tabpanel" aria-labelledby="matrix-display-btn-india" data-matrix-panel="india">
+                <div class="matrix-display-grid">
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-work-life-balance.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Work life<br>balance support</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-learning-development.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Learning and<br>development</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-employee-wellness.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Employee assistance<br>and wellness</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-appreciation-recognition.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Appreciation and<br>Recognition</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-insurance.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Insurance</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-parental-support.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Parental<br>support</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-retirement-benefits.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Retirement<br>benefits</h3>
+                    </div>
+
+                    <div class="matrix-display-card">
+                        <div class="matrix-display-icon">
+                            <img src="/assets/images/icon-other-benefits.svg" alt="" width="48" height="48">
+                        </div>
+                        <h3 class="matrix-display-title">Other<br>benefits</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Panel: USA -->
+            <div class="matrix-display-panel" id="matrix-display-panel-usa" role="tabpanel" aria-labelledby="matrix-display-btn-usa" data-matrix-panel="usa" hidden>
+                <div class="matrix-display-grid">
+                    <!-- Duplicate .matrix-display-card items for USA -->
+                </div>
+            </div>
+
+            <!-- Panel: CANADA -->
+            <div class="matrix-display-panel" id="matrix-display-panel-canada" role="tabpanel" aria-labelledby="matrix-display-btn-canada" data-matrix-panel="canada" hidden>
+                <div class="matrix-display-grid">
+                    <!-- Duplicate .matrix-display-card items for Canada -->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- Matrix Display Section End -->
+
 <!-- Action Portal Section Start -->
 <section class="action-portal-section iq-overflow-x-clip">
     <div class="action-portal-blurb-left-top blurb-bg">
