@@ -145,6 +145,10 @@
     background-color: var(--color-elevate-gray);
 }
 
+.pillar-accordion-panel > * {
+    overflow: hidden;
+    min-height: 0;
+}
 
 /* Footer Note */
 .pillar-showcase-footer {
@@ -157,6 +161,7 @@
 .pillar-showcase-footer .sub-head-1 {
     color: var(--color-blue-mist);
 }
+
 
 
 /* Media Query Start Here  */

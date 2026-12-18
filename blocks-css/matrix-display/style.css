@@ -6,7 +6,7 @@
     position: relative;
 }
 
-.matrix-display-section .heading-wrap  {
+.matrix-display-section .heading-wrap {
     max-width: 856px;
 }
 
@@ -53,12 +53,9 @@
     background: transparent;
     border: none;
     color: var(--color-elevate-gray);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
     text-transform: uppercase;
     transition: color 0.25s ease;
+    cursor: pointer;
 }
 
 .matrix-display-trigger:hover,
@@ -104,60 +101,105 @@
 .matrix-display-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 24px;
 }
 
-/* Modular Card */
+/* Modular Flip Card */
 .matrix-display-card {
+    position: relative;
+    min-height: 296px;
+    perspective: 1000px;
+    z-index: 1;
+}
+
+.matrix-display-card:hover {
+    z-index: 2;
+}
+
+.matrix-display-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    border-radius: 8px;
+}
+
+.matrix-display-card:hover .matrix-display-card-inner {
+    transform: rotateY(180deg);
+}
+
+.matrix-display-card-front,
+.matrix-display-card-back {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
-    padding: 36px 24px;
     text-align: center;
-    background-color: #f8faff;
+    background-color: rgba(255, 255, 255, 0.94);
     border: 1px solid #edf2fc;
-    border-radius: 8px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 8px 24px rgba(14, 104, 240, 0.06);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.matrix-display-card:hover {
-    transform: translateY(-3px);
+.matrix-display-card:hover .matrix-display-card-front,
+.matrix-display-card:hover .matrix-display-card-back {
     border-color: #cfe0fc;
     box-shadow: 0 12px 28px rgba(14, 104, 240, 0.08);
 }
 
-.matrix-display-icon {
+/* Front Face */
+.matrix-display-card-front {
+    padding: 22px;
+}
+
+.matrix-display-card-front .matrix-display-icon {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 56px;
     height: 56px;
-    margin-bottom: 24px;
+    margin-bottom: 44px;
 }
 
-.matrix-display-icon img,
-.matrix-display-icon svg {
+.matrix-display-card-front .matrix-display-icon img,
+.matrix-display-card-front .matrix-display-icon svg {
     display: block;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
 }
 
-.matrix-display-title {
-    margin: 0;
-    color: #2f333a;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
+/* Back Face */
+.matrix-display-card-back {
+    padding: 24px 20px;
+    transform: rotateY(180deg);
+}
+
+
+/* Life at iQuanti Page */
+body.life-at-iqunati .matrix-display-nav {
+    margin-bottom: 80px;
 }
 
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
+    body.life-at-iqunati .matrix-display-nav {
+        margin-bottom: 50px;
+    }
+}
+
+@media (max-width: 1023px) {
     .matrix-display-section {
         padding: 64px 0;
     }
@@ -168,8 +210,11 @@
     }
 
     .matrix-display-card {
-        min-height: 190px;
-        padding: 28px 20px;
+        height: 260px;
+    }
+
+    body.life-at-iqunati .matrix-display-nav {
+        margin-bottom: 40px;
     }
 }
 
@@ -194,7 +239,10 @@
     }
 
     .matrix-display-card {
-        min-height: 160px;
-        padding: 24px 20px;
+        height: 220px;
+    }
+
+    body.life-at-iqunati .matrix-display-nav {
+        margin-bottom: 30px;
     }
 }
