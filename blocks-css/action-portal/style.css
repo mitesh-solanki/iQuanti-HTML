@@ -1,6 +1,9 @@
 /* ==========================================================================
    Global Action Portal Section (.action-portal-section)
    ========================================================================== */
+body:has(.action-portal-section) {
+    overflow: clip;
+}
 
 .action-portal-section {
     position: relative;

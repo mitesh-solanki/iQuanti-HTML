@@ -134,7 +134,7 @@
     padding: 0 0 0 24px;
 }
 
-.pillar-accordion-panel ul::before {
+.pillar-accordion-panel ul li::before {
     content: "";
     position: absolute;
     top: 10px;
@@ -142,7 +142,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background-color: var(--color-elevate-gray);
+    background-color: var(--color-pure-white);
 }
 
 .pillar-accordion-panel > * {
