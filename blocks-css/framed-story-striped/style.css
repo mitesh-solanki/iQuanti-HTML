@@ -1,0 +1,34 @@
+.framed-story-strip {
+    padding: 24px;
+	gap:64px;
+    border-radius: 8px;
+}
+
+.framed-story-strip .wp-block-column img {
+    border-radius: 8px;
+		height:100%;
+}
+
+.framed-story-strip .wp-block-column .wp-block-image {
+    height: 100%;
+}
+
+.framed-story-strip .wp-block-column .wp-block-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+/* Media Query Start Here */
+@media(max-width:1023px) {
+    .framed-story-strip {
+        gap: 32px;
+    }
+}
+
+@media(max-width:767px) {
+    .framed-story-strip {
+        gap: 24px;
+    }
+}
