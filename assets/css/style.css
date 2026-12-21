@@ -3097,7 +3097,6 @@ ol.wp-block-list ol li::before {
     margin-bottom: 24px;
 }
 
-
 .iq-zigzag-list {
     gap: 40px
 }
@@ -3109,6 +3108,52 @@ ol.wp-block-list ol li::before {
 .iq-zigzag-card .wp-block-column .wp-block-image img {
     height: 100%;
 }
+
+
+/* ==========================================================================
+    Future-proof digital marketing (Gutenberg default block)
+   ========================================================================== */
+.future-proof-section {
+    position: relative;
+}
+
+
+.future-proof-section .future-proof-heading {
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.future-proof-section .heading-wrap {
+    max-width: 992px;
+}
+
+.future-proof-section .wp-block-columns.future-proof-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.future-proof-section .wp-block-column.future-proof-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 338px;
+    margin: 0;
+    padding: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.future-proof-section .wp-block-column.future-proof-card p {
+    margin: 0 0 28px;
+    text-align: left;
+}
+
+.future-proof-section .wp-block-column.future-proof-card .future-proof-number,
+.future-proof-section .wp-block-column.future-proof-card h2 {
+    margin: auto 0 0;
+    text-align: right;
+}
+
 
 
 /* Responsive stacking on small screens */
@@ -3546,9 +3591,19 @@ ol.wp-block-list ol li::before {
         display: none;
     }
 
+    
+    /* ==========================================================================
+    Future-proof digital marketing (Gutenberg default block)
+   ========================================================================== */
+       .future-proof-section .wp-block-columns.future-proof-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .future-proof-section .wp-block-column.future-proof-card {
+        min-height: 240px;
+    }
+
 }
-
-
 
 
 /* =========================================
@@ -3564,7 +3619,6 @@ ol.wp-block-list ol li::before {
 
 }
  
-
 /* =========================================
    TABLET — 1023px and below
 ========================================= */
@@ -4022,9 +4076,10 @@ ol.wp-block-list ol li::before {
     /* -----------------------------------------
        HEADER
     ----------------------------------------- */
-      .site-header.header-mode-dark .site-logo .site-logo-dark{
+    .site-header.header-mode-dark .site-logo .site-logo-dark{
         display: block;
     }
+
     .site-header.header-mode-dark .site-logo .site-logo-white{
         display: none;
     }
@@ -4203,6 +4258,23 @@ ol.wp-block-list ol li::before {
     /* Framed Story */
     .framed-story-strip {
         gap: 24px;
+    }
+
+    
+    /* ==========================================================================
+    Future-proof digital marketing (Gutenberg default block)
+   ========================================================================== */
+    .future-proof-section .wp-block-columns.future-proof-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .future-proof-section .wp-block-column.future-proof-card {
+        min-height: 150px;
+        padding: 20px;
+    }
+
+    .future-proof-section .wp-block-column.future-proof-card p {
+        margin-bottom: 16px;
     }
 }
 
