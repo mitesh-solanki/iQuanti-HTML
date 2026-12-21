@@ -3053,6 +3053,63 @@ ol.wp-block-list ol li::before {
 }
 
 
+/* Framed Story */
+.framed-story-strip {
+    padding: 24px;
+	gap:64px;
+    border-radius: 8px;
+}
+
+.framed-story-strip .wp-block-column img {
+    border-radius: 8px;
+		height:100%;
+}
+
+.framed-story-strip .wp-block-column .wp-block-image {
+    height: 100%;
+}
+
+.framed-story-strip .wp-block-column .wp-block-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* zig-zag list card section */
+/*zig-zag card section CSS*/
+.iq-zigzag-section {
+    gap: 0;
+}
+
+.iq-zigzag-section .wp-block-columns {
+    gap: 24px;
+}
+
+.iq-zigzag-card {
+    padding: 30px;
+}
+
+.iq-zigzag-card .wp-block-column:has(.wp-block-image) {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.iq-zigzag-card h2 {
+    margin-bottom: 24px;
+}
+
+
+.iq-zigzag-list {
+    gap: 40px
+}
+
+.iq-zigzag-card .wp-block-column .wp-block-image {
+    height: 100%;    
+}
+
+.iq-zigzag-card .wp-block-column .wp-block-image img {
+    height: 100%;
+}
+
 
 /* Responsive stacking on small screens */
 @media (max-width: 575px) {
@@ -3796,6 +3853,30 @@ ol.wp-block-list ol li::before {
         margin-bottom: 48px;
     }
 
+    /* Framed Story */
+    .framed-story-strip {
+        gap: 32px;
+    }
+}
+
+/* =========================================
+   MOBILE — 780px and below
+========================================= */
+@media(max-width: 780px) {
+    .iq-zigzag-card {
+        padding: 24px;
+    }
+    .iq-zigzag-card .wp-block-column:has(.wp-block-image) {
+        order: -1
+    }
+    
+    .iq-zigzag-section .wp-block-columns {
+        gap: 16px;
+    }
+    
+    .iq-zigzag-card h2 {
+        margin-bottom: 16px;
+    }
 }
 
 /* =========================================
@@ -4117,6 +4198,11 @@ ol.wp-block-list ol li::before {
     /* Privacy Policy Page CSS */
     .privacy-policy-container .wp-block-group:not(:last-child) {
         margin-bottom: 32px;
+    }
+
+    /* Framed Story */
+    .framed-story-strip {
+        gap: 24px;
     }
 }
 
