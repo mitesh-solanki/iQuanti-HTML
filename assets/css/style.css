@@ -165,9 +165,9 @@ img{
 ========================================= */
 
 h1,h2,h3,h4,h5,h6 {
-font-family: "neulis-neue";
-color: var(--color-elevate-gray);
-font-weight: 700;
+    font-family: "neulis-neue";
+    color: var(--color-elevate-gray);
+    font-weight: 700;
 }
 
 h1[class*="body-text"],
@@ -236,6 +236,12 @@ h2,
     font-size: 48px;
     line-height: 1.1667;
     font-weight: 700;
+}
+
+h4,
+.headline-4 {
+    font-size: 24px;
+    line-height: 1.25;
 }
 
 
@@ -3059,6 +3065,33 @@ ol.wp-block-list ol li::before {
 } 
 
 
+/* Privacy Policy Page CSS */
+.privacy-policy-container {
+    max-width: 1046px;
+    justify-self: center;
+}
+
+.privacy-policy-container .wp-block-group:not(:last-child) {
+    margin-bottom: 64px;
+}
+
+.privacy-policy-container .wp-block-group .wp-block-heading:last-child {
+    margin-bottom:0
+}
+
+.privacy-policy-container .wp-block-list li, 
+.privacy-policy-container .wp-block-list ul li {
+    padding: 0px 0 0 10px;
+}
+
+.privacy-policy-container ul.wp-block-list li::before,
+.privacy-policy-container ul.wp-block-list ul li::before {
+    width: 3px;
+    height: 3px;
+		left:0;
+}
+
+
 
 /* Responsive stacking on small screens */
 @media (max-width: 575px) {
@@ -3180,6 +3213,15 @@ ol.wp-block-list ol li::before {
     .iq-profile-grid-lsiting-section {
         padding-top: 204px
     }
+
+    /* Privacy Policy Page CSS */
+    .privacy-policy-container section {
+        padding-inline: 0;
+    }
+
+    .page-article:has(.privacy-policy-container)  {
+        padding-inline: 30px;
+    }   
 
 }
 
@@ -3327,6 +3369,11 @@ ol.wp-block-list ol li::before {
         font-size: 42px;
     }
 
+    h4,
+    .headline-4 {
+        font-size: 22px;
+    }
+     
     .sub-head-1 {
         font-size: 34px;
     }
@@ -3543,6 +3590,11 @@ ol.wp-block-list ol li::before {
     h2,
     .headline-2 {
         font-size: 36px;
+    }
+
+    h4,
+    .headline-4 {
+        font-size: 20px;
     }
 
     .sub-head-1 {
@@ -3805,6 +3857,11 @@ ol.wp-block-list ol li::before {
         padding: 60px 30px;
     }
 
+    /* Privacy Policy Page CSS */
+    .privacy-policy-container .wp-block-group:not(:last-child) {
+        margin-bottom: 48px;
+    }
+
 }
 
 /* =========================================
@@ -3833,6 +3890,11 @@ ol.wp-block-list ol li::before {
     h2,
     .headline-2 {
         font-size: 32px;
+    }
+
+    h4,
+    .headline-4 {
+        font-size: 19px;
     }
 
     .sub-head-1 {
@@ -4146,6 +4208,10 @@ ol.wp-block-list ol li::before {
         text-align: center;
     }
 
+    /* Privacy Policy Page CSS */
+    .privacy-policy-container .wp-block-group:not(:last-child) {
+        margin-bottom: 32px;
+    }
 }
 
 /* =========================================
@@ -4176,6 +4242,11 @@ ol.wp-block-list ol li::before {
         font-size: 28px;
     }
 
+    h4,
+    .headline-4 {
+        font-size: 18px;
+    }
+
     .sub-head-1 {
         font-size: 26px;
     }
@@ -4184,7 +4255,7 @@ ol.wp-block-list ol li::before {
         font-size: 22px;
     }
 
-     .sub-head-3 {
+    .sub-head-3 {
         font-size: 18px;
     }
 
