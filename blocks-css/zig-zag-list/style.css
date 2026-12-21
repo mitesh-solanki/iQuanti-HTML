@@ -1,0 +1,51 @@
+/*zig-zag card section CSS*/
+.iq-zigzag-section {
+    gap: 0;
+}
+
+.iq-zigzag-section .wp-block-columns {
+    gap: 24px;
+}
+
+.iq-zigzag-card {
+    padding: 30px;
+}
+
+.iq-zigzag-card .wp-block-column:has(.wp-block-image) {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.iq-zigzag-card h2 {
+    margin-bottom: 24px;
+}
+
+
+.iq-zigzag-list {
+    gap: 40px
+}
+
+.iq-zigzag-card .wp-block-column .wp-block-image {
+    height: 100%;    
+}
+
+.iq-zigzag-card .wp-block-column .wp-block-image img {
+    height: 100%;
+}
+
+@media(max-width: 780px) {
+    .iq-zigzag-card {
+        padding: 24px;
+    }
+    .iq-zigzag-card .wp-block-column:has(.wp-block-image) {
+        order: -1
+    }
+    
+    .iq-zigzag-section .wp-block-columns {
+        gap: 16px;
+    }
+    
+    .iq-zigzag-card h2 {
+        margin-bottom: 16px;
+    }
+}

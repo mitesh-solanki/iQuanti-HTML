@@ -567,6 +567,17 @@ body.category-careers .content-showcase-blurb-left-bottom.blurb-bg {
     bottom:0;
 }
 
+/* Artificial intelligence center of excellence hero section  */
+.aicoe-hero-section .hero-content  {
+    gap: 20px;
+    max-width: 509px;
+}
+
+.aicoe-hero-section .hero-content .hero-subhead {
+    max-width: 400px;
+}
+
+
 /* ==========================================================
    RESPONSIVE / MEDIA QUERIES
    ========================================================== */
@@ -709,6 +720,10 @@ body.category-careers .content-showcase-blurb-left-bottom.blurb-bg {
 
     .career-hero-section .hero-grid .hero-image img{
         margin-block: 10px 0;
+    }
+
+    .aicoe-hero-section .hero-content .hero-subhead {
+        margin-inline: auto;
     }
 
 }
