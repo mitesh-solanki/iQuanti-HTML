@@ -82,7 +82,7 @@
 }
 
 .iq-feature-card-back {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) !important;
     display: flex;
     align-items: center;
     text-align: left;
