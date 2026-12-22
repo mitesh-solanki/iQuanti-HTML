@@ -3284,7 +3284,8 @@ ol.wp-block-list ol li::before {
 }
 
 /* Body Bg Colors */
-.home-page {
+
+body:has(.home-hero-section) {
     background-color: var(--color-smoke-white)
 }
 
@@ -3292,7 +3293,7 @@ ol.wp-block-list ol li::before {
     background-color: var(--color-off-white)
 }
 
-.iq-impact-page {
+body:has(.iq-impact-hero-section) {
     background-color: #FCF9F6;
 }
 
