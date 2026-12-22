@@ -1149,6 +1149,10 @@ form input::placeholder {
     color: var(--color-indigo-light) !important;
 }
 
+.highlight-text.highlight-text-ice-blue {
+    color: var(--color-ice-blue) !important;
+}
+
 .highlight-text.highlight-text-qunatum-purple {
     color: var(--color-qunatum-purpule) !important;
 } 
@@ -3152,6 +3156,10 @@ ol.wp-block-list ol li::before {
 .future-proof-section .wp-block-column.future-proof-card h2 {
     margin: auto 0 0;
     text-align: right;
+}
+
+.future-proof-section .section-footer p{
+    max-width: 992px
 }
 
 

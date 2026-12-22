@@ -174,7 +174,7 @@
 /* Back Face */
 .matrix-display-card-back {
     padding: 24px 20px;
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) !important;
 }
 
 /* Life at iQuanti Page */
