@@ -146,7 +146,7 @@ html::before {
 }
 
 body {
-    background: #FCFAF6;
+    background: var(--color-pure-white);
 }
 
 body,* {
@@ -3282,6 +3282,21 @@ ol.wp-block-list ol li::before {
     right: -30%;
     bottom: 30%
 }
+
+/* Body Bg Colors */
+.home-page {
+    background-color: var(--color-smoke-white)
+}
+
+.contact-page {
+    background-color: var(--color-off-white)
+}
+
+.iq-impact-page {
+    background-color: #FCF9F6;
+}
+
+
 
 
 
