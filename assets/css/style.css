@@ -4006,13 +4006,14 @@ ol.wp-block-list ol li::before {
     }
 
      /* Editorial Split Section CSS */
-     	.iq-editorial-split-row .iq-editorial-split-media {
-            padding: 24px;
-        }
+    .iq-editorial-split-row .iq-editorial-split-media {
+        padding: 24px;
+    }
 	
     .iq-editorial-split-section .iq-editorial-split-row:not(:last-child) {
         margin-bottom: 30px;
     }
+
     .iq-editorial-split-row .wp-block-list li{
         padding-bottom: 16px;
         margin-bottom: 16px;
