@@ -3211,6 +3211,42 @@ ol.wp-block-list ol li::before {
     padding-inline: 30px
 }
 
+/* Artificial Intelligence Center of Excellence CSS */
+
+.aicoe-custom-sectionblurb-left-top.blurb-bg {
+    left:0;
+    top: 3%;
+}
+
+.aicoe-custom-section-blurb-right-top.blurb-bg {
+    right:0;
+    top: 15%;
+}
+
+.aicoe-custom-section-left-center.blurb-bg {
+    left: 0;
+    top:40%;
+}
+
+.aicoe-custom-section-left-bottom.blurb-bg {
+    left: -5%;
+    bottom: 0;
+}
+
+.aicoe-custom-section-right-bottom.blurb-bg {
+    right: -30%;
+    bottom: 18%;
+}
+
+.aicoe-custom-section .call-to-action-blurb-left-bottom  {
+    display: none;
+}
+
+.aicoe-custom-section-right-center.blurb-bg {
+    right: -30%;
+    bottom: 30%
+}
+
 
 
 /* Responsive stacking on small screens */
