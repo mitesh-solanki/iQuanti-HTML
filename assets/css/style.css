@@ -3248,6 +3248,42 @@ ol.wp-block-list ol li::before {
 }
 
 
+/* Cookieless Future Center of Excellence CSS  */
+.cfcoe-custom-sectionblurb-left-top.blurb-bg {
+    left:0;
+    top: 3%;
+}
+
+.cfcoe-custom-section-blurb-right-top.blurb-bg {
+    right:0;
+    top: 20%;
+}
+
+.cfcoe-custom-section-left-center.blurb-bg {
+    left: 0;
+    top:40%;
+}
+
+.cfcoe-custom-section-left-bottom.blurb-bg {
+    left: -35%;
+    bottom: 10%;
+}
+
+.cfcoe-custom-section-right-bottom.blurb-bg {
+    right: -30%;
+    bottom: 18%;
+}
+
+.cfcoe-custom-section .call-to-action-blurb-left-bottom  {
+    display: none;
+}
+
+.cfcoe-custom-section-right-center.blurb-bg {
+    right: -30%;
+    bottom: 30%
+}
+
+
 
 /* Responsive stacking on small screens */
 @media (max-width: 575px) {
