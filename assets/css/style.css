@@ -969,6 +969,7 @@ form input::placeholder {
     font-family: "neulis-neue", sans-seerif;
     cursor: pointer;
     pointer-events: unset !important;
+    text-align: center;
  
 }
 
@@ -3296,8 +3297,6 @@ body:has(.home-hero-section) {
 body:has(.iq-impact-hero-section) {
     background-color: #FCF9F6;
 }
-
-
 
 
 
