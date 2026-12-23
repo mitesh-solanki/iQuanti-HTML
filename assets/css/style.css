@@ -100,6 +100,11 @@
 
 
     /* ========================================
+       Pink
+    ======================================== */
+    --color-periwinkle-light: #BFC8E8;
+
+    /* ========================================
        Others
     ======================================== */
     --color-slate-grey: #666970;
@@ -1165,6 +1170,10 @@ form input::placeholder {
 
 .highlight-text.highlight-text-blue-mist {
     color: var(--color-blue-mist) !important;
+} 
+
+.highlight-text.highlight-text-periwinkle-light {
+    color: var(--color-periwinkle-light) !important;
 } 
 
 /* ========================================
@@ -3310,7 +3319,6 @@ ol.wp-block-list ol li::before {
 }
 
 /* Body Bg Colors */
-
 body:has(.home-hero-section) {
     background-color: var(--color-smoke-white)
 }
@@ -3322,6 +3330,55 @@ body:has(.home-hero-section) {
 body:has(.iq-impact-hero-section) {
     background-color: #FCF9F6;
 }
+
+
+/* Split Media Section CSS */
+.iq-split-media-grid{
+    gap:0;
+}
+.iq-split-media-grid .wp-block-columns {
+    gap: 40px;
+    justify-content:space-between
+}
+
+.iq-split-media-grid .wp-block-columns .wp-block-column h2 {
+    margin-bottom: 40px;
+}
+
+.iq-digital-media-insights-report-q1-2024-feature-split-section .feature-split-cards-grid .feature-split-card .feature-split-card-media {
+    aspect-ratio: 475 / 544;
+}
+.iq-split-media-grid.social-dominates-split-media-grid .wp-block-columns {
+    gap: 24px
+}
+
+.iq-split-media-grid.social-dominates-split-media-grid .wp-block-columns .wp-block-column h2 {
+    margin-bottom: 24px
+}
+
+.iq-split-media-grid.social-dominates-split-media-grid .wp-block-columns p:last-child {
+    margin-top: 40px;
+}
+
+.iq-split-media-grid .wp-block-columns .wp-block-column .wp-block-image,
+.iq-split-media-grid .wp-block-columns .wp-block-column .wp-block-image img{
+    height: 100%;
+}
+
+.iq-split-media-grid .wp-block-columns:not(:last-child) {
+    margin-bottom: 40px;
+}
+
+.banking-and-finance-split-media-grid .wp-block-columns .wp-block-column p {
+    margin-top:0; 
+}
+
+.banking-and-finance-split-media-grid .wp-block-columns .wp-block-column .wp-block-group.has-glass-effect {
+    padding: 36px
+}
+
+
+
 
 
 
@@ -4357,7 +4414,6 @@ body:has(.iq-impact-hero-section) {
     }
     
 
-
     /* -----------------------------------------
        SMALL MOBILE / NEWSLETTER
     ----------------------------------------- */
@@ -4494,6 +4550,20 @@ body:has(.iq-impact-hero-section) {
 
     .future-proof-section .wp-block-column.future-proof-card p {
         margin-bottom: 16px;
+    }
+
+
+    /* Split Media Section CSS */
+    .iq-split-media-grid .wp-block-columns:not(:last-child) {
+        margin-bottom: 30px
+    }
+
+    .iq-split-media-grid .wp-block-columns .wp-block-column h2 {
+        margin-bottom: 30px;
+    } 
+       
+	.iq-split-media-grid.social-dominates-split-media-grid .wp-block-columns p:last-child {
+        margin-top: 30px;
     }
 }
 

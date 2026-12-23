@@ -96,7 +96,7 @@
 
 .iq-globe-intro {
     position: absolute;
-    top: 90px;
+    top: clamp(32px, 8svh, 90px);
     left: 5%;
     right: 5%;
     z-index: 5;
