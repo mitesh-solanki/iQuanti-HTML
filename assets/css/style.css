@@ -3119,6 +3119,31 @@ ol.wp-block-list ol li::before {
     height: 100%;
 }
 
+.iq-zigzag-list .iq-zigzag-chart-card {
+    gap: 80px
+}
+
+.iq-zigzag-list .iq-zigzag-chart-card .wp-block-image img{
+    aspect-ratio : 324 / 324
+}
+
+.iq-zigzag-list .iq-zigzag-chart-card .wp-block-column .wp-block-group {
+    gap:0;
+}
+
+.iq-zigzag-list .iq-zigzag-chart-card .wp-block-column .wp-block-group figure {
+    margin: 0 !important;
+}
+
+.iq-zigzag-list .iq-zigzag-chart-card .wp-block-column .wp-block-group .wp-block-image + p {
+    color: var(--color-elevate-gray)
+}
+
+.iq-zigzag-list .iq-zigzag-chart-card .wp-block-column p {
+    color: var(--color-elevate-gray)
+}
+
+
 
 /* ==========================================================================
     Future-proof digital marketing (Gutenberg default block)
@@ -3267,12 +3292,12 @@ ol.wp-block-list ol li::before {
 
 .cfcoe-custom-section-left-bottom.blurb-bg {
     left: -35%;
-    bottom: 10%;
+    bottom: -45%;
 }
 
 .cfcoe-custom-section-right-bottom.blurb-bg {
     right: -30%;
-    bottom: 18%;
+    bottom: -40%;
 }
 
 .cfcoe-custom-section .call-to-action-blurb-left-bottom  {
@@ -4071,6 +4096,11 @@ body:has(.iq-impact-hero-section) {
     .framed-story-strip {
         gap: 32px;
     }
+
+    /*zig-zag card section CSS*/
+    .iq-zigzag-list .iq-zigzag-chart-card {
+        gap: 40px;
+    }
 }
 
 /* =========================================
@@ -4110,6 +4140,11 @@ body:has(.iq-impact-hero-section) {
         color: var(--color-elevate-gray);
         margin-top: 30px;
         padding-inline: 0;
+    }
+
+    /*zig-zag card section CSS*/
+    .iq-zigzag-list .iq-zigzag-chart-card {
+        gap: 30px;
     }
 }
 
