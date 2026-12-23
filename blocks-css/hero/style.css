@@ -64,6 +64,10 @@
     padding-inline: 0;
     color: var(--color-ice-blue)
 }
+
+.hero-footer-note .hero-footer-link:hover {
+    color: #afc8e2;
+}
 /* =========================
    VERTICAL 16 COLUMNS
 ========================= */
