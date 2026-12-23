@@ -303,8 +303,8 @@ h4,
 }
 
 .body-text-18 {
-    font-size: 18px;
-    line-height: 1.4445;
+    font-size: 18px !important;
+    line-height: 1.4445 !important;
 }
 
 .body-text-16 {
@@ -3378,6 +3378,63 @@ body:has(.iq-impact-hero-section) {
 }
 
 
+/* Grouped table CSS */
+.iq-grouped-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.iq-grouped-table {
+  width: 100%;
+  min-width: 681px;
+  border-collapse: collapse;
+  text-align: center;
+  border: none;
+}
+
+/* Top Blue Group Header */
+.iq-grouped-table-head-top {
+  background-color: var(--color-electric-blue);
+}
+
+.iq-grouped-table-head-top th {
+  padding: 22px 16px;
+  border: none;
+  color: var(--color-off-white);
+  width: 32%;
+  text-align: center;
+}
+
+/* Sub-header Row */
+.iq-grouped-table-head-sub th {
+  padding: 16px 6px 0 !important;
+  color: var(--color-electric-blue) !important;
+  border: none;
+  background-color: transparent !important;
+  text-align: center;
+}
+
+/* First column left-aligned */
+.iq-grouped-table th:first-child,
+.iq-grouped-table td:first-child {
+  text-align: left;
+  padding-left: 42px !important;
+  width: 22%;
+}
+
+.iq-grouped-table th:last-child,
+.iq-grouped-table td:last-child {
+  padding-right: 42px !important;
+}
+
+/* Body Rows */
+.iq-grouped-table tbody td {
+  padding: 24px 6px;
+  border: none;
+  color: var(--color-slate-grey);
+  text-align: center;
+}
 
 
 
@@ -3491,6 +3548,10 @@ body:has(.iq-impact-hero-section) {
     .iq-editorial-split-section .heading-wrap {
         margin-bottom: 80px;
     }
+
+    section:has(.iq-zigzag-chart-card) {
+        padding-top: 40px
+    }
 }
 
 @media (min-width: 1381px) {
@@ -3559,7 +3620,7 @@ body:has(.iq-impact-hero-section) {
     }
 
     .body-text-18 {
-        font-size: 18px;
+        font-size: 18px !important;
     }
 
     .body-text-16 {
@@ -3695,7 +3756,7 @@ body:has(.iq-impact-hero-section) {
     }
 
     .body-text-18 {
-        font-size: 17px;
+        font-size: 17px !important;
     }
 
     .body-text-16 {
@@ -3919,7 +3980,7 @@ body:has(.iq-impact-hero-section) {
     }
 
     .body-text-18 {
-        font-size: 16px;
+        font-size: 16px !important;
     }
 
     .body-text-16 {
@@ -4131,6 +4192,10 @@ body:has(.iq-impact-hero-section) {
         font-size: 21px;
     }
 
+    .wp-block-table table tbody tr:not(:last-child) {
+        background-size: calc(100% - 0px) 1px;
+    }
+
     .wp-block-table table td {
         font-size: 16px;
     }
@@ -4263,7 +4328,7 @@ body:has(.iq-impact-hero-section) {
     }
 
     .body-text-18 {
-        font-size: 16px;
+        font-size: 16px !important;
     }
 
     .body-text-16 {
@@ -4625,7 +4690,7 @@ body:has(.iq-impact-hero-section) {
     }
 
     .body-text-18 {
-        font-size: 16px;
+        font-size: 16px !important;
     }
 
     .body-text-16 {
