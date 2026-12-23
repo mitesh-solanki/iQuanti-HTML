@@ -3436,7 +3436,36 @@ body:has(.iq-impact-hero-section) {
   text-align: center;
 }
 
+/* Report Page CSS */
+.report-custom-section-2-left-top.blurb-bg {
+    left: 0%;
+    top: -20%;
+}
 
+.report-custom-section-2-right-top.blurb-bg {
+    right: -40%;
+    top: -20%;
+}
+
+.report-custom-section-2-left-center.blurb-bg {
+    top: 46%;
+    left: -36%;
+}
+
+.report-custom-section-2-right-center-1.blurb-bg {
+    top: 30%;
+    right: -30%;
+}
+
+.report-custom-section-2-right-center-2.blurb-bg {
+    right: -30%;
+    top: 50%;
+}
+
+.report-custom-section-2-right-bottom.blurb-bg {
+    bottom: -20%;
+    right: -29%;
+}
 
 
 /* Responsive stacking on small screens */
