@@ -109,6 +109,31 @@
     max-width: 967px
 }
 
+.insight-call-to-action-section .call-to-action-blurb-right-top.blurb-bg {
+    right: 0;
+    bottom: -60%;
+}
+ 
+.insight-call-to-action-section .call-to-action-blurb-left-top.blurb-bg {
+    right: 0;
+    top: 0;
+}
+.insight-call-to-action-section {
+    overflow-x: clip;
+}
+
+main:has(.insight-hero-section) {
+    overflow:clip
+}
+.report-custom-section-2-right-bottom.blurb-bg {
+    bottom: 3%;
+    right: -20%;
+}
+.report-post-cta .call-to-action-blurb-left-bottom {
+    left: 0;
+    bottom: 0%;
+}
+
 /* ========================================
    RESPONSIVE
 ======================================== */
