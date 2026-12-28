@@ -1746,7 +1746,9 @@ body .cls-superscript .superscript {
     padding: 0;
     background: #FCFAF6;
     box-shadow: 8px 0 32px rgba(0, 0, 0, 0.05);
-    min-height: 100vh;
+    height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
     top: 0;
     left: 0;
     transform: translateX(-100%);
@@ -1759,8 +1761,9 @@ body .cls-superscript .superscript {
 }
 
 .site-header .mobile-navigation nav {
-    height: 100%;
+    height: auto;
 }
+
 .site-header .mobile-navigation ul {
     list-style: none;
     margin: 0;  
@@ -1897,6 +1900,56 @@ body .cls-superscript .superscript {
     transform: rotate(-45deg);
 }
 
+
+
+
+.site-header .mobile-navigation li.menu-item-has-children {
+    position: relative;
+}
+ 
+.site-header .mobile-navigation li.menu-item-has-children > a {
+    padding-right: 44px;
+}
+ 
+.site-header .mobile-navigation .sub-menu {
+    display: none;
+    padding-left: 16px;
+}
+ 
+.site-header .mobile-navigation li.menu-item-has-children.is-submenu-open > .sub-menu {
+    display: block;
+}
+ 
+.site-header .mobile-navigation .mobile-submenu-toggle {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #555b66;
+    cursor: pointer;
+}
+ 
+.site-header .mobile-navigation .mobile-submenu-toggle:hover {
+    background: #f5f5f5;
+}
+ 
+.site-header .mobile-navigation .mobile-submenu-toggle svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+ 
+.site-header .mobile-navigation li.menu-item-has-children.is-submenu-open > .mobile-submenu-toggle svg {
+    transform: rotate(180deg);
+}
 
 /* Hero block styles moved to acf-blocks/hero/style.css for isolated loading */
 
