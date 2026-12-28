@@ -251,6 +251,27 @@
     font-weight: 700;
 }
 
+/* BFSI Trust Grid Section */
+.bfsi-trust-section .trust-container {
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: auto;
+}
+    
+.bfsi-trust-section .trust-container .trust-card {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    padding: 24px;
+    justify-content: center;
+} 
+
+.bfsi-trust-section .trust-card>strong.headline-1 {
+    margin-bottom: 16px   
+}
+
+.bfsi-trust-section .trust-card>strong:first-child{
+    min-height: 80px;
+}
+
 /* ========================================
    RESPONSIVE (MEDIA QUERIES)
 ======================================== */
@@ -335,6 +356,10 @@
     .trust-card p {
         margin: 0;
     }
+
+    .bfsi-trust-section .trust-container {
+        grid-template-columns: repeat(2,1fr);
+    }
 }
 
 @media (max-width: 767px) {
@@ -384,6 +409,10 @@
     .trust-card-grid {
         grid-template-columns: repeat(1, 1fr);
         grid-template-rows: auto auto;
+    }
+
+    .bfsi-trust-section .trust-container {
+        grid-template-columns: repeat(1,1fr);
     }
 }
 

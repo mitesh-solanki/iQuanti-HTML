@@ -160,6 +160,17 @@
     height: 60px;
 }
 
+/* BFSI Recognition CSS */
+.bfsi-recognition-section .recognition-heading.heading-wrap.heading-wrap-left {
+    text-align: center;
+}
+
+.bfsi-recognition-section .recognition-heading.heading-wrap.heading-wrap-left p {
+    max-width: 822px;
+    margin-inline: auto;
+}
+
+
 /* ========================================
    RESPONSIVE
 ======================================== */
