@@ -604,14 +604,30 @@ jQuery(function ($) {
         closeMenu(true);
     });
 
-    $mobileNavigation.find('a').on('click', function () {
+    // 1. Parent dropdown link click -> sirf sub-menu toggle ho, menu band NA ho
+    $mobileNavigation.on('click', '.menu-item-has-children > a', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        var $parentLi = $(this).closest('.menu-item-has-children');
+        $parentLi.toggleClass('is-open');
+    });
+
+    // 2. Normal link click -> menu band ho (parent dropdown link par nahi)
+    $mobileNavigation.on('click', 'a', function () {
+        var $link = $(this);
+
+        if ($link.parent().hasClass('menu-item-has-children')) {
+            return;
+        }
+
         closeMenu(false);
     });
 
     $(document).on('click', function (event) {
         if (
             $header.hasClass('menu-open') &&
-            !$(event.target).closest('.site-header').length
+            !$(event.target).closest('.site-header, .mobile-navigation').length
         ) {
             closeMenu(true);
         }

@@ -1583,7 +1583,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 12px;
     transition: all 0.3s linear;
 }
 
@@ -1601,6 +1601,7 @@ section {
     font-weight: 700;
     letter-spacing: -0.5px;
     white-space: nowrap;
+    z-index: 2;
 }
 
 .site-header .site-logo img {
@@ -1619,7 +1620,7 @@ section {
     align-items: center;
     list-style: none;
     margin: 0;
-    padding: 6px 5px;
+    padding: 5px;
     background: var(--color-elevate-gray);
     gap: 4px;
     border-radius: 100px;
@@ -1633,7 +1634,7 @@ section {
 .site-header .main-navigation a {
     display: flex;
     align-items: center;
-    padding: 10px 14px;
+    padding: 10px 17px;
     color: var(--color-smoke-white);
     text-decoration: none;
     font-size: 14px;
@@ -1657,7 +1658,7 @@ body .cls-superscript .superscript {
 
 .site-header .main-navigation a:hover,
 .site-header .main-navigation a.active,
-.site-header .main-navigation li.current-menu-item a {
+.site-header .main-navigation li.current-menu-item > a {
     color: var(--color-electric-blue);
     background: var(--color-off-white);
     font-weight: 700;
@@ -1669,6 +1670,8 @@ body .cls-superscript .superscript {
 ======================================== */
 .site-header .header-contact {
     white-space: nowrap;
+    position: relative;
+    z-index: 2;
 }
 
 .site-header .header-contact,
@@ -1708,8 +1711,17 @@ body .cls-superscript .superscript {
 }
 
 .site-header.header-mode-dark .main-navigation li.current-menu-item a {
-    background: var(--color-elevate-gray);
-    color: #fff;
+    background: #EBECEE;
+    color: var(--color-electric-blue);
+}
+
+.site-header.header-mode-dark .main-navigation li.current-menu-item a svg path {
+    fill: var(--color-electric-blue);
+}
+ 
+/* Sticky Header  */
+.site-header.sticky-header .main-navigation > ul {
+    gap: 4px;
 }
  
 
@@ -1743,7 +1755,9 @@ body .cls-superscript .superscript {
     z-index: 9999;
     display: flex !important;
     flex-direction: column;
+    border: 0;
 }
+
 .site-header .mobile-navigation nav {
     height: 100%;
 }
@@ -1764,6 +1778,10 @@ body .cls-superscript .superscript {
     text-decoration: none;
     font-size: 15px;
     border-radius: 8px;
+}
+
+.site-header .mobile-navigation li.current-menu-item a {
+    background: transparent;
 }
 
 .mobile-navigation li a:hover {
@@ -3539,10 +3557,6 @@ body:has(.iq-impact-hero-section) {
         height: 26px;
     }
 
-    .site-header.sticky-header .main-navigation {
-        margin-right: auto;
-    }
-
     .site-header.sticky-header .main-navigation ul {
         background: transparent;
         border: 0;
@@ -3557,7 +3571,7 @@ body:has(.iq-impact-hero-section) {
 
     /* Sticky Header Dark Mode*/
     .site-header.header-mode-dark.sticky-header > .container {
-        background-color: var(--color-smoke-white);
+        background-color: var(--color-off-white);
     }
 
     .iq-profile-grid-lsiting-section {
