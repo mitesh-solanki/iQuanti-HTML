@@ -254,7 +254,7 @@
 /* BFSI Trust Grid Section */
 .bfsi-trust-section .trust-container {
     grid-template-columns: repeat(3,1fr);
-    grid-template-rows: auto;
+    grid-template-rows: auto !important;
 }
     
 .bfsi-trust-section .trust-container .trust-card {
@@ -270,6 +270,10 @@
 
 .bfsi-trust-section .trust-card>strong:first-child{
     min-height: 80px;
+}
+
+html:has(.bfsi-hero-section)::before {
+    display: none;
 }
 
 /* ========================================

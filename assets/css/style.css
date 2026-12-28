@@ -1908,7 +1908,7 @@ body .cls-superscript .superscript {
 }
 
 .site-header .mobile-navigation .sub-menu li.current-menu-item > a {
-    color: #0070E3;
+    color: var(--color-electric-blue);
     background-color: #e6f2ff;
     font-weight: 600;
 }
@@ -3585,6 +3585,30 @@ body:has(.iq-impact-hero-section) {
     bottom: -20%;
     right: -29%;
 }
+
+
+/* BFSI Page CSS */
+
+.bfsi-custom-section-1-blur-vector-top-left.blurb-bg {
+    top: 0;
+    left: -30%;
+}
+
+.bfsi-custom-section-1-blur-vector-center-right.blurb-bg {
+    right: -50%;
+    top: 25%;
+}
+
+.bfsi-custom-section-2-blur-vector-top-left.blurb-bg {
+    left: -40%;
+    top: -10%;
+}
+
+.bfsi-custom-section-2-blur-vector-bottom-right.blurb-bg {
+    right: -40%;
+    bottom: -40%;
+}
+
 
 
 /* Responsive stacking on small screens */
