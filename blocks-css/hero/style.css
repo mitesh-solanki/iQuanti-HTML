@@ -184,6 +184,11 @@
 }
 
 
+.home-hero-section .hero-lottie {
+    aspect-ratio: 1 / 1;
+}
+
+
 @media (max-width: 1440px) {
     .blurb-bg-right-bottom {
         right: -130px;
