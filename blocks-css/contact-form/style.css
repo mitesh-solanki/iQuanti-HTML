@@ -1034,12 +1034,12 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
 }
 
 /* Webinar Landing Hero  Section CSS */
-.webinar-hero-section.iq-split-hero-section .contact-form-wrapper.is-sticky-fixed {
+.webinar-hero-section.iq-split-hero-section:not(.has-sticky-form) .contact-form-wrapper.is-sticky-fixed {
     position: static !important;
     max-height: none !important;
 }
 
-.webinar-hero-section.iq-split-hero-section .sticky-contact-form-slot {
+.webinar-hero-section.iq-split-hero-section:not(.has-sticky-form) .sticky-contact-form-slot {
     display: none !important;
     height: auto !important;
     width: auto !important;
@@ -1061,6 +1061,9 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
 .iq-split-hero-section .contact-form-wrapper[popover] .contact-close {
     display: none;
 }
+
+
+
 
 /* ========================================
    RESPONSIVE
