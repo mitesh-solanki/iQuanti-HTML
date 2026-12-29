@@ -1062,7 +1062,9 @@ body.webinar-details-page .speaker-profile-card .speaker-avatar img {
     display: none;
 }
 
-
+.speaker-profile-card .speaker-avatar.is-placeholder {
+    height: auto;
+}
 
 
 /* ========================================
