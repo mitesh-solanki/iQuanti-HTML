@@ -2002,6 +2002,20 @@ body:has(.menu-open) {
     transform: rotate(-45deg);
 }
 
+/* Active parent link (e.g., "Insights") when on a sub-menu page */
+.site-header #menu-main-menu > li.current-menu-ancestor > a.mega-menu-trigger,
+.site-header #menu-main-menu > li.current-menu-parent > a.mega-menu-trigger,
+.site-header #menu-main-menu > li.current-menu-item > a.mega-menu-trigger {
+  background-color: var(--color-off-white);
+  color: var(--color-electric-blue);
+}
+
+/* Match the down chevron color to the active parent text */
+.site-header #menu-main-menu > li.current-menu-ancestor > a.mega-menu-trigger .mega-menu-chevron path,
+.site-header #menu-main-menu > li.current-menu-parent > a.mega-menu-trigger .mega-menu-chevron path,
+.site-header #menu-main-menu > li.current-menu-item > a.mega-menu-trigger .mega-menu-chevron path {
+  fill: var(--color-electric-blue);
+}
 
 
 /* Hero block styles moved to acf-blocks/hero/style.css for isolated loading */
